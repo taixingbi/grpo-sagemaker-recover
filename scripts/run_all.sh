@@ -7,4 +7,4 @@ PY="${PYTHON:-.venv/bin/python}"
 "$PY" scripts/analyze_bytedance.py & a=$!
 "$PY" scripts/analyze_stepfun.py & b=$!
 wait "$a"; wait "$b"
-"$PY" -m pytest -q tests
+"$PY" -m pytest -q tests/test_phase0.py

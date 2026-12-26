@@ -1,0 +1,12 @@
+# Local CPU validation of training/. Matches the pinned SageMaker image (configs/baseline.json).
+torch==2.8.0
+transformers==4.56.2
+trl==0.23.0
+datasets==4.1.0
+accelerate==1.10.1
+huggingface_hub==0.35.3
+numpy==1.26.4
+pyarrow==22.0.0  # newest release when the image was built (2026-01-06); newer ones need numpy 2
+boto3==1.40.49
+moto[s3,sagemaker,logs,cloudwatch]==5.2.7
+pytest==9.2.0

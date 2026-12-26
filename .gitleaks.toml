@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Git-ignored local data and tool directories"
+paths = ['''^\.venv''', '''^datasets/raw/''', '''^terraform/\.terraform/''', '''^\.git/''']
+
+[[allowlists]]
+description = "SHA-256 file hashes of the public tokenizer, not credentials"
+condition = "AND"
+paths = ['''^configs/baseline\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"[a-z_]+\.json": "[0-9a-f]{64}",?\s*$''']

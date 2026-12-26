@@ -14,6 +14,8 @@ credentials*
 .terraform/
 *.tfstate*
 *.tfvars
+*.tfplan
+.terraform.tfstate.lock.info
 
 # Python
 .venv/
@@ -25,3 +27,8 @@ __pycache__/
 .DS_Store
 ._*
 .claude/
+
+# Phase 1
+.venv-train/
+experiments/*/
+checkpoints/
