@@ -1,0 +1,40 @@
+{
+  "retrieved": "2026-12-25",
+  "datasets": {
+    "bytedance_alert_trace": {
+      "title": "llm-training-alert-trace",
+      "source": "https://huggingface.co/datasets/bytedance-research/llm-training-alert-trace",
+      "license": "CC-BY-4.0",
+      "revision": "89f843a78b1a278e430215cf23800c9fac6e43c0",
+      "revision_date": "2026-09-03",
+      "paper": "https://doi.org/10.1145/3803437.3805245",
+      "base_url": "https://huggingface.co/datasets/bytedance-research/llm-training-alert-trace/resolve/{revision}/",
+      "files": {
+        "LICENSE": "eaf8d2fe5911161e841e19892612233cb5cd64b62b91e3b34737637d8b29c0b1",
+        "README.md": "e2cbac0595e63e77e0794daff0b4977e4cc1ffe5aed59ee0417a95a8d4c73283",
+        "data/Job1/event_report.csv": "dd2d57f2a92f802bd4afd93317524c0e4bb2ff07bd60cf5815a7701a3e5de405",
+        "data/Job1/meta.json": "5c1d82db17f242bd00c510e9b2614ab5ba5cdf84adf800c33314dd2902cf2a65",
+        "data/README.md": "d9f4dce7cd68a8dcdb8de609251081ec6292233abd7a3aa06e22a6d42199b026",
+        "data/events.parquet": "1c68d1229f0cdd55ac40748f2df65a99e5a5af7b9ba68fff13503ca07f416fc6",
+        "data/jobs.parquet": "efd4013a9e48514485b22e6e839b09f28716d92144f8d36375792c4115ee042c",
+        "data/llm_alert_trace.jsonl": "519af5dc538aea8720f17766a7dc06ac33ad78edefb924832cf79eb5a321fec8",
+        "dataset_card.md": "daba6b87b5b75e70b9bac570c858194612b91f705ad43aa10ff3a35e5ac8e9c3"
+      }
+    },
+    "stepfun_infinitehbd": {
+      "title": "InfiniteHBD-Trace",
+      "source": "https://github.com/stepfun-ai/InfiniteHBD-Trace",
+      "license": "Apache-2.0",
+      "revision": "7aacdc8c3d2352c5b784bc0ea31756e1620daed1",
+      "revision_date": "2025-05-21",
+      "paper": "https://arxiv.org/abs/2502.03885",
+      "base_url": "https://raw.githubusercontent.com/stepfun-ai/InfiniteHBD-Trace/{revision}/",
+      "files": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "README.md": "71583bffdcee351405f6d00979e778628fb8f8733de99fa63d56f7ad9932fe6a",
+        "fault_statistics.json": "de6f73a082892b2c8a157cf1ffb70d00a3e392acd49ff012bd34ebd090866eda",
+        "fault_trace.json": "5871b881b341c9526223c025eda3a9bd2f0f875cf8d53441688ccd953e11b80d"
+      }
+    }
+  }
+}

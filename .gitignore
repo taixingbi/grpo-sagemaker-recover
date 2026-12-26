@@ -1,0 +1,27 @@
+# Raw / derived data: never commit
+datasets/raw/
+*.parquet
+*.jsonl
+
+# Credentials
+.env*
+*.pem
+*.key
+credentials*
+.aws/
+
+# Terraform (future phases)
+.terraform/
+*.tfstate*
+*.tfvars
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+._*
+.claude/

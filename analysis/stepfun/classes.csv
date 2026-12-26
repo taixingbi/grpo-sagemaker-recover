@@ -1,0 +1,23 @@
+Level,Class,count,mean,min,25%,50%,75%,90%,max,total_node_h
+Hardware Failure,GPU,158,155.44,0.07,0.23,16.79,73.41,430.76,2206.82,24560.19
+Other Failure,Unknown Error,144,111.92,0.0,2.08,15.63,68.3,224.57,3143.13,16116.25
+Other Failure,Stress Test Failure,97,34.38,0.0,1.78,14.41,57.35,60.31,607.36,3334.74
+Hardware Failure,Parameter Plane Cable,40,119.51,1.07,10.29,47.39,125.12,232.08,1048.5,4780.46
+Hardware Failure,Fan,33,217.36,0.27,22.56,73.52,234.05,234.06,1748.32,7173.04
+Hardware Failure,NIC,30,256.41,0.01,0.33,11.79,110.33,725.05,2041.85,7692.39
+Hardware Failure,Power Supply,26,439.04,8.72,45.23,351.1,493.23,1315.42,1367.01,11415.07
+Other Failure,Training Task Troubleshooting,14,26.07,1.57,3.69,16.53,38.57,58.0,93.77,364.92
+Software Failure,Other Failures,12,66.68,0.19,16.0,42.99,55.82,191.98,290.77,800.16
+Software Failure,Software Tool,7,41.69,0.97,3.39,16.93,29.53,101.41,208.07,291.81
+Other Failure,Change,4,88.44,4.13,32.41,79.99,136.02,168.2,189.65,353.76
+Hardware Failure,Motherboard,4,64.0,21.72,24.31,42.7,82.4,122.3,148.9,256.02
+Software Failure,File System,3,17.56,1.25,2.68,4.12,25.72,38.68,47.32,52.69
+Hardware Failure,CPU,3,74.65,16.77,18.6,20.44,103.59,153.49,186.75,223.96
+Other Failure,Test,2,2.04,0.34,1.19,2.04,2.89,3.4,3.74,4.08
+Hardware Failure,Riser Card,1,59.51,59.51,59.51,59.51,59.51,59.51,59.51,59.51
+Hardware Failure,RAID Card,1,21.46,21.46,21.46,21.46,21.46,21.46,21.46,21.46
+Other Failure,System Crash,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Hardware Failure,Other Failures,1,19.46,19.46,19.46,19.46,19.46,19.46,19.46,19.46
+Hardware Failure,Motherboard Battery,1,26.1,26.1,26.1,26.1,26.1,26.1,26.1,26.1
+Software Failure,Firmware,1,19.36,19.36,19.36,19.36,19.36,19.36,19.36,19.36
+Software Failure,Operating System,1,13.23,13.23,13.23,13.23,13.23,13.23,13.23,13.23

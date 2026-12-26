@@ -1,0 +1,41 @@
+Level,Class,Desc,count,mean,min,25%,50%,75%,90%,max,total_node_h
+Other Failure,Unknown Error,Unknown Error,144,111.92,0.0,2.08,15.63,68.3,224.57,3143.13,16116.25
+Other Failure,Stress Test Failure,Unknown Error,97,34.38,0.0,1.78,14.41,57.35,60.31,607.36,3334.74
+Hardware Failure,GPU,GPU DBE(Double Bit ECC) > Threshold,60,146.74,0.07,0.21,3.21,51.04,540.7,2124.07,8804.58
+Hardware Failure,Parameter Plane Cable,Link Down,40,119.51,1.07,10.29,47.39,125.12,232.08,1048.5,4780.46
+Hardware Failure,GPU,GPU device unknow error,40,35.92,0.18,0.22,0.33,39.61,89.59,410.0,1436.97
+Hardware Failure,Fan,Speed Critical (Sensor),31,120.59,0.27,21.47,60.0,221.86,234.06,813.31,3738.41
+Hardware Failure,GPU,GPU PCI link width low,25,180.84,0.2,17.12,71.98,246.56,409.44,1079.28,4521.04
+Hardware Failure,Power Supply,Power Supply Failure detected,25,455.05,8.72,56.31,360.74,496.19,1316.75,1367.01,11376.27
+Other Failure,Training Task Troubleshooting,Suspect Machine Offline,14,26.07,1.57,3.69,16.53,38.57,58.0,93.77,364.92
+Software Failure,Other Failures,Unknown Error,12,66.68,0.19,16.0,42.99,55.82,191.98,290.77,800.16
+Hardware Failure,NIC,Rnic Gid Error,11,23.78,0.2,0.32,0.83,35.63,82.02,104.75,261.54
+Hardware Failure,GPU,GPU xid Error,11,34.2,0.75,2.21,13.8,32.57,32.58,235.37,376.22
+Hardware Failure,NIC,NIC Link Speed low,10,673.16,0.02,51.73,233.33,1203.14,2041.74,2041.85,6731.56
+Hardware Failure,GPU,nvidia-smi Timeout,9,30.29,1.48,4.73,25.46,37.3,70.41,90.09,272.65
+Hardware Failure,NIC,NIC Lost,8,85.22,0.01,0.53,2.99,11.34,204.31,651.43,681.73
+Software Failure,Software Tool,Kubelet Date Absent,7,41.69,0.97,3.39,16.93,29.53,101.41,208.07,291.81
+Hardware Failure,GPU,GPU Lost,5,170.4,38.55,42.55,70.68,76.26,404.88,623.97,852.0
+Hardware Failure,Motherboard,Motherboard Failed,4,64.0,21.72,24.31,42.7,82.4,122.3,148.9,256.02
+Other Failure,Change,Y-cables Taken offline,3,78.54,4.13,22.98,41.83,115.74,160.09,189.65,235.62
+Hardware Failure,GPU,GPU P2P Bandwidth Low,3,1312.84,841.13,865.85,890.58,1548.7,1943.57,2206.82,3938.53
+Hardware Failure,Fan,Redundancy Lost,2,1717.31,1686.31,1701.81,1717.31,1732.82,1742.12,1748.32,3434.63
+Hardware Failure,CPU,Machine Check Exception ( Uncorrectable ),2,103.59,20.44,62.02,103.59,145.17,170.12,186.75,207.19
+Software Failure,File System,FS: Multiple Disk FS Error,2,25.72,4.12,14.92,25.72,36.52,43.0,47.32,51.44
+Hardware Failure,GPU,GPU Temperature High,2,2075.17,1950.64,2012.91,2075.17,2137.43,2174.79,2199.69,4150.34
+Other Failure,Test,Temporarily Offline,2,2.04,0.34,1.19,2.04,2.89,3.4,3.74,4.08
+Other Failure,System Crash,Server down,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Software Failure,Operating System,Kernel Panic,1,13.23,13.23,13.23,13.23,13.23,13.23,13.23,13.23
+Software Failure,Firmware,Firmware mismatch,1,19.36,19.36,19.36,19.36,19.36,19.36,19.36,19.36
+Software Failure,File System,FS Readonly,1,1.25,1.25,1.25,1.25,1.25,1.25,1.25,1.25
+Hardware Failure,Motherboard Battery,Low,1,26.1,26.1,26.1,26.1,26.1,26.1,26.1,26.1
+Hardware Failure,GPU,GPU SBE(Single Bit ECC) > Threshold,1,71.62,71.62,71.62,71.62,71.62,71.62,71.62,71.62
+Other Failure,Change,Remote Optical Module Failure,1,118.14,118.14,118.14,118.14,118.14,118.14,118.14,118.14
+Hardware Failure,Riser Card,RiserCard Fault,1,59.51,59.51,59.51,59.51,59.51,59.51,59.51,59.51
+Hardware Failure,RAID Card,Bus Correctable error,1,21.46,21.46,21.46,21.46,21.46,21.46,21.46,21.46
+Hardware Failure,Power Supply,Redundancy Lost,1,38.81,38.81,38.81,38.81,38.81,38.81,38.81,38.81
+Hardware Failure,GPU,GPU device not found,1,26.5,26.5,26.5,26.5,26.5,26.5,26.5,26.5
+Hardware Failure,Other Failures,Unknown Error,1,19.46,19.46,19.46,19.46,19.46,19.46,19.46,19.46
+Hardware Failure,NIC,NIC PCI link Width low,1,17.56,17.56,17.56,17.56,17.56,17.56,17.56,17.56
+Hardware Failure,GPU,Silent Data Corruption,1,109.76,109.76,109.76,109.76,109.76,109.76,109.76,109.76
+Hardware Failure,CPU,Configuration Error,1,16.77,16.77,16.77,16.77,16.77,16.77,16.77,16.77

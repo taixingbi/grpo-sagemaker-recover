@@ -1,0 +1,40 @@
+{
+  "trace_events": 1168,
+  "faults": 584,
+  "unpaired": 0,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "matches_published_statistics": true,
+  "first_day": 3.8955,
+  "last_day": 348.9798,
+  "window_days": 345.0843,
+  "nodes_with_fault": 231,
+  "cluster_nodes": 400,
+  "nonpositive_durations": 14,
+  "duration_h": {
+    "count": 584.0,
+    "mean": 132.84,
+    "std": 341.05,
+    "min": 0.0,
+    "10%": 0.23,
+    "50%": 20.39,
+    "90%": 311.34,
+    "99%": 1966.13,
+    "max": 3143.13
+  },
+  "fault_ratio_time_weighted": {
+    "mean": 0.02340965816178829,
+    "p50": 0.0175,
+    "p99": 0.0775
+  },
+  "faults_per_node_day": 0.004230850258907751,
+  "node_mtbf_days": 236.3591095890411,
+  "nodes_with_repeat_fault": 135,
+  "max_faults_one_node": 14,
+  "faults_within_7d_of_repair": 182,
+  "of_which_same_class": 101,
+  "faults_sharing_exact_start_time": 85,
+  "largest_simultaneous_start": 8,
+  "faults_described_unknown": 254,
+  "share_described_unknown": 0.4349315068493151
+}

@@ -1,0 +1,96 @@
+dataset,source_label,category
+bytedance,gpuremappedrowispending,gpu_hardware
+bytedance,gpuremappedrowbankremapavailabilitynone,gpu_hardware
+bytedance,ecc_page_retirement_recording_event,gpu_hardware
+bytedance,uncorrectable_ecc_error,gpu_hardware
+bytedance,xiderror-63-ecc,gpu_hardware
+bytedance,gpucontainedeccerroroccurred,gpu_hardware
+bytedance,gpu_clock_throttled,gpu_hardware
+bytedance,cuda_driver_shutting_down,gpu_runtime
+bytedance,cuda_err_device_side_assert,gpu_runtime
+bytedance,suspected_cuda_coredump,gpu_runtime
+bytedance,suspected_cuda_coredump2,gpu_runtime
+bytedance,xiderror-31,gpu_runtime
+bytedance,gpu_memory_page_fault,gpu_runtime
+bytedance,nvidia-smi_blocked,gpu_runtime
+bytedance,rdma_link_signal_poor,network
+bytedance,rdma_link_signal_poor_10min,network
+bytedance,rdma_link_flap,network
+bytedance,rdma_link_flap_inc,network
+bytedance,rdma_fec_error_rate,network
+bytedance,rdma_tx_drop_rate_high,network
+bytedance,nic_down,network
+bytedance,s0_down,network
+bytedance,s0_batch_interface_down,network
+bytedance,rx_discards_phy,network
+bytedance,port_xmit_discards,network
+bytedance,symbol_ber_alarm,network
+bytedance,effect_ber_alarm,network
+bytedance,raw_ber_alarm,network
+bytedance,host_port_flapping,network
+bytedance,byteping_r_host_drop,network
+bytedance,out_of_order,network
+bytedance,qp_num_overload,network
+bytedance,continuous_high_retry,network
+bytedance,waiting_barrier,distributed_communication
+bytedance,process_group_nccl_watchdog_stuck,distributed_communication
+bytedance,nccl_conn_status,distributed_communication
+bytedance,nccl_error,distributed_communication
+bytedance,nccl_error_internal_error,distributed_communication
+bytedance,nccl_start_connect_failure,distributed_communication
+bytedance,nccl_op_stuck,distributed_communication
+bytedance,grpc_timeout,distributed_communication
+bytedance,connection_error,distributed_communication
+bytedance,runtime_error_loss_nan,numerical_or_sdc
+bytedance,save_nan_tensor,numerical_or_sdc
+bytedance,sdc_detector_error,numerical_or_sdc
+bytedance,sdc_detector_warning,numerical_or_sdc
+bytedance,python_os_error,software_process
+bytedance,error_on_ray,software_process
+bytedance,fatal_python_segfault,software_process
+bytedance,segmentation_fault,software_process
+bytedance,dataloader_attr_err,software_process
+bytedance,torch_distributed_elastic.streamlog,software_process
+bytedance,task_blocked_long,host_os
+bytedance,rcu_stall,host_os
+bytedance,panic,host_os
+bytedance,gpu_host_ssh_unreachable,host_os
+bytedance,nv_zombie_process_count,host_os
+bytedance,firmware_version_abnormal,host_os
+bytedance,hdfs_iops_error,storage
+bytedance,ext4_fsck_error,storage
+bytedance,failed_to_forward,unclassified
+bytedance,mariana_error,unclassified
+bytedance,mariana_start.streamlog,unclassified
+bytedance,mariana_model_parameter.streamlog,unclassified
+bytedance,evaluation_val_dataloader.streamlog,unclassified
+bytedance,error,unclassified
+bytedance,warn,unclassified
+bytedance,info,unclassified
+bytedance,nic_down_clear,clear_notice
+bytedance,host_clear,clear_notice
+bytedance,host_port_flapping_clear,clear_notice
+bytedance,out_of_order_clear,clear_notice
+bytedance,port_xmit_discards_recover,clear_notice
+stepfun,Hardware Failure / GPU,gpu_hardware
+stepfun,Hardware Failure / Parameter Plane Cable,network
+stepfun,Hardware Failure / NIC,network
+stepfun,Hardware Failure / Power Supply,power_cooling
+stepfun,Hardware Failure / Fan,power_cooling
+stepfun,Hardware Failure / Motherboard,host_hardware
+stepfun,Hardware Failure / Motherboard Battery,host_hardware
+stepfun,Hardware Failure / CPU,host_hardware
+stepfun,Hardware Failure / Riser Card,host_hardware
+stepfun,Hardware Failure / Other Failures,host_hardware
+stepfun,Hardware Failure / RAID Card,storage
+stepfun,Software Failure / File System,storage
+stepfun,Software Failure / Operating System,host_os
+stepfun,Software Failure / Firmware,host_os
+stepfun,Software Failure / Software Tool,host_os
+stepfun,Other Failure / System Crash,host_os
+stepfun,Other Failure / Stress Test Failure,stress_test_failure
+stepfun,Other Failure / Change,operational_action
+stepfun,Other Failure / Test,operational_action
+stepfun,Other Failure / Training Task Troubleshooting,operational_action
+stepfun,Other Failure / Unknown Error,unclassified
+stepfun,Software Failure / Other Failures,unclassified

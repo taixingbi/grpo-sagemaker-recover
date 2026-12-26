@@ -1,0 +1,35 @@
+{
+  "jobs": 98,
+  "gpu_generation": {
+    "Hopper": 95,
+    "Ampere": 3
+  },
+  "event_rows": 344175,
+  "unique_event_rows": 69216,
+  "exact_duplicate_share": 0.7988930050119851,
+  "event_types": 73,
+  "missing_values": 0,
+  "events_outside_job_window": 0,
+  "job_node_labels": 72540,
+  "distinct_nodes": 7921,
+  "faulty_labels": 144,
+  "distinct_faulty_nodes": 120,
+  "nodes_faulty_in_multiple_jobs": 24,
+  "nodes_in_multiple_jobs": 5471,
+  "job_pairs": 4753,
+  "job_pairs_jaccard_ge_0.9": 93,
+  "job_pairs_jaccard_ge_0.5": 257,
+  "faulty_nodes_with_alert": 36,
+  "faulty_nodes_silent": 108,
+  "jobs_with_any_faulty_alerting": 32,
+  "pooled_fisher": {
+    "odds_ratio": 0.9755563992695847,
+    "p_two_sided": 1.0
+  },
+  "within_job_any_alert": {
+    "observed": 36,
+    "expected": 27.61756240975738,
+    "ratio": 1.3035183723267727,
+    "p_greater": 0.01258881486724479
+  }
+}
