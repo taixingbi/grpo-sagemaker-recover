@@ -10,6 +10,7 @@ from monitoring.jobs import describe
 from training.train import load_hyperparameters
 
 CONFIG = Path(__file__).resolve().parents[1] / "configs" / "baseline.json"
+STARTUP_ALLOWANCE = 900  # billed download and upload time, which MaxRuntimeInSeconds does not limit; 5 to 6 minutes measured
 HARD_MAX_RUNTIME = 3600  # seconds; raising it needs a code review, not only a config edit
 MEASURED = ("train_loss", "eval_loss", "grad_norm", "learning_rate", "gpu_peak_gb")
 _RUN_ID = re.compile(r"^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$")
@@ -55,8 +56,8 @@ def parse_hyperparameters(raw: dict[str, str]) -> dict:
 
 
 def max_compute_cost(cfg: dict) -> float:
-    """Upper bound for instance time at the recorded price. Excludes storage and logs."""
-    return cfg["price_usd_per_hour"] * cfg["instance_count"] * cfg["max_runtime_seconds"] / 3600
+    """Runtime limit plus start-up allowance at the recorded price. Excludes storage and logs."""
+    return cfg["price_usd_per_hour"] * cfg["instance_count"] * (cfg["max_runtime_seconds"] + STARTUP_ALLOWANCE) / 3600
 
 
 def image_uri(cfg: dict) -> str:

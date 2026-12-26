@@ -8,6 +8,6 @@
   "kill_after_checkpoint": 50,
   "kill_delay_seconds": [5, 25],
   "seed_checkpoint_step": 150,
-  "timeout_seconds": 360,
+  "timeout_seconds": 80,
   "eval_loss_tolerance": 0.005
 }

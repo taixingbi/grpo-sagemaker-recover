@@ -18,7 +18,7 @@ That is 3% of the $10 target.
 | | Expected | Maximum |
 |---|---|---|
 | Runtime | 7 min | 30 min |
-| Compute | $0.09 | $0.37 |
+| Compute | $0.09 | $0.55 (corrected in Phase 2A: the runtime limit excludes download time) |
 
 ## Residual charges
 

@@ -64,6 +64,18 @@ Progress is logged every 10 steps, so step-based measures have that resolution. 
 |---|---|
 | Budget | $10, of which $8.50 for compute and $1.50 reserved for storage, requests and transfer |
 | Expected compute | about $4 |
-| Per job | at most 30 minutes and $0.37 |
+| Per job | at most 30 minutes and $0.37 (corrected after the pilot, see below) |
 
 Before each launch the controller reserves the job's worst case and refuses if the total could pass the limit. Reservations become actual cost when a job ends. S3 objects of finished episodes are deleted, after hashes and metrics are recorded.
+
+## Changes after the pilot
+
+The six pilots ran on 2026-12-26. Five injections worked. These changes apply to the other 24 episodes.
+
+| Change | Reason |
+|---|---|
+| F05 limit is 80 seconds, was 360 | The pilot (`69d29c5870`) completed normally: billed for 455 seconds under a 360-second limit. `MaxRuntimeInSeconds` covered only the `Training` stage, about 136 seconds, not the download. Checkpoint 50 is saved about 41 seconds into that stage and the run ends at about 127, so 80 interrupts it midway. The pilot stays in the dataset as a failed injection, so F05 has at most four valid episodes |
+| Each reservation includes 900 seconds more, and a job passing its reserved time is stopped | For the same reason, the old per-job maximum of $0.37 was too low. The maximum is now $0.55. The $10 budget and $8.50 compute limit are unchanged |
+| Final models are checked while the next job runs | Each check downloads 500 MB and took 3 to 5 minutes. The checks themselves are unchanged |
+
+The labels, recovery actions, measures and tolerance are unchanged.

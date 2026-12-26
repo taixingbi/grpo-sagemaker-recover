@@ -59,6 +59,8 @@ def main() -> int:
     else:
         files = [PRIVATE / "episodes" / f"{e['id']}.json" for e in order]
         states = [s for s in (json.loads(f.read_text()) for f in files if f.exists()) if s["attempts"]]
+        if waiting := [s["episode"]["id"] for s in states if any("to_verify" in a for a in s["attempts"].values())]:
+            sys.exit(f"models not checked yet: {waiting}")
         ref = records.reference(states)
         states.sort(key=lambda s: s["episode"]["id"])  # run order would hint at the label
         obs = [records.observation(s) for s in states]

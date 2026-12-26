@@ -26,7 +26,7 @@ scripts/run_all.sh                             # reproduce the Phase 0 analysis
 scripts/check.sh                               # all tests and scans, CPU only
 ```
 
-A SageMaker job costs about $0.09, and at most $0.37. Follow the [runbook](docs/runbook.md).
+A SageMaker job costs about $0.09, and at most $0.55. Follow the [runbook](docs/runbook.md).
 
 ## Layout
 

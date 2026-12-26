@@ -85,7 +85,7 @@ class FakeAWS:
                 100 if old and old["StoppingCondition"]["MaxRuntimeInSeconds"] < 600 else 50 if "child.kill" in self.code[f"inputs/{run}-1/code"]["launch.py"].decode() else 0
             events = ([ev("resume", 0, checkpoint=f"checkpoint-{step}")] if step else []) + [ev("metric", s) for s in range(step + 10, 201, 10)]
         t = lambda x: datetime.fromtimestamp(self.now + x, timezone.utc)  # noqa: E731
-        d = {"TrainingJobName": name, "TrainingJobStatus": end, "SecondaryStatus": sec, "FailureReason": reason, "HyperParameters": r["HyperParameters"],
+        d = {"TrainingJobName": name, "TrainingJobStatus": end, "SecondaryStatus": sec, "FailureReason": reason, "ModelArtifacts": {"S3ModelArtifacts": f"s3://b/runs/{run}/{name}/model.tar.gz"}, "HyperParameters": r["HyperParameters"],
              "CreationTime": t(0), "TrainingEndTime": t(450), "TrainingTimeInSeconds": 400, "BillableTimeInSeconds": 400, "ResourceConfig": r["ResourceConfig"],
              "StoppingCondition": r["StoppingCondition"], "InputDataConfig": r["InputDataConfig"], "_events": events, "_ck": ck_,
              "SecondaryStatusTransitions": [{"Status": "Downloading", "StartTime": t(50), "EndTime": t(290)}, {"Status": "Training", "StartTime": t(290), "EndTime": t(450)}, {"Status": sec, "StartTime": t(450)}]}
@@ -154,6 +154,26 @@ def test_ledger_reserves_worst_case_and_survives_restart(tmp_path):
     assert b.committed == pytest.approx(0.6) and b.settled == pytest.approx(0.1)
 
 
+def test_reservation_covers_the_download_time_the_limit_ignores():
+    ep = next(e for e in ORDER if e["scenario"] == "F05")
+    cfg, _ = sc.request(CFG, P, ep, 1, bucket="b", role_arn=FakeAWS.role_arn, inputs_prefix="inputs/x")
+    assert job.max_compute_cost(cfg) > 455 * CFG["price_usd_per_hour"] / 3600  # billed by the pilot
+
+
+def test_job_past_its_reserved_time_is_stopped(monkeypatch):
+    from injection import platform as pf
+    aws, now, stopped = object.__new__(pf.Platform), [1000.0], []
+    aws.sm = None
+    start = datetime.fromtimestamp(1000, timezone.utc)
+    monkeypatch.setattr(pf.time, "time", lambda: now[0])
+    monkeypatch.setattr(pf.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    monkeypatch.setattr(jobs, "describe", lambda sm, n: {"TrainingJobStatus": "Stopped" if stopped else "InProgress", "SecondaryStatus": "Downloading",
+                                                         "TrainingStartTime": start, "StoppingCondition": {"MaxRuntimeInSeconds": 80}})
+    monkeypatch.setattr(pf.job, "stop", lambda sm, n: stopped.append(now[0]))
+    assert aws.wait("j", timeout=5000)["TrainingJobStatus"] == "Stopped"
+    assert len(stopped) == 1 and 1980 < stopped[0] <= 2000
+
+
 def test_runner_stops_before_exceeding_the_budget(tmp_path):
     r = runner(tmp_path, FakeAWS(), limit=1.0)
     with pytest.raises(BudgetExceeded):
@@ -214,10 +234,36 @@ def test_fault_that_does_not_fire_is_kept_and_flagged(tmp_path):
 def test_unverified_model_is_not_a_recovery(tmp_path):
     aws = FakeAWS()
     r = runner(tmp_path, aws)
-    r.run(ORDER[0], {})
+    r.run_all(ORDER[:1], ORDER)
     aws.verify_model = lambda d: {"ok": True, "problems": [], "step": 200, "eval_loss": 2.5}
-    st = r.run(ORDER[1], {})
+    r.run_all(ORDER[1:2], ORDER)
+    st = r.load(ORDER[1])
     assert records.outcome(st, records.reference([r.load(ORDER[0])]), 0.005)["recovered"] is False
+
+
+def test_model_check_is_retried_and_always_precedes_cleanup(tmp_path):
+    class Flaky(FakeAWS):
+        failed = False
+
+        def verify_model(self, d):
+            uri = d["ModelArtifacts"]["S3ModelArtifacts"]
+            if not self.failed:
+                self.failed = True
+                raise ConnectionError("network")
+            time.sleep(0.01)  # slower than the simulated jobs, so checks queue up
+            self.log.append(("checked", "runs/" + uri.split("/")[4]))
+            return {"ok": True, "problems": [], "step": 200, "eval_loss": 2.0562}
+    aws = Flaky()
+    r = runner(tmp_path, aws)
+    try:
+        r.run_all(ORDER, ORDER)
+    except ConnectionError:  # the failed check was only reached at the end: a restart repeats it, not the jobs
+        r.run_all(ORDER, ORDER)
+    assert len(aws.jobs) == 55
+    for st in states(r):
+        run = f"runs/{st['episode']['id']}"
+        assert aws.log.index(("checked", run)) < aws.log.index(("cleanup", run))
+        assert not any("to_verify" in a for a in st["attempts"].values())
 
 
 # --- S3 damage and restore ---

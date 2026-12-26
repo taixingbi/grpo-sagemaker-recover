@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import time
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
 from injection import scenarios as sc
@@ -70,7 +71,7 @@ class Runner:
         self.ledger.settle(name, (billed or 0) * cfg["price_usd_per_hour"] / 3600, billed)
         a = {"job": name, "request": self.visible_request(req), "evidence": self.aws.evidence(d)}
         if d["TrainingJobStatus"] == "Completed":
-            a["model"] = self.aws.verify_model(d)
+            a["to_verify"] = {"ModelArtifacts": d["ModelArtifacts"]}  # checked in the background; see verify_pending
         st["attempts"][key] = a
         self.save(st)
         return a
@@ -101,13 +102,41 @@ class Runner:
         self.save(st)
         return st
 
+    # --- model checks: about 500 MB each, so they run beside the next job. Only this thread writes state. ---
+    def verify_pending(self, pool: ThreadPoolExecutor, checks: dict[tuple, Future], schedule: list[dict], final: bool = False) -> None:
+        """Start checks for completed jobs and record finished ones. With `final`, wait for all and raise on failure."""
+        for ep in schedule:
+            st = self.load(ep)
+            for n, a in st["attempts"].items():
+                if not st["done"] or "to_verify" not in a:
+                    continue
+                f = checks.get((ep["id"], n)) or checks.setdefault((ep["id"], n), pool.submit(self.aws.verify_model, a["to_verify"]))
+                if not final and not f.done():
+                    continue
+                if error := f.exception():
+                    if final:
+                        raise error
+                    print(f"model check of {a['job']} will be retried: {type(error).__name__}", flush=True)
+                    del checks[(ep["id"], n)]
+                    continue
+                a["model"] = f.result()
+                del a["to_verify"]
+                self.save(st)
+
     def run_all(self, episodes: list[dict], schedule: list[dict]) -> None:
         controls = {e["repetition"]: e["id"] for e in schedule if e["scenario"] == "C00"}
-        for i, ep in enumerate(episodes, 1):
-            st = self.run(ep, controls)
-            print(f"{time.strftime('%T')} episode {i}/{len(episodes)} {ep['id']} attempts={[status(a) for a in st['attempts'].values()]} "
-                  f"settled=${self.ledger.settled:.3f}", flush=True)
-            self.sweep(schedule)
+        checks: dict[tuple, Future] = {}
+        with ThreadPoolExecutor(1) as pool:
+            try:
+                for i, ep in enumerate(episodes, 1):
+                    st = self.run(ep, controls)
+                    print(f"{time.strftime('%T')} episode {i}/{len(episodes)} {ep['id']} attempts={[status(a) for a in st['attempts'].values()]} "
+                          f"settled=${self.ledger.settled:.3f}", flush=True)
+                    self.verify_pending(pool, checks, schedule)
+                    self.sweep(schedule)
+            finally:  # also after a budget stop: finished jobs still get their check
+                self.verify_pending(pool, checks, schedule, final=True)
+                self.sweep(schedule)
 
     def sweep(self, schedule: list[dict]) -> None:
         """Delete S3 objects of finished episodes. A control is kept until its dependent episode is finished."""
@@ -116,7 +145,8 @@ class Runner:
             st = states[e["id"]]
             needed = e["scenario"] == "C00" and any(
                 x["scenario"] == "F03" and x["repetition"] == e["repetition"] and not states[x["id"]]["done"] for x in schedule)
-            if st["done"] and not needed and "cleanup" not in st["steps"]:
+            unchecked = any("to_verify" in a for a in st["attempts"].values())
+            if st["done"] and not unchecked and not needed and "cleanup" not in st["steps"]:
                 prefixes = [f"runs/{e['id']}"] + [f"inputs/{e['id']}-{n}" for n in st["attempts"]]
                 self.once(st, "cleanup", lambda: [self.aws.cleanup(x) for x in prefixes])
 

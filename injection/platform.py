@@ -37,8 +37,24 @@ class Platform:
         job.submit(self.sm, cfg, request, approved_usd=job.max_compute_cost(cfg))
 
     def wait(self, name: str, timeout: float) -> dict:
-        return jobs.wait(self.sm, name, timeout=timeout, poll=15, on_change=lambda d: print(
-            time.strftime("%T"), name, d["TrainingJobStatus"], d.get("SecondaryStatus"), flush=True))
+        """Wait for the end, and stop a job whose billed time passes what the budget reserved for it."""
+        stop_at = None
+
+        def on_change(d: dict) -> None:
+            nonlocal stop_at
+            print(time.strftime("%T"), name, d["TrainingJobStatus"], d.get("SecondaryStatus"), flush=True)
+            if start := d.get("TrainingStartTime"):  # billing starts here
+                stop_at = start.timestamp() + d["StoppingCondition"]["MaxRuntimeInSeconds"] + job.STARTUP_ALLOWANCE
+
+        def sleep(seconds: float) -> None:
+            nonlocal stop_at
+            if stop_at and time.time() > stop_at:
+                print(f"{time.strftime('%T')} {name} stopped: passed its reserved time", flush=True)
+                job.stop(self.sm, name)
+                stop_at = None
+            time.sleep(seconds)
+
+        return jobs.wait(self.sm, name, timeout=timeout, poll=15, on_change=on_change, sleep=sleep)
 
     def evidence(self, d: dict) -> dict:
         """Everything SageMaker, CloudWatch and S3 show about a finished job."""

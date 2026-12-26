@@ -34,7 +34,7 @@ source scripts/env.sh
 PY=.venv-train/bin/python
 $PY scripts/sm.py upload --bucket $BUCKET --yes
 $PY scripts/sm.py plan   --run-id <id> --bucket $BUCKET --role-arn $ROLE_ARN
-$PY scripts/sm.py submit --run-id <id> --bucket $BUCKET --role-arn $ROLE_ARN --approve-usd 0.37   # PAID
+$PY scripts/sm.py submit --run-id <id> --bucket $BUCKET --role-arn $ROLE_ARN --approve-usd 0.56   # PAID
 $PY scripts/sm.py wait    grpo-sm-recover-<id>-a1
 $PY scripts/sm.py collect grpo-sm-recover-<id>-a1
 $PY scripts/sm.py verify-model grpo-sm-recover-<id>-a1
