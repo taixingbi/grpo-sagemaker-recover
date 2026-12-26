@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from monitoring.aws import call
-from training.checkpointing import MANIFEST, verify
+from training.checkpointing import MANIFEST, is_marker, verify
 
 _CKPT = re.compile(r"^checkpoint-(\d+)/(.+)$")
 
@@ -35,7 +35,7 @@ def inspect_checkpoints(s3, uri: str) -> list[dict]:
     bucket, prefix = split_uri(uri.rstrip("/") + "/")
     found: dict[int, dict[str, int]] = {}
     for o in list_objects(s3, bucket, prefix):
-        if m := _CKPT.match(o["Key"][len(prefix):]):
+        if (m := _CKPT.match(o["Key"][len(prefix):])) and not is_marker(o["Key"]):
             found.setdefault(int(m[1]), {})[m[2]] = o["Size"]
     report = []
     for step, objs in sorted(found.items(), reverse=True):
@@ -45,7 +45,7 @@ def inspect_checkpoints(s3, uri: str) -> list[dict]:
         else:
             body = call(s3, "get_object", Bucket=bucket, Key=f"{prefix}checkpoint-{step}/{MANIFEST}")["Body"].read()
             try:
-                expected = json.loads(body)["files"]
+                expected = {f: m for f, m in json.loads(body)["files"].items() if not is_marker(f)}
             except (ValueError, KeyError):
                 problems.append("manifest unreadable")
             else:

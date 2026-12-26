@@ -222,6 +222,18 @@ def test_damaged_checkpoint_falls_back(tmp_path, damage, expected):
     assert best == old and expected in rejected["checkpoint-2"][0]
 
 
+def test_sagemaker_upload_markers_are_ignored(tmp_path):
+    """Regression: the first SageMaker run listed these transient files, so every checkpoint looked incomplete."""
+    d = checkpoint(tmp_path, 1)
+    for suffix in ("uploaded", "uploading"):
+        (d / f"model.safetensors.sagemaker-{suffix}").write_text("")
+    manifest = ck.write_manifest(d, step=1)
+    assert set(manifest["files"]) == {"model.safetensors", "trainer_state.json"}
+    manifest["files"]["config.json.sagemaker-uploaded"] = {"size": 0, "sha256": ""}  # as written by the first run
+    (d / ck.MANIFEST).write_text(json.dumps(manifest))
+    assert ck.verify(d) == []
+
+
 # --- S3, logs, cleanup (moto) ---
 
 @pytest.fixture

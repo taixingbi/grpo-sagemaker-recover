@@ -11,7 +11,13 @@ import re
 from pathlib import Path
 
 MANIFEST = "integrity.json"
+# SageMaker adds and removes these marker files next to ours while it uploads.
+_MARKER = re.compile(r"\.sagemaker-upload(ing|ed)$")
 _STEP = re.compile(r"^checkpoint-(\d+)$")
+
+
+def is_marker(name: str) -> bool:
+    return bool(_MARKER.search(name))
 
 
 def sha256(path: Path) -> str:
@@ -25,7 +31,7 @@ def write_manifest(directory: Path, **extra) -> dict:
     files = {
         str(p.relative_to(directory)): {"size": p.stat().st_size, "sha256": sha256(p)}
         for p in sorted(directory.rglob("*"))
-        if p.is_file() and p.name != MANIFEST
+        if p.name != MANIFEST and not is_marker(p.name) and p.is_file()
     }
     manifest = {**extra, "files": files}
     tmp = directory / f".{MANIFEST}.tmp"
@@ -43,6 +49,7 @@ def verify(directory: Path) -> list[str]:
         return ["manifest missing (incomplete save or upload)"]
     except (ValueError, KeyError, TypeError) as e:
         return [f"manifest unreadable: {type(e).__name__}"]
+    files = {rel: meta for rel, meta in files.items() if not is_marker(rel)}
     if not files:
         return ["manifest lists no files"]
     problems = []
