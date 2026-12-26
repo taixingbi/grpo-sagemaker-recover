@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 2A - 2026-12-26
+
+- Added the fault injection benchmark (`injection/`, `scripts/phase2a.py`), a spending ledger across jobs, and a common entry point for training.
+- Ran 30 episodes in 48 SageMaker jobs. Added the dataset and six Phase 2A reports.
+- The timeout injection failed twice and was corrected twice. Both failed episodes are kept.
+- Fixed: the maximum cost per job ignored download time. It is $0.55, not $0.37.
+- SageMaker taxonomy: added the messages observed for five failures.
+
 ## Phase 1 - 2026-12-26
 
 - Added the Terraform stack, SFT workload, operations modules, `scripts/sm.py` and local checks.

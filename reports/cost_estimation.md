@@ -41,9 +41,9 @@ Nothing runs between jobs. To stop storage charges now, use the [cleanup steps](
 
 | Control | Limits spending? |
 |---|---|
-| Runtime limit in the job and in IAM | Yes, per job |
+| Runtime limit in the job and in IAM | Partly: download time and a delay of about two minutes come on top |
 | Allowed instance type in IAM | Yes |
 | Quota of one instance | Yes, at most $0.74 per hour |
 | `submit --approve-usd` | Yes, per command |
 | AWS budget ($10 per month) | **No.** Alerts only, delayed, and none are sent until an email is set |
-| Limit across several jobs | **Missing.** Needed before an agent can submit jobs |
+| Limit across several jobs | Added in Phase 2A for its own controller. Still needed before an agent can submit jobs |

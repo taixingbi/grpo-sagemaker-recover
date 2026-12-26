@@ -2,7 +2,7 @@
 
 This is taxonomy **B**: failures documented by AWS or implied by how the platform works. It is separate from taxonomy A in [failure_taxonomy.md](failure_taxonomy.md), which is built from public incident data. **B has no frequencies.** Do not combine the two.
 
-No fault was injected in Phase 1. "Reproduce" columns are plans for Phase 2A.
+Phase 2A reproduced five of these failures. See [observed messages](#observed-in-phase-2a).
 
 ## Evidence
 
@@ -10,9 +10,9 @@ No fault was injected in Phase 1. "Reproduce" columns are plans for Phase 2A.
 |---|---|
 | **D** | Documented by AWS; source linked |
 | **P** | Inferred from documented platform behavior; exact error text not confirmed |
-| **O** | Observed in this project; see [validation_results.md](validation_results.md) |
+| **O** | Observed in this project; see [validation_results.md](validation_results.md) and [Phase 2A](phase2a_fault_injection_results.md) |
 
-AWS's knowledge-center page on training job errors returned HTTP 403, so its content is not used. Exact `FailureReason` strings for most categories remain unconfirmed until Phase 2A records them.
+AWS's knowledge-center page on training job errors returned HTTP 403, so its content is not used. Exact `FailureReason` strings are confirmed only for the five failures below.
 
 ## Where a failure appears
 
@@ -35,7 +35,7 @@ All categories can be examined with `DescribeTrainingJob`. "Logs" means the Clou
 | Container startup failure | P | Fails before the first log event | Wrong entry point, missing code channel, GPU driver mismatch | Fix the request, resubmit | Yes | Yes, directly | ~$0.05 |
 | Dependency or package error | O (locally) | `ImportError` in logs, phase `import` | Version conflict, missing package | Pin versions, rebuild | Yes | Yes, directly | ~$0.05 |
 | Invalid training configuration | [D](https://docs.aws.amazon.com/sagemaker/latest/dg/common-info-all-sagemaker-models-logs.html) | `ValidationException` from the API, or `ValueError` in logs | Bad type, range or name | Correct the value. Most are caught locally at no cost | Yes | Yes, directly | $0 to $0.05 |
-| S3 input or output error | [D](https://docs.aws.amazon.com/sagemaker/latest/dg/common-info-all-sagemaker-models-logs.html) for a wrong location | Fails in `Downloading` or `Uploading` | Wrong prefix, deleted object, missing permission | Correct the path or policy | Yes | Yes, in our own prefix | ~$0 to $0.05 |
+| S3 input or output error | [D](https://docs.aws.amazon.com/sagemaker/latest/dg/common-info-all-sagemaker-models-logs.html) for a wrong location | O: an empty prefix is rejected by the API. Other cases fail in `Downloading` or `Uploading` | Wrong prefix, deleted object, missing permission | Correct the path or policy | Yes | Yes, in our own prefix | ~$0 to $0.05 |
 | IAM permission error | [D](https://docs.aws.amazon.com/sagemaker/latest/APIReference/CommonErrors.html) | `AccessDeniedException` (HTTP 403), or a failure during download | Caller lacks the action or `iam:PassRole`; execution role lacks S3, ECR or logs | A person changes the policy. **Never an agent** | Yes, by an administrator | Yes, with a dedicated restricted role | ~$0 |
 | ECR image access error | P | Fails before container start, no logs | Wrong digest or Region, missing pull permission | Correct the URI or policy | Yes | Yes, directly | ~$0 |
 | Checkpoint failure | [D](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-troubleshooting-model-parallel.html) for large uploads; O locally for corruption | `CheckpointError`, failed verification, missing manifest | Partial upload, corruption, deletion mirrored to S3, changed code | Use an older valid checkpoint; restore an S3 version | Usually | Yes, on copies | ~$0.05 |
@@ -46,6 +46,18 @@ All categories can be examined with `DescribeTrainingJob`. "Logs" means the Clou
 | Distributed communication error | [D](https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-troubleshooting-data-parallel.html) | NCCL error, stall, low GPU utilization | Dead peer, security group, unequal batches, out of memory | Restart all ranks from checkpoint | Usually | Needs two nodes or GPUs; outside Phase 1 | ~$0.50 |
 | GPU hardware fault | [D](https://docs.aws.amazon.com/sagemaker/latest/dg/model-checkpoints-cluster-repair.html) | Uncorrectable ECC error, "Repairing training cluster due to hardware failure" | Physical defect | SageMaker repairs and restarts by itself; report the job to AWS | No | **Simulation only.** Must be labelled simulated, never presented as a physical fault | $0 locally |
 | AWS internal error | [D](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_RetryStrategy.html) | `InternalServerError` | Service side | `RetryStrategy`, or resubmit | No | **Simulation only** | $0 locally |
+
+## Observed in Phase 2A
+
+| Failure | Status | Message |
+|---|---|---|
+| CUDA out of memory | `Failed` | `AlgorithmError: {"error_type": "OutOfMemoryError", ...}, exit code: 1` |
+| Process termination by SIGKILL | `Failed` | `AlgorithmError: , exit code: 137` |
+| Corrupted checkpoint | `Failed` | `AlgorithmError: {"error_type": "CheckpointError", ...}, exit code: 1` |
+| Empty S3 input prefix | No job | `ValidationException`: `No S3 objects found under S3 URL ...` |
+| Training job timeout | `Stopped`, `MaxRuntimeExceeded` | Empty `FailureReason` |
+
+The JSON part is written by our training script. SageMaker began to stop timed-out jobs about two minutes after their limit, measured from the start of the `Training` stage.
 
 ## Misleading symptoms
 

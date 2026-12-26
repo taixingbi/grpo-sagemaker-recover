@@ -95,3 +95,5 @@ This departs from the one-correction rule above. The project owner approved it o
 - **Record:** both earlier attempts stay in the dataset as failed injections. F05 can have at most three valid episodes.
 - **Weaker check:** no control has 800 steps, so eval loss and excess GPU time are not compared for these episodes. Completion, step count, model hashes and the resume point still are.
 - **Shortcut in the data:** `max_steps` is 800 only in these episodes, so it gives the label away. They must not be used to test whether an agent can recognise a timeout.
+
+**Outcome:** the first episode was stopped by the limit, so the other two ran. All three injections worked. See [results](phase2a_fault_injection_results.md).
