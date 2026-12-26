@@ -32,3 +32,6 @@ __pycache__/
 .venv-train/
 experiments/*/
 checkpoints/
+
+# Phase 2A: the reviewed, scrubbed dataset is tracked; everything raw stays in experiments/
+!datasets/phase2a/**/*.jsonl

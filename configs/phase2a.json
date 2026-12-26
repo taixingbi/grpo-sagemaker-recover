@@ -1,0 +1,13 @@
+{
+  "seed": 20261226,
+  "repetitions": 5,
+  "scenarios": ["C00", "F01", "F02", "F03", "F04", "F05"],
+  "budget_usd": 10.0,
+  "non_compute_allowance_usd": 1.5,
+  "oom_batch_size": 32,
+  "kill_after_checkpoint": 50,
+  "kill_delay_seconds": [5, 25],
+  "seed_checkpoint_step": 150,
+  "timeout_seconds": 360,
+  "eval_loss_tolerance": 0.005
+}

@@ -8,6 +8,7 @@ logs=$(mktemp -d); trap 'rm -rf "$logs"' EXIT
 start() { names+=("$1"); shift; "$@" >"$logs/${#names[@]}" 2>&1 & pids+=($!); }
 start "phase 0 tests"  .venv/bin/python -m pytest -q tests/test_phase0.py
 start "ops tests"      .venv-train/bin/python -m pytest -q tests/test_ops.py
+start "phase 2a tests" .venv-train/bin/python -m pytest -q tests/test_phase2a.py
 start "training tests" .venv-train/bin/python -m pytest -q tests/test_training_local.py
 start "terraform"      bash -c 'terraform fmt -check -recursive terraform && terraform -chdir=terraform init -backend=false -input=false >/dev/null && terraform -chdir=terraform validate -no-color'
 command -v gitleaks >/dev/null && start "secret scan" gitleaks dir --no-banner --redact --config .gitleaks.toml .
