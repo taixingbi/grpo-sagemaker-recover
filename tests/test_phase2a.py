@@ -49,7 +49,10 @@ class FakeAWS:
     damage_checkpoint = lambda self, run, step, offset: self.damaged.add(run) or {"offset": 1}  # noqa: E731
     restore_checkpoint = lambda self, run, step: self.damaged.discard(run) or {"removed_versions": 1}  # noqa: E731
     cleanup = lambda self, prefix: self.log.append(("cleanup", prefix)) or {"deleted": True}  # noqa: E731
-    verify_model = lambda self, d: {"ok": True, "problems": [], "step": 200, "eval_loss": 2.0562}  # noqa: E731
+
+    def verify_model(self, d):
+        steps = int(self.jobs[d["ModelArtifacts"]["S3ModelArtifacts"].split("/")[5]]["HyperParameters"]["max_steps"])
+        return {"ok": True, "problems": [], "step": steps, "eval_loss": 2.0562 if steps == 200 else 1.9}
 
     def submit(self, cfg, r):
         if self.crash_on == len(self.jobs):
@@ -83,7 +86,7 @@ class FakeAWS:
             old = {x["TrainingJobName"]: x for x in self.jobs.values()}[name[:-1] + "1"] if name[:-1] + "1" in self.jobs else None
             step = 150 if any(c == ("copy", x, run) for c in self.log for x in [c[1]] if c[0] == "copy") else \
                 100 if old and old["StoppingCondition"]["MaxRuntimeInSeconds"] < 600 else 50 if "child.kill" in self.code[f"inputs/{run}-1/code"]["launch.py"].decode() else 0
-            events = ([ev("resume", 0, checkpoint=f"checkpoint-{step}")] if step else []) + [ev("metric", s) for s in range(step + 10, 201, 10)]
+            events = ([ev("resume", 0, checkpoint=f"checkpoint-{step}")] if step else []) + [ev("metric", s) for s in range(step + 10, int(r["HyperParameters"]["max_steps"]) + 1, 10)]
         t = lambda x: datetime.fromtimestamp(self.now + x, timezone.utc)  # noqa: E731
         d = {"TrainingJobName": name, "TrainingJobStatus": end, "SecondaryStatus": sec, "FailureReason": reason, "ModelArtifacts": {"S3ModelArtifacts": f"s3://b/runs/{run}/{name}/model.tar.gz"}, "HyperParameters": r["HyperParameters"],
              "CreationTime": t(0), "TrainingEndTime": t(450), "TrainingTimeInSeconds": 400, "BillableTimeInSeconds": 400, "ResourceConfig": r["ResourceConfig"],
@@ -125,7 +128,9 @@ def test_requests_differ_only_by_the_injected_fault():
             s = json.dumps(r).replace(f"{ep['id']}-a{attempt}", "J").replace(f"{ep['id']}-{attempt}", "C").replace(ep["id"], "I")
             base[ep["scenario"], attempt] = s
     normal = base["C00", 1]
-    assert all(v == normal for (s, n), v in base.items() if n == 2 or s in {"F02", "F03"})
+    longer = normal.replace('"max_steps": "200"', '"max_steps": "800"')
+    assert base["F05", 2] == longer != normal
+    assert all(v == normal for (s, n), v in base.items() if (n == 2 and s != "F05") or s in {"F02", "F03"})
     assert all(base[s, 1] != normal for s in ("F01", "F04", "F05"))
 
 
@@ -203,6 +208,7 @@ def test_simulated_benchmark(tmp_path, reject):
         assert not sc.leaks(json.dumps(obs)) and "123456789012" not in json.dumps(obs)
         assert out["recovered"] is (None if lab["scenario"] == "C00" else True), out
         assert "cleanup" in st["steps"]
+        assert out["checks"]["eval_loss_close"] is (None if lab["scenario"] == "F05" else True)
         want = {"F02": 50, "F03": 150, "F05": 100}.get(lab["scenario"], 0)
         assert out.get("resumed_from_step", 0) == want
     # a control's checkpoint outlives the episode that depends on it

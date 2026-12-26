@@ -74,8 +74,24 @@ The six pilots ran on 2026-12-26. Five injections worked. These changes apply to
 
 | Change | Reason |
 |---|---|
-| F05 limit is 80 seconds, was 360 | The pilot (`69d29c5870`) completed normally: billed for 455 seconds under a 360-second limit. `MaxRuntimeInSeconds` covered only the `Training` stage, about 136 seconds, not the download. Checkpoint 50 is saved about 41 seconds into that stage and the run ends at about 127, so 80 interrupts it midway. The pilot stays in the dataset as a failed injection, so F05 has at most four valid episodes |
-| Each reservation includes 900 seconds more, and a job passing its reserved time is stopped | For the same reason, the old per-job maximum of $0.37 was too low. The maximum is now $0.55. The $10 budget and $8.50 compute limit are unchanged |
+| F05 limit is 80 seconds, was 360 | The pilot (`69d29c5870`) completed normally: billed for 455 seconds under a 360-second limit. At the time this was read as the limit covering only the `Training` stage, about 136 seconds, and not the download. Checkpoint 50 is saved about 41 seconds into that stage and the run ends at about 127, so 80 interrupts it midway. The pilot stays in the dataset as a failed injection, so F05 has at most four valid episodes. **This correction also failed, see below** |
+| Each reservation includes 900 seconds more, and a job passing its reserved time is stopped | The pilot was billed for longer than its limit, so the old per-job maximum of $0.37 was too low. The maximum is now $0.55. The $10 budget and $8.50 compute limit are unchanged |
 | Final models are checked while the next job runs | Each check downloads 500 MB and took 3 to 5 minutes. The checks themselves are unchanged |
 
 The labels, recovery actions, measures and tolerance are unchanged.
+
+### The F05 correction did not work
+
+Episode `3b302bebdd` ran with the 80-second limit and also completed. Its `Training` stage lasted 130 seconds and it was billed for 431. So the limit is not enforced promptly even within that stage, and the explanation above is incomplete. AWS documentation says a job is ended when it reaches the limit but not how soon.
+
+F05 has used its one correction. Its other three episodes were put on hold and the remaining scenarios continued without them.
+
+### Second F05 correction
+
+This departs from the one-correction rule above. The project owner approved it on 2026-12-26, and it was written down before it ran.
+
+- **Change:** the three held F05 episodes train for 800 steps instead of 200, in both attempts, with a limit of 180 seconds in the first. The recovery restores 1,800 seconds and resumes. Training is expected to need about 7 minutes, so the limit has several minutes to act.
+- **Stop rule:** one episode runs first. If the limit does not stop it, the other two do not run.
+- **Record:** both earlier attempts stay in the dataset as failed injections. F05 can have at most three valid episodes.
+- **Weaker check:** no control has 800 steps, so eval loss and excess GPU time are not compared for these episodes. Completion, step count, model hashes and the resume point still are.
+- **Shortcut in the data:** `max_steps` is 800 only in these episodes, so it gives the label away. They must not be used to test whether an agent can recognise a timeout.

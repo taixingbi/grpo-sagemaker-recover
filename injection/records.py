@@ -93,8 +93,12 @@ def outcome(st: dict, reference: dict, tolerance: float) -> dict:
     billed = {n: 0 if "rejected" in a else a["evidence"]["metadata"]["billable_seconds"] or 0 for n, a in atts.items()}
     out = {"episode": ep["id"], "attempts": {n: status(a) for n, a in atts.items()}, "billed_seconds": billed, "notes": st["notes"]}
     model = final.get("model")
-    checks = {"completed": status(final) == "Completed", "all_steps": bool(model) and model["step"] == 200, "model_hashes": bool(model) and model["ok"],
+    steps = int(final["request"]["hyperparameters"]["max_steps"])
+    comparable = steps == int(reference["max_steps"])  # the controls say nothing about a run of another length
+    checks = {"completed": status(final) == "Completed", "all_steps": bool(model) and model["step"] == steps, "model_hashes": bool(model) and model["ok"],
               "eval_loss_close": bool(model) and model["eval_loss"] is not None and abs(model["eval_loss"] - reference["eval_loss"]) <= tolerance}
+    if not comparable:
+        checks["eval_loss_close"] = None
     out |= {"eval_loss": model and model["eval_loss"]}
     if "2" in atts:
         ev1 = [] if "rejected" in atts["1"] else atts["1"]["evidence"]["events"]
@@ -104,8 +108,8 @@ def outcome(st: dict, reference: dict, tolerance: float) -> dict:
         before = max(progress(ev1), available if ep["scenario"] == "F03" else 0)
         out |= {"last_step_before_failure": before, "resumed_from_step": resumed, "steps_repeated": max(0, before - resumed)} | latency(atts, before)
     out["checks"] = checks
-    out["recovered"] = all(checks.values()) if "2" in atts else None
-    out["excess_billed_seconds"] = round(sum(billed.values()) - reference["billed_seconds"], 1) if ep["scenario"] != "C00" else None
+    out["recovered"] = all(v for v in checks.values() if v is not None) if "2" in atts else None
+    out["excess_billed_seconds"] = round(sum(billed.values()) - reference["billed_seconds"], 1) if ep["scenario"] != "C00" and comparable else None
     out["compute_usd"] = round(sum(billed.values()) * 0.736 / 3600, 4)
     return out
 
@@ -128,5 +132,5 @@ def reference(states: list[dict]) -> dict:
     c = [s["attempts"]["1"] for s in states if s["episode"]["scenario"] == "C00" and s["done"] and status(s["attempts"]["1"]) == "Completed"]
     if not c:
         raise ValueError("no completed control episode")
-    return {"n": len(c), "eval_loss": statistics.mean(a["model"]["eval_loss"] for a in c),
+    return {"n": len(c), "max_steps": c[0]["request"]["hyperparameters"]["max_steps"], "eval_loss": statistics.mean(a["model"]["eval_loss"] for a in c),
             "billed_seconds": statistics.mean(a["evidence"]["metadata"]["billable_seconds"] for a in c)}

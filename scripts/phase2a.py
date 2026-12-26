@@ -30,6 +30,8 @@ def main() -> int:
     ap.add_argument("cmd", choices=["plan", "run", "spend", "export"])
     ap.add_argument("--stage", choices=["pilot", "rest"])
     ap.add_argument("--only", help="run just this scenario of the stage")
+    ap.add_argument("--hold", help="leave this scenario's unfinished episodes for later")
+    ap.add_argument("--first", type=int, help="run only this many unfinished episodes")
     ap.add_argument("--approve-usd", type=float)
     a = ap.parse_args()
     cfg, p = job.load_config(), sc.load()
@@ -49,8 +51,10 @@ def main() -> int:
         PRIVATE.mkdir(parents=True, exist_ok=True)
         lock = open(PRIVATE / "lock", "w")
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)  # one controller at a time
-        todo = [e for e in (order[:n] if a.stage == "pilot" else order[n:]) if a.only in (None, e["scenario"])]
+        todo = [e for e in (order[:n] if a.stage == "pilot" else order[n:]) if a.only in (None, e["scenario"]) and e["scenario"] != a.hold]
         r = Runner(Platform(cfg, os.environ["BUCKET"], os.environ["ROLE_ARN"]), cfg, p, PRIVATE, ledger, f"inputs/{content_id(BUILD)}")
+        if a.first:
+            todo = [e for e in todo if not r.load(e)["done"]][:a.first]
         try:
             r.run_all(todo, order)
         except BudgetExceeded as e:

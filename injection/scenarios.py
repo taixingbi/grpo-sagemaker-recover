@@ -84,6 +84,8 @@ def request(cfg: dict, p: dict, ep: dict, attempt: int, *, bucket: str, role_arn
     cfg = copy.deepcopy(cfg)
     if attempt == 1 and ep["scenario"] == "F01":
         cfg["hyperparameters"]["batch_size"] = p["oom_batch_size"]
+    if ep["scenario"] == "F05":  # both attempts: a run long enough for the limit to act
+        cfg["hyperparameters"]["max_steps"] = p["timeout_max_steps"]
     if attempt == 1 and ep["scenario"] == "F05":
         cfg["max_runtime_seconds"] = p["timeout_seconds"]
     job.validate(cfg)
