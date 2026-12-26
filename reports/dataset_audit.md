@@ -68,3 +68,14 @@ Both are suitable for Phase 0, so no replacement was needed.
 ## Alternative considered
 
 [AcmeTrace](https://github.com/InternLM/AcmeTrace) (Shanghai AI Lab, NSDI '24, CC BY 4.0) has 880,740 jobs with states such as `FAILED`, `CANCELLED` and `NODE_FAIL`. It has job outcomes, which neither dataset above provides, but no causes. It was not downloaded or analyzed. It is the best candidate if job-level failure rates are needed later.
+
+## Follow-up, 2026-12-25: ByteDance labels still unverified
+
+We searched again for a public copy of the Reflex paper. Only the ACM version was found, and it refuses automated access (HTTP 403). We found no preprint. These questions stay open:
+
+1. Who or what assigned `faulty`: operators, automated tests, or Reflex itself? If Reflex assigned it, evaluating a method against the label partly measures agreement with Reflex.
+2. Does `faulty` mean the node caused the failure, or only that it was replaced?
+3. How were 98 of the 2,943 failures chosen?
+4. Why did 75% of faulty nodes raise no alert?
+
+Until they are answered, treat `faulty` as *the source's designation*, not as confirmed ground truth. The Phase 0 statistics are unchanged. The paper is open access (CC BY), so reading it in a browser should settle most of this.
