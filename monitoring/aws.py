@@ -1,12 +1,16 @@
 """AWS client factory and error capture. Every failed call keeps its error code and request ID."""
 from __future__ import annotations
 
+import os
 import re
 import time
+from pathlib import Path
 
 import boto3
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
+
+HOLD = Path(__file__).resolve().parents[1] / "configs/aws_hold.txt"
 
 # Bounded retries: botocore "standard" mode retries only throttling, 5xx and connection errors.
 CONFIG = Config(retries={"mode": "standard", "max_attempts": 5}, connect_timeout=10, read_timeout=60)
@@ -38,12 +42,18 @@ class AwsCallError(RuntimeError):
 
 
 def require_role() -> None:
-    """Refuse long-lived keys. The operator role always has a session token; the root and user profiles do not.
+    """Accept only the operator session that our two scripts set up; refuse every other source of credentials.
 
-    Without this, a failed role assumption can fall through to the `default` profile.
+    A session token alone proves nothing: single sign-on and instance roles have one too. Without this check, a failed
+    role assumption can fall through to the `default` profile.
     """
-    c = boto3.Session().get_credentials()
-    if c is None or not (c.method.startswith("assume-role") or c.token):
+    if HOLD.exists():
+        raise RuntimeError("refused: AWS is on hold, see configs/aws_hold.txt")
+    s = boto3.Session()
+    c = s.get_credentials()
+    by_env = c is not None and c.method == "env" and c.token and c.access_key == os.environ.get("SM_OPERATOR_SESSION")
+    by_profile = c is not None and c.method.startswith("assume-role") and s.profile_name == "sm-operator"
+    if not (by_env or by_profile):
         raise RuntimeError("refused: no operator role session. Run `source scripts/env.sh` and check that it succeeded")
 
 

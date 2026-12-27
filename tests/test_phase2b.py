@@ -195,7 +195,8 @@ def aws(monkeypatch, tmp_path):
     from moto import mock_aws
     from recovery_env.sagemaker import SageMakerBackend
     from training import checkpointing, job
-    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"):
+    monkeypatch.setattr("monitoring.aws.HOLD", Path("/nonexistent"))
+    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "SM_OPERATOR_SESSION"):
         monkeypatch.setenv(k, "testing")
     monkeypatch.delenv("AWS_PROFILE", raising=False)
     monkeypatch.delenv("AWS_CONFIG_FILE", raising=False)

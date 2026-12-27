@@ -1,0 +1,9 @@
+{
+ "frozen_baselines": "2026-12-27 09:32:33",
+ "note": "B0 text, B1 original blind and B2 revised rules, frozen before any Phase 2C scenario was written. Unchanged since Phase 2B.",
+ "sha256_baselines": {
+  "recovery_env/rules_text.py": "7b84967801a8ed6c1dc53588d8c10719180214c13845e5823da9d2171a3e698f",
+  "recovery_env/rules_blind.py": "6eaa2d5c4d3e0d74a52e59beb34db9dbd3bfc0b224ec832f4a6e28dd8437303d",
+  "recovery_env/rules_revised.py": "559ccc059e752ce9ffa62d804f9e5ab25565fc4c4e266c48f2d2b8968bc3522f"
+ }
+}

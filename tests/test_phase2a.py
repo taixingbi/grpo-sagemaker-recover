@@ -275,7 +275,8 @@ def test_model_check_is_retried_and_always_precedes_cleanup(tmp_path):
 # --- S3 damage and restore ---
 
 def test_damage_keeps_size_and_restore_brings_back_the_original(monkeypatch, tmp_path):
-    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"):
+    monkeypatch.setattr("monitoring.aws.HOLD", Path("/nonexistent"))
+    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "SM_OPERATOR_SESSION"):
         monkeypatch.setenv(k, "testing")
     monkeypatch.delenv("AWS_PROFILE", raising=False)
     monkeypatch.delenv("AWS_CONFIG_FILE", raising=False)

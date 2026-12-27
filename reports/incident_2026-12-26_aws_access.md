@@ -1,10 +1,12 @@
 # Incident: AWS stopped accepting our access keys, 2026-12-26
 
-**Status: open.** Cloud work is stopped until the account owner restores access. This is a real operational incident. It is **not** one of the benchmark's injected faults, and it appears in no dataset or score.
+**Status: open. Update 2026-12-27: the account owner confirmed in the AWS console that the account is suspended.** The reason and the start time of the suspension are not known to us. Cloud work is stopped until the owner confirms that access is restored; `configs/aws_hold.txt` enforces this. The text below is what we knew on December 26, with later changes marked.
+
+This is a real operational incident. It is **not** one of the benchmark's injected faults, and it appears in no dataset or score.
 
 ## Summary
 
-Between 22:45 and 23:45 EST, AWS stopped accepting the `research-user` key. No job was running, and no data or money was lost. The cause is unknown.
+Between 22:45 and 23:45 EST, AWS stopped accepting the `research-user` key. No job was running, and no data or money was lost. The cause was unknown at the time; see the update above.
 
 **We also made a mistake.** After the sign-in failed, our script sent two read-only requests with the `default` profile, which this project must never use. AWS rejected both. The script is fixed.
 
@@ -46,11 +48,11 @@ Every message was `The security token included in the request is invalid.`
 
 | Problem | Fix |
 |---|---|
-| `scripts/env.sh` ignored a failed `AssumeRole` and removed the profile | It now stops, exports nothing and keeps the chosen profile |
-| Nothing checked which identity was used | The project's AWS client refuses any key without a role session |
+| `scripts/env.sh` ignored a failed `AssumeRole` and removed the profile | It now stops and exports nothing. Since 2026-12-27 it also points `AWS_PROFILE` at a profile that does not exist, so a later command cannot use any identity |
+| Nothing checked which identity was used | The project's AWS client refuses any key without a role session. Since 2026-12-27 it accepts only the session our own scripts set up: other sessions, such as single sign-on, have a token too |
 | Timed retries ran without a person watching | After a refusal, stop and report |
 
-Tests cover the first two. We first told the owner that no other profile had been used. That was wrong and has been corrected.
+Tests cover the first two (`tests/test_credentials.py`). `scripts/operator_profile.sh` had no failure handling either and now follows the same rules. We first told the owner that no other profile had been used. That was wrong and has been corrected.
 
 ## What the owner should check
 

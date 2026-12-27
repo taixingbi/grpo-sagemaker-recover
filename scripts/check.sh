@@ -8,6 +8,7 @@ logs=$(mktemp -d); trap 'rm -rf "$logs"' EXIT
 start() { names+=("$1"); shift; "$@" >"$logs/${#names[@]}" 2>&1 & pids+=($!); }
 start "phase 0 tests"  .venv/bin/python -m pytest -q tests/test_phase0.py
 start "ops tests"      .venv-train/bin/python -m pytest -q tests/test_ops.py
+start "credential tests" .venv-train/bin/python -m pytest -q tests/test_credentials.py
 start "phase 2a tests" .venv-train/bin/python -m pytest -q tests/test_phase2a.py
 start "phase 2b tests" .venv-train/bin/python -m pytest -q tests/test_phase2b.py
 start "phase 2b v2 tests" .venv-train/bin/python -m pytest -q tests/test_phase2b_v2.py

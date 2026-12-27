@@ -1,0 +1,3 @@
+AWS is on hold: the account owner confirmed the account suspension in the AWS console (2026-12-27).
+While this file exists, scripts/env.sh, scripts/operator_profile.sh and monitoring/aws.py refuse to run.
+Only the account owner decides to remove it, after access is restored. See reports/incident_2026-12-26_aws_access.md

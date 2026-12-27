@@ -29,8 +29,9 @@ NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 @pytest.fixture(autouse=True)
 def fake_credentials(monkeypatch):
-    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"):
+    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "SM_OPERATOR_SESSION"):
         monkeypatch.setenv(k, "testing")
+    monkeypatch.setattr("monitoring.aws.HOLD", Path("/nonexistent"))  # the tests must also run while AWS is on hold
     monkeypatch.setenv("AWS_DEFAULT_REGION", REGION)
     monkeypatch.delenv("AWS_PROFILE", raising=False)
 
@@ -311,40 +312,6 @@ def test_split_is_deterministic_disjoint_and_deduplicated():
     assert a == b and not {e["prompt"] for e in a[0]} & {e["prompt"] for e in a[1]}
     with pytest.raises(ValueError):
         inputs.split(rows, 31, 10, 1)
-
-
-# --- a failed sign-in must not fall through to another identity (incident of 2026-12-26) ---
-
-def source_env(tmp_path, shell: str, aws: str) -> dict:
-    import os
-    import shutil
-    import subprocess
-    if not shutil.which(shell):
-        pytest.skip(f"{shell} is not installed")
-    for name, body in {"terraform": "echo value", "aws": aws}.items():
-        (tmp_path / name).write_text(f"#!/bin/sh\n{body}\n")
-        (tmp_path / name).chmod(0o755)
-    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "AWS_PROFILE": "user", "HOME": str(tmp_path)}
-    out = subprocess.run([shell, "-c", 'source scripts/env.sh; echo "$?|${AWS_PROFILE-unset}|${AWS_ACCESS_KEY_ID-unset}|${AWS_SESSION_TOKEN-unset}"'], cwd=ROOT, env=env, capture_output=True, text=True)
-    return out.stdout.strip()
-
-
-@pytest.mark.parametrize("shell", ["bash", "zsh"])
-def test_env_script_exports_nothing_when_the_role_cannot_be_assumed(tmp_path, shell):
-    assert source_env(tmp_path, shell, "exit 254") == "1|user|unset|unset"
-    assert source_env(tmp_path, shell, "echo") == "1|user|unset|unset"
-    assert source_env(tmp_path, shell, "printf 'ID\\tSECRET\\tTOKEN\\n'") == "0|unset|ID|TOKEN"
-
-
-def test_client_refuses_long_lived_keys(tmp_path, monkeypatch):
-    """Exactly the state the old script left behind: empty keys, no profile, a `default` section on disk."""
-    f = tmp_path / "credentials"
-    f.write_text("[default]\naws_access_key_id = testing\naws_secret_access_key = testing\n")
-    monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", str(f))
-    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"):
-        monkeypatch.setenv(k, "")
-    with pytest.raises(RuntimeError, match="no operator role session"):
-        client("sagemaker", REGION)
 
 
 def test_error_text_keeps_the_request_id():

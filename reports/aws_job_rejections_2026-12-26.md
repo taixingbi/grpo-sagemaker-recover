@@ -1,6 +1,8 @@
 # AWS refused new training jobs, 2026-12-26
 
-**Cause: not known.** AWS refused the same request four times over 47 minutes. Our records make the ordinary one-instance quota unlikely, but they do not show what limit was hit. Only the account owner or AWS Support can find out.
+**Update 2026-12-27: the account owner confirmed in the AWS console that the account is suspended.** That fits the first hypothesis below. We have no record that shows when the suspension began, so the link to these refusals is likely but not proven.
+
+**Cause as known on December 26: not known.** AWS refused the same request four times over 47 minutes. Our records make the ordinary one-instance quota unlikely, but they do not show what limit was hit. Only the account owner or AWS Support can find out.
 
 This was investigated from saved records and public documentation only. No AWS call was made. It is not part of the fault benchmark.
 
