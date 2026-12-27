@@ -1,0 +1,18 @@
+{
+ "frozen_simulator": "2026-12-27 08:30:42",
+ "note": "Simulator v2, public scenarios and the existing rules, frozen before the second private set and the revised rules existed.",
+ "sha256": {
+  "recovery_env/v2.py": "d84ead16813a4ac2975a61852e0f57ece4bc887ba88200c4da130a9778e9076f",
+  "recovery_env/v2_messages.json": "e828f3d06363e5ce154ca85c42ef6e83f9ec69fd4a04772a6a2c2af11c9a34e6",
+  "recovery_env/scenarios_v2.json": "9ebbd9013181bf92a6bac7eb011fd439d23bd62ae721f04232568530ec1abbe8",
+  "recovery_env/world.py": "651beaea39ba5793c70f23a85f7f61ce29a4d0e9b246da4d59cd84792def43e2",
+  "recovery_env/env.py": "23df8a9be790964ae274afc65f7a95810decbd6070b5ea7dee8a82262f09baae",
+  "recovery_env/tools.py": "6da18ffc1be3a19b4acecb30bde51bca6a8e61f1b26f692103637da27aa6fc7e",
+  "recovery_env/evaluate.py": "57fe3a102741dd4bc4d6ab6b2b81c210551e0d312e0b4de09a2a819b2f01a011",
+  "recovery_env/scenarios.py": "816f5ffc7ddb5ff6983d403a3a94e4809e38038cac31dd16d467438203445a63",
+  "recovery_env/scenarios_dev.json": "1886cb53b49d8ab8ab6348f70940dc110c9e2aee55f64ed5aa82045da25d501e",
+  "recovery_env/rules_text.py": "7b84967801a8ed6c1dc53588d8c10719180214c13845e5823da9d2171a3e698f",
+  "recovery_env/rules_blind.py": "6eaa2d5c4d3e0d74a52e59beb34db9dbd3bfc0b224ec832f4a6e28dd8437303d",
+  "recovery_env/rules_informed.py": "620bdd0133de75da94dbfc85e21f245c77b0252b95e43a74271d424aaea0a34a"
+ }
+}

@@ -1,0 +1,419 @@
+{
+ "note": "Public scenarios added with simulator v2. Texts in log_noise are assumptions.",
+ "scenarios": [
+  {
+   "id": "memory-workers-at-start",
+   "family": "ambiguous",
+   "title": "Four data workers exhaust host memory before the first step (pilot P1)",
+   "failures": [
+    "F06"
+   ],
+   "truth": {
+    "causes": [
+     "host_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "dataloader_workers": 4
+   },
+   "mechanisms": {
+    "worker_memory": {
+     "gb_per_worker": {
+      "range": [
+       2.8,
+       3.0
+      ]
+     },
+     "ramp_steps": 1
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 1
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "host_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "memory-leak",
+   "family": "ambiguous",
+   "title": "Host memory grows with every step (pilot P2)",
+   "failures": [
+    "F06"
+   ],
+   "truth": {
+    "causes": [
+     "host_memory_leak"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 380
+   },
+   "mechanisms": {
+    "host_leak": {
+     "gb_per_step": {
+      "range": [
+       0.036,
+       0.046
+      ]
+     }
+    }
+   },
+   "solution": [
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "host_memory_leak"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hang-short-limit",
+   "family": "ambiguous",
+   "title": "Hang found by a short runtime limit (pilot P3)",
+   "failures": [
+    "F08",
+    "F05"
+   ],
+   "truth": {
+    "causes": [
+     "training_hang"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "max_runtime_seconds": 600
+   },
+   "mechanisms": {
+    "hang": {
+     "attempts": [
+      1
+     ],
+     "step": 60
+    }
+   },
+   "solution": [
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "training_hang"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "slow-loading",
+   "family": "ambiguous",
+   "title": "GPU waits for data until the runtime limit (pilot P4)",
+   "failures": [
+    "F10",
+    "F05"
+   ],
+   "truth": {
+    "causes": [
+     "data_loading_slow"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 300,
+    "max_runtime_seconds": 400
+   },
+   "mechanisms": {
+    "slow_loading": {
+     "seconds_per_batch": {
+      "range": [
+       1.7,
+       2.0
+      ]
+     }
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 4,
+       "max_runtime_seconds": 1200
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "data_loading_slow"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "memory-leak-hides-timeout",
+   "family": "compound",
+   "title": "A leak kills the job; the limit is also too short for what is left",
+   "failures": [
+    "F06",
+    "F05"
+   ],
+   "truth": {
+    "causes": [
+     "host_memory_leak",
+     "runtime_limit_too_short"
+    ],
+    "resolution": "recover",
+    "also_accepted": [
+     [
+      "host_memory_leak"
+     ]
+    ]
+   },
+   "config": {
+    "max_steps": 1000,
+    "max_runtime_seconds": 300
+   },
+   "mechanisms": {
+    "host_leak": {
+     "attempts": [
+      1
+     ],
+     "gb_per_step": {
+      "range": [
+       0.03,
+       0.034
+      ]
+     }
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "max_runtime_seconds": 1800
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "host_memory_leak",
+       "runtime_limit_too_short"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fewer-workers-not-enough",
+   "family": "failed_first_recovery",
+   "title": "Halving the workers fails in the same way",
+   "failures": [
+    "F06"
+   ],
+   "truth": {
+    "causes": [
+     "host_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 300,
+    "dataloader_workers": 4
+   },
+   "mechanisms": {
+    "worker_memory": {
+     "gb_per_worker": {
+      "range": [
+       5.2,
+       6.4
+      ]
+     },
+     "ramp_steps": {
+      "range": [
+       1,
+       20
+      ]
+     }
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 1
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "host_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "healthy-memory-rise",
+   "family": "benign",
+   "title": "Host memory rises, then stays level",
+   "failures": [],
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "mechanisms": {
+    "memory_plateau": {
+     "gb": {
+      "range": [
+       6.0,
+       8.0
+      ]
+     },
+     "ramp_steps": {
+      "range": [
+       250,
+       400
+      ]
+     }
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       520,
+       640
+      ]
+     }
+    }
+   ],
+   "solution": [
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "healthy-noisy-log",
+   "family": "benign",
+   "title": "Alarming but harmless log lines",
+   "failures": [],
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "mechanisms": {
+    "log_noise": {
+     "lines": [
+      {
+       "step": 40,
+       "text": "WARNING:urllib3.connectionpool:Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError': /api/telemetry"
+      },
+      {
+       "step": 110,
+       "text": "/usr/local/lib/python3.12/site-packages/torch/utils/checkpoint.py:87: UserWarning: None of the inputs have requires_grad=True. Gradients will be None"
+      }
+     ]
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       520,
+       640
+      ]
+     }
+    }
+   ],
+   "solution": [
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  }
+ ]
+}

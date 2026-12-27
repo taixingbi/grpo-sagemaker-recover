@@ -10,6 +10,7 @@ start "phase 0 tests"  .venv/bin/python -m pytest -q tests/test_phase0.py
 start "ops tests"      .venv-train/bin/python -m pytest -q tests/test_ops.py
 start "phase 2a tests" .venv-train/bin/python -m pytest -q tests/test_phase2a.py
 start "phase 2b tests" .venv-train/bin/python -m pytest -q tests/test_phase2b.py
+start "phase 2b v2 tests" .venv-train/bin/python -m pytest -q tests/test_phase2b_v2.py
 start "training tests" .venv-train/bin/python -m pytest -q tests/test_training_local.py
 start "terraform"      bash -c 'terraform fmt -check -recursive terraform && terraform -chdir=terraform init -backend=false -input=false >/dev/null && terraform -chdir=terraform validate -no-color'
 command -v gitleaks >/dev/null && start "secret scan" gitleaks dir --no-banner --redact --config .gitleaks.toml .
@@ -17,7 +18,7 @@ start "privacy scan"   bash -c '! git grep -nIE --untracked "/Users/[a-z]|[0-9]{
 code=0
 for i in "${!pids[@]}"; do
   if wait "${pids[$i]}"; then s=ok; else s=FAILED; code=1; fi
-  printf '%-16s %-7s %s\n' "${names[$i]}" "$s" "$(tail -1 "$logs/$((i + 1))")"
+  printf '%-18s %-7s %s\n' "${names[$i]}" "$s" "$(tail -1 "$logs/$((i + 1))")"
   [ "$s" = ok ] || tail -40 "$logs/$((i + 1))"
 done
 exit $code

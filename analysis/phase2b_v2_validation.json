@@ -1,0 +1,559 @@
+{
+ "compared": {
+  "P1-1": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 321,
+     "simulated": [
+      315,
+      335
+     ]
+    },
+    "last_step": {
+     "measured": 0,
+     "simulated": [
+      0,
+      0
+     ]
+    },
+    "seconds_per_step": {
+     "measured": null,
+     "simulated": null
+    },
+    "seconds_silent_before_end": {
+     "measured": 15,
+     "simulated": [
+      18,
+      18
+     ]
+    },
+    "log_lines": {
+     "measured": 16,
+     "simulated": [
+      16,
+      16
+     ]
+    },
+    "host_memory_max": {
+     "measured": 9,
+     "simulated": [
+      0,
+      4
+     ]
+    },
+    "gpu_max": {
+     "measured": 0,
+     "simulated": [
+      0,
+      0
+     ]
+    },
+    "metric_points": {
+     "measured": 1,
+     "simulated": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "P1-2": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 466,
+     "simulated": [
+      427,
+      448
+     ]
+    },
+    "last_step": {
+     "measured": 200,
+     "simulated": [
+      200,
+      200
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 0.38,
+     "simulated": [
+      0.38,
+      0.38
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 34,
+     "simulated": [
+      24,
+      24
+     ]
+    },
+    "log_lines": {
+     "measured": 61,
+     "simulated": [
+      59,
+      59
+     ]
+    },
+    "host_memory_max": {
+     "measured": 54,
+     "simulated": [
+      55,
+      55
+     ]
+    },
+    "gpu_max": {
+     "measured": 0,
+     "simulated": [
+      0,
+      96
+     ]
+    },
+    "metric_points": {
+     "measured": 3,
+     "simulated": [
+      2,
+      3
+     ]
+    }
+   }
+  },
+  "P2-1": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 451,
+     "simulated": [
+      414,
+      432
+     ]
+    },
+    "last_step": {
+     "measured": 240,
+     "simulated": [
+      210,
+      210
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 0.41,
+     "simulated": [
+      0.38,
+      0.38
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 18,
+     "simulated": [
+      18,
+      18
+     ]
+    },
+    "log_lines": {
+     "measured": 65,
+     "simulated": [
+      59,
+      59
+     ]
+    },
+    "host_memory_max": {
+     "measured": 91,
+     "simulated": [
+      65,
+      93
+     ]
+    },
+    "gpu_max": {
+     "measured": 2,
+     "simulated": [
+      0,
+      97
+     ]
+    },
+    "metric_points": {
+     "measured": 3,
+     "simulated": [
+      3,
+      3
+     ]
+    }
+   }
+  },
+  "P2-2": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 470,
+     "simulated": [
+      416,
+      438
+     ]
+    },
+    "last_step": {
+     "measured": 380,
+     "simulated": [
+      380,
+      380
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 0.41,
+     "simulated": [
+      0.38,
+      0.38
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 36,
+     "simulated": [
+      24,
+      24
+     ]
+    },
+    "log_lines": {
+     "measured": 58,
+     "simulated": [
+      55,
+      55
+     ]
+    },
+    "host_memory_max": {
+     "measured": 96,
+     "simulated": [
+      88,
+      88
+     ]
+    },
+    "gpu_max": {
+     "measured": 93,
+     "simulated": [
+      0,
+      94
+     ]
+    },
+    "metric_points": {
+     "measured": 3,
+     "simulated": [
+      3,
+      3
+     ]
+    }
+   }
+  },
+  "P3-1": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 722,
+     "simulated": [
+      706,
+      720
+     ]
+    },
+    "last_step": {
+     "measured": 50,
+     "simulated": [
+      50,
+      50
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 0.39,
+     "simulated": [
+      0.38,
+      0.39
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 393,
+     "simulated": [
+      385,
+      385
+     ]
+    },
+    "log_lines": {
+     "measured": 24,
+     "simulated": [
+      24,
+      24
+     ]
+    },
+    "host_memory_max": {
+     "measured": 24,
+     "simulated": [
+      37,
+      37
+     ]
+    },
+    "gpu_max": {
+     "measured": 0,
+     "simulated": [
+      0,
+      0
+     ]
+    },
+    "metric_points": {
+     "measured": 7,
+     "simulated": [
+      8,
+      8
+     ]
+    }
+   }
+  },
+  "P3-2": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 427,
+     "simulated": [
+      393,
+      413
+     ]
+    },
+    "last_step": {
+     "measured": 200,
+     "simulated": [
+      200,
+      200
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 0.38,
+     "simulated": [
+      0.38,
+      0.38
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 32,
+     "simulated": [
+      24,
+      24
+     ]
+    },
+    "log_lines": {
+     "measured": 51,
+     "simulated": [
+      48,
+      48
+     ]
+    },
+    "host_memory_max": {
+     "measured": 35,
+     "simulated": [
+      37,
+      37
+     ]
+    },
+    "gpu_max": {
+     "measured": 92,
+     "simulated": [
+      0,
+      95
+     ]
+    },
+    "metric_points": {
+     "measured": 3,
+     "simulated": [
+      2,
+      3
+     ]
+    }
+   }
+  },
+  "P4-1": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": true
+   },
+   "differs": {},
+   "numbers": {
+    "billed_seconds": {
+     "measured": 625,
+     "simulated": [
+      601,
+      614
+     ]
+    },
+    "last_step": {
+     "measured": 129,
+     "simulated": [
+      122,
+      122
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 2.18,
+     "simulated": [
+      2.18,
+      2.2
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 19,
+     "simulated": [
+      20,
+      20
+     ]
+    },
+    "log_lines": {
+     "measured": 42,
+     "simulated": [
+      41,
+      41
+     ]
+    },
+    "host_memory_max": {
+     "measured": 37,
+     "simulated": [
+      37,
+      37
+     ]
+    },
+    "gpu_max": {
+     "measured": 17,
+     "simulated": [
+      16,
+      19
+     ]
+    },
+    "metric_points": {
+     "measured": 6,
+     "simulated": [
+      6,
+      6
+     ]
+    }
+   }
+  },
+  "P4-2": {
+   "same": {
+    "status": true,
+    "failure_reason": true,
+    "traceback_in_log": true,
+    "last_log_error": true,
+    "resumed_from": false
+   },
+   "differs": {
+    "resumed_from": {
+     "measured": "checkpoint-129",
+     "simulated": [
+      "checkpoint-122"
+     ]
+    }
+   },
+   "numbers": {
+    "billed_seconds": {
+     "measured": 401,
+     "simulated": [
+      376,
+      393
+     ]
+    },
+    "last_step": {
+     "measured": 200,
+     "simulated": [
+      200,
+      200
+     ]
+    },
+    "seconds_per_step": {
+     "measured": 0.43,
+     "simulated": [
+      0.45,
+      0.45
+     ]
+    },
+    "seconds_silent_before_end": {
+     "measured": 33,
+     "simulated": [
+      24,
+      24
+     ]
+    },
+    "log_lines": {
+     "measured": 36,
+     "simulated": [
+      33,
+      33
+     ]
+    },
+    "host_memory_max": {
+     "measured": 37,
+     "simulated": [
+      46,
+      46
+     ]
+    },
+    "gpu_max": {
+     "measured": 0,
+     "simulated": [
+      0,
+      81
+     ]
+    },
+    "metric_points": {
+     "measured": 2,
+     "simulated": [
+      1,
+      2
+     ]
+    }
+   }
+  }
+ },
+ "not_verified": {
+  "P5": "non-finite loss in fp16",
+  "P6": "null prompt on SageMaker",
+  "P7": "800-step control for P8",
+  "P8": "loss change with shuffled answers",
+  "P9": "batch 14 fits and scales"
+ }
+}
