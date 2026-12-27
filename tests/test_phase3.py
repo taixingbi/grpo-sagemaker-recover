@@ -62,3 +62,27 @@ def test_repeat_fault_numbers_reproduce():
     f = rep.table()
     want = pd.read_csv(ROOT / "analysis/phase3/repeat_faults.csv").set_index("rule")
     assert {k: int((m & f.repeat).sum()) for k, m in rep.rules(f).items()} == want.flagged_and_repeated.to_dict()
+
+
+def test_bloom_rules_prefer_a_cause_over_its_consequences():
+    import phase3_bloom as b
+    assert b.classify(["Socket Timeout", "unhandled cuda error"]) == "GPU or driver"
+    assert b.classify(["Segmentation fault", "DP world size of 8"]) == "checkpoint or layout mismatch"
+    assert b.classify(["NCCL error: x", "Socket Timeout"]) == "communication symptom only"
+    assert b.classify(["fine"]) == "no error text"
+
+
+def test_bloom_groups_reports_by_time():
+    import phase3_bloom as b
+    def report(t, host):
+        return [f"  time      : 2022-01-01_{t}", f"  host      : {host}", "  rank      : 0", ""]
+    g = b.failure_groups(["CUDA error"] + report("10:00:00", "n1") + report("10:05:00", "n2") + ["filler"] * 60 + ["Socket Timeout"] + report("12:00:00", "n1"))
+    assert [(x["processes"], x["hosts"], x["class"]) for x in g] == [(2, 2, "GPU or driver"), (1, 1, "communication symptom only")]
+
+
+def test_slowdown_rule():
+    import phase3_bloom as b
+    steady = [(i, 149.0 + i % 3 * 0.2) for i in range(2000)]
+    assert b.slowdowns(steady) == []
+    found = b.slowdowns([(i, v * (0.94 if 1000 <= i < 1500 else 1)) for i, v in steady])
+    assert len(found) == 1 and abs(found[0][0] - 1000) < 100 and abs(found[0][1] - 1500) < 100

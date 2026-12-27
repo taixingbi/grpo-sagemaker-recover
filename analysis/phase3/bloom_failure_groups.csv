@@ -1,0 +1,36 @@
+date,processes,hosts,class
+2022-03-12,734,48,storage
+2022-03-12,339,47,process crash
+2022-03-12,301,48,no error text
+2022-03-14,280,44,process crash
+2022-03-15,32,4,checkpoint or layout mismatch
+2022-03-16,689,48,process crash
+2022-03-18,334,48,no error text
+2022-03-21,1,1,GPU or driver
+2022-03-25,761,48,software or configuration
+2022-03-28,2,1,communication symptom only
+2022-04-05,7,4,data loader killed
+2022-04-07,1,1,communication symptom only
+2022-04-19,376,48,GPU or driver
+2022-04-22,9,1,GPU or driver
+2022-04-22,16,1,GPU or driver
+2022-04-22,8,1,GPU or driver
+2022-04-24,1,1,GPU or driver
+2022-04-29,1,1,communication symptom only
+2022-05-03,3,1,communication symptom only
+2022-05-04,8,1,process crash
+2022-05-18,279,45,software or configuration
+2022-05-18,359,48,software or configuration
+2022-05-19,1,1,communication symptom only
+2022-05-21,2,1,communication symptom only
+2022-06-01,1,1,GPU or driver
+2022-06-03,384,48,software or configuration
+2022-06-13,14,3,communication symptom only
+2022-06-19,14,8,data loader killed
+2022-06-19,1121,48,software or configuration
+2022-06-19,479,48,software or configuration
+2022-06-19,3,1,storage
+2022-06-25,1,1,software or configuration
+2022-06-29,160,48,software or configuration
+2022-07-05,76,16,checkpoint or layout mismatch
+2022-07-05,88,22,checkpoint or layout mismatch
