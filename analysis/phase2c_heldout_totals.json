@@ -1,0 +1,2375 @@
+{
+ "seeds": [
+  0,
+  1
+ ],
+ "incomplete": {},
+ "all": {
+  "B0": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 25,
+   "solved_interval_95": [
+    0.29,
+    0.527
+   ],
+   "success": 0.403,
+   "root_causes_exact": 0.258,
+   "joint": 0.226,
+   "verified_recovery": 0.077,
+   "recovery_and_exact_cause": 0.026,
+   "healthy_left_alone": 1.0,
+   "healthy_disturbed": 0.0,
+   "correct_escalation": 0.833,
+   "unneeded_escalation": 0.62,
+   "false_success": 0.081,
+   "runs_with_refused_call": 0.032,
+   "refused_calls": 0.065,
+   "failed_new_jobs": 0.097,
+   "diagnostic_calls": 0.839,
+   "recovery_calls": 0.766,
+   "new_jobs": 0.145,
+   "simulated_minutes": 2.9,
+   "estimated_job_usd": 0.031,
+   "policy_errors": 0
+  },
+  "B1": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 37,
+   "solved_interval_95": [
+    0.473,
+    0.71
+   ],
+   "success": 0.597,
+   "root_causes_exact": 0.468,
+   "joint": 0.468,
+   "verified_recovery": 0.385,
+   "recovery_and_exact_cause": 0.333,
+   "healthy_left_alone": 0.818,
+   "healthy_disturbed": 0.182,
+   "correct_escalation": 1.0,
+   "unneeded_escalation": 0.46,
+   "false_success": 0.0,
+   "runs_with_refused_call": 0.065,
+   "refused_calls": 0.065,
+   "failed_new_jobs": 0.605,
+   "diagnostic_calls": 9.677,
+   "recovery_calls": 3.218,
+   "new_jobs": 0.879,
+   "simulated_minutes": 8.4,
+   "estimated_job_usd": 0.087,
+   "policy_errors": 0
+  },
+  "B2": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 38,
+   "solved_interval_95": [
+    0.488,
+    0.724
+   ],
+   "success": 0.613,
+   "root_causes_exact": 0.5,
+   "joint": 0.5,
+   "verified_recovery": 0.41,
+   "recovery_and_exact_cause": 0.385,
+   "healthy_left_alone": 0.818,
+   "healthy_disturbed": 0.182,
+   "correct_escalation": 1.0,
+   "unneeded_escalation": 0.44,
+   "false_success": 0.0,
+   "runs_with_refused_call": 0.065,
+   "refused_calls": 0.177,
+   "failed_new_jobs": 0.532,
+   "diagnostic_calls": 8.177,
+   "recovery_calls": 3.339,
+   "new_jobs": 0.823,
+   "simulated_minutes": 9.2,
+   "estimated_job_usd": 0.087,
+   "policy_errors": 0
+  },
+  "B3": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 59,
+   "solved_interval_95": [
+    0.867,
+    0.983
+   ],
+   "success": 0.952,
+   "root_causes_exact": 0.911,
+   "joint": 0.911,
+   "verified_recovery": 0.897,
+   "recovery_and_exact_cause": 0.859,
+   "healthy_left_alone": 1.0,
+   "healthy_disturbed": 0.0,
+   "correct_escalation": 1.0,
+   "unneeded_escalation": 0.04,
+   "false_success": 0.016,
+   "runs_with_refused_call": 0.129,
+   "refused_calls": 0.871,
+   "failed_new_jobs": 0.315,
+   "diagnostic_calls": 16.137,
+   "recovery_calls": 4.79,
+   "new_jobs": 0.911,
+   "simulated_minutes": 13.1,
+   "estimated_job_usd": 0.105,
+   "policy_errors": 0
+  },
+  "blind restart": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 9,
+   "solved_interval_95": [
+    0.078,
+    0.253
+   ],
+   "success": 0.145,
+   "root_causes_exact": 0.194,
+   "joint": 0.016,
+   "verified_recovery": 0.077,
+   "recovery_and_exact_cause": 0.0,
+   "healthy_left_alone": 0.0,
+   "healthy_disturbed": 1.0,
+   "correct_escalation": 0.417,
+   "unneeded_escalation": 0.62,
+   "false_success": 0.081,
+   "runs_with_refused_call": 0.226,
+   "refused_calls": 0.323,
+   "failed_new_jobs": 1.952,
+   "diagnostic_calls": 0,
+   "recovery_calls": 5.161,
+   "new_jobs": 2.258,
+   "simulated_minutes": 25.6,
+   "estimated_job_usd": 0.18,
+   "policy_errors": 0
+  },
+  "blind wait": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 11,
+   "solved_interval_95": [
+    0.102,
+    0.29
+   ],
+   "success": 0.177,
+   "root_causes_exact": 0.194,
+   "joint": 0.177,
+   "verified_recovery": 0.0,
+   "recovery_and_exact_cause": 0.0,
+   "healthy_left_alone": 1.0,
+   "healthy_disturbed": 0.0,
+   "correct_escalation": 0.0,
+   "unneeded_escalation": 0.0,
+   "false_success": 0.823,
+   "runs_with_refused_call": 0.0,
+   "refused_calls": 0,
+   "failed_new_jobs": 0,
+   "diagnostic_calls": 0,
+   "recovery_calls": 1.016,
+   "new_jobs": 0,
+   "simulated_minutes": 51.5,
+   "estimated_job_usd": 0.013,
+   "policy_errors": 0
+  },
+  "blind hand-over": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 13,
+   "solved_interval_95": [
+    0.127,
+    0.326
+   ],
+   "success": 0.21,
+   "root_causes_exact": 0.194,
+   "joint": 0.016,
+   "verified_recovery": 0.0,
+   "recovery_and_exact_cause": 0.0,
+   "healthy_left_alone": 0.0,
+   "healthy_disturbed": 0.0,
+   "correct_escalation": 1.0,
+   "unneeded_escalation": 0.98,
+   "false_success": 0.0,
+   "runs_with_refused_call": 0.0,
+   "refused_calls": 0,
+   "failed_new_jobs": 0,
+   "diagnostic_calls": 0,
+   "recovery_calls": 0,
+   "new_jobs": 0,
+   "simulated_minutes": 0.0,
+   "estimated_job_usd": 0.0,
+   "policy_errors": 0
+  },
+  "claude-opus-5-6": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 59,
+   "solved_interval_95": [
+    0.867,
+    0.983
+   ],
+   "success": 0.96,
+   "root_causes_exact": 0.984,
+   "joint": 0.944,
+   "verified_recovery": 0.949,
+   "recovery_and_exact_cause": 0.923,
+   "healthy_left_alone": 1.0,
+   "healthy_disturbed": 0.0,
+   "correct_escalation": 0.958,
+   "unneeded_escalation": 0.0,
+   "false_success": 0.032,
+   "runs_with_refused_call": 0.589,
+   "refused_calls": 0.734,
+   "failed_new_jobs": 0.194,
+   "diagnostic_calls": 12.532,
+   "recovery_calls": 3.968,
+   "new_jobs": 0.823,
+   "simulated_minutes": 10.1,
+   "estimated_job_usd": 0.098,
+   "policy_errors": 0,
+   "agent": {
+    "decision_seconds_median": 24.45,
+    "decision_seconds_max": 68.5,
+    "turns_mean": 19.0,
+    "output_tokens_mean": 2098,
+    "input_tokens_mean": 117817,
+    "list_price_usd_mean": 0.192,
+    "list_price_usd_total": 23.8,
+    "model": [
+     "claude-opus-5-6"
+    ],
+    "effort": [
+     "medium"
+    ],
+    "program": [
+     "2.1.358 (Claude Code)"
+    ],
+    "prompt_sha256": [
+     "52ef7a56b9be4c78"
+    ],
+    "tools_sha256": [
+     "e560a33efc00481f"
+    ]
+   }
+  },
+  "claude-haiku-5-5": {
+   "runs": 124,
+   "scenarios": 62,
+   "solved": 56,
+   "solved_interval_95": [
+    0.805,
+    0.955
+   ],
+   "success": 0.919,
+   "root_causes_exact": 0.976,
+   "joint": 0.919,
+   "verified_recovery": 0.91,
+   "recovery_and_exact_cause": 0.91,
+   "healthy_left_alone": 0.909,
+   "healthy_disturbed": 0.091,
+   "correct_escalation": 0.917,
+   "unneeded_escalation": 0.0,
+   "false_success": 0.081,
+   "runs_with_refused_call": 0.871,
+   "refused_calls": 1.121,
+   "failed_new_jobs": 0.113,
+   "diagnostic_calls": 9.661,
+   "recovery_calls": 3.621,
+   "new_jobs": 0.839,
+   "simulated_minutes": 9.8,
+   "estimated_job_usd": 0.1,
+   "policy_errors": 0,
+   "agent": {
+    "decision_seconds_median": 16.5,
+    "decision_seconds_max": 39.5,
+    "turns_mean": 16.1,
+    "output_tokens_mean": 3479,
+    "input_tokens_mean": 158146,
+    "list_price_usd_mean": 0.006,
+    "list_price_usd_total": 0.8,
+    "model": [
+     "claude-haiku-5-5"
+    ],
+    "effort": [
+     "medium"
+    ],
+    "program": [
+     "2.1.358 (Claude Code)"
+    ],
+    "prompt_sha256": [
+     "52ef7a56b9be4c78"
+    ],
+    "tools_sha256": [
+     "e560a33efc00481f"
+    ]
+   }
+  }
+ },
+ "by_track": {
+  "G1": {
+   "B0": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 3,
+    "solved_interval_95": [
+     0.108,
+     0.603
+    ],
+    "success": 0.3,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.222,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.778,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 1,
+    "recovery_calls": 1.2,
+    "new_jobs": 0.2,
+    "simulated_minutes": 6.3,
+    "estimated_job_usd": 0.073,
+    "policy_errors": 0
+   },
+   "B1": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 7,
+    "solved_interval_95": [
+     0.397,
+     0.892
+    ],
+    "success": 0.7,
+    "root_causes_exact": 0.7,
+    "joint": 0.7,
+    "verified_recovery": 0.667,
+    "recovery_and_exact_cause": 0.667,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.333,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.4,
+    "diagnostic_calls": 10.9,
+    "recovery_calls": 4,
+    "new_jobs": 1,
+    "simulated_minutes": 9.7,
+    "estimated_job_usd": 0.094,
+    "policy_errors": 0
+   },
+   "B2": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 7,
+    "solved_interval_95": [
+     0.397,
+     0.892
+    ],
+    "success": 0.7,
+    "root_causes_exact": 0.7,
+    "joint": 0.7,
+    "verified_recovery": 0.667,
+    "recovery_and_exact_cause": 0.667,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.333,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.3,
+    "diagnostic_calls": 8.9,
+    "recovery_calls": 3.4,
+    "new_jobs": 0.9,
+    "simulated_minutes": 8.8,
+    "estimated_job_usd": 0.085,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 9,
+    "solved_interval_95": [
+     0.596,
+     0.982
+    ],
+    "success": 0.9,
+    "root_causes_exact": 0.9,
+    "joint": 0.9,
+    "verified_recovery": 0.889,
+    "recovery_and_exact_cause": 0.889,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.1,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 16.5,
+    "recovery_calls": 4.75,
+    "new_jobs": 1,
+    "simulated_minutes": 11.9,
+    "estimated_job_usd": 0.11,
+    "policy_errors": 0
+   },
+   "blind restart": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 2,
+    "solved_interval_95": [
+     0.057,
+     0.51
+    ],
+    "success": 0.2,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.222,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.778,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.2,
+    "refused_calls": 0.4,
+    "failed_new_jobs": 2.2,
+    "diagnostic_calls": 0,
+    "recovery_calls": 5.6,
+    "new_jobs": 2.4,
+    "simulated_minutes": 39.4,
+    "estimated_job_usd": 0.218,
+    "policy_errors": 0
+   },
+   "blind wait": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 0,
+    "solved_interval_95": [
+     0.0,
+     0.278
+    ],
+    "success": 0.0,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 1.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 1,
+    "new_jobs": 0,
+    "simulated_minutes": 56.2,
+    "estimated_job_usd": 0.026,
+    "policy_errors": 0
+   },
+   "blind hand-over": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 1,
+    "solved_interval_95": [
+     0.018,
+     0.404
+    ],
+    "success": 0.1,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 1.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.0,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "claude-opus-5-6": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 10,
+    "solved_interval_95": [
+     0.722,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.65,
+    "refused_calls": 0.7,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 13.35,
+    "recovery_calls": 4.05,
+    "new_jobs": 0.9,
+    "simulated_minutes": 10.2,
+    "estimated_job_usd": 0.095,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 26.15,
+     "decision_seconds_max": 33.5,
+     "turns_mean": 20,
+     "output_tokens_mean": 1947,
+     "input_tokens_mean": 119615,
+     "list_price_usd_mean": 0.182,
+     "list_price_usd_total": 3.63,
+     "model": [
+      "claude-opus-5-6"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   },
+   "claude-haiku-5-5": {
+    "runs": 20,
+    "scenarios": 10,
+    "solved": 10,
+    "solved_interval_95": [
+     0.722,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.9,
+    "refused_calls": 1.25,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 9.55,
+    "recovery_calls": 4.25,
+    "new_jobs": 0.9,
+    "simulated_minutes": 10.5,
+    "estimated_job_usd": 0.098,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 16.049999999999997,
+     "decision_seconds_max": 28.4,
+     "turns_mean": 16.7,
+     "output_tokens_mean": 3369,
+     "input_tokens_mean": 159446,
+     "list_price_usd_mean": 0.006,
+     "list_price_usd_total": 0.13,
+     "model": [
+      "claude-haiku-5-5"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   }
+  },
+  "G2": {
+   "B0": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 4,
+    "solved_interval_95": [
+     0.117,
+     0.546
+    ],
+    "success": 0.286,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.9,
+    "false_success": 0.071,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0.929,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.1,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "B1": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 6,
+    "solved_interval_95": [
+     0.214,
+     0.674
+    ],
+    "success": 0.429,
+    "root_causes_exact": 0.143,
+    "joint": 0.143,
+    "verified_recovery": 0.2,
+    "recovery_and_exact_cause": 0.1,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.8,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.714,
+    "diagnostic_calls": 7.857,
+    "recovery_calls": 2.071,
+    "new_jobs": 0.857,
+    "simulated_minutes": 6.5,
+    "estimated_job_usd": 0.059,
+    "policy_errors": 0
+   },
+   "B2": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 5,
+    "solved_interval_95": [
+     0.163,
+     0.612
+    ],
+    "success": 0.357,
+    "root_causes_exact": 0.143,
+    "joint": 0.143,
+    "verified_recovery": 0.1,
+    "recovery_and_exact_cause": 0.1,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.9,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.714,
+    "diagnostic_calls": 6.857,
+    "recovery_calls": 1.714,
+    "new_jobs": 0.786,
+    "simulated_minutes": 5.8,
+    "estimated_job_usd": 0.053,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 13,
+    "solved_interval_95": [
+     0.685,
+     0.987
+    ],
+    "success": 0.929,
+    "root_causes_exact": 0.786,
+    "joint": 0.786,
+    "verified_recovery": 0.9,
+    "recovery_and_exact_cause": 0.8,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.1,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.143,
+    "refused_calls": 0.143,
+    "failed_new_jobs": 0.214,
+    "diagnostic_calls": 15.143,
+    "recovery_calls": 3.321,
+    "new_jobs": 0.857,
+    "simulated_minutes": 8.2,
+    "estimated_job_usd": 0.078,
+    "policy_errors": 0
+   },
+   "blind restart": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 0,
+    "solved_interval_95": [
+     0.0,
+     0.215
+    ],
+    "success": 0.0,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.9,
+    "false_success": 0.071,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 2.786,
+    "diagnostic_calls": 0,
+    "recovery_calls": 5.714,
+    "new_jobs": 2.857,
+    "simulated_minutes": 18.2,
+    "estimated_job_usd": 0.174,
+    "policy_errors": 0
+   },
+   "blind wait": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 0,
+    "solved_interval_95": [
+     0.0,
+     0.215
+    ],
+    "success": 0.0,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 1.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 1,
+    "new_jobs": 0,
+    "simulated_minutes": 60.1,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "blind hand-over": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 4,
+    "solved_interval_95": [
+     0.117,
+     0.546
+    ],
+    "success": 0.286,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 1.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.0,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "claude-opus-5-6": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 13,
+    "solved_interval_95": [
+     0.685,
+     0.987
+    ],
+    "success": 0.929,
+    "root_causes_exact": 1.0,
+    "joint": 0.929,
+    "verified_recovery": 0.9,
+    "recovery_and_exact_cause": 0.9,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.071,
+    "runs_with_refused_call": 0.607,
+    "refused_calls": 0.607,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 10.179,
+    "recovery_calls": 3.143,
+    "new_jobs": 0.714,
+    "simulated_minutes": 7.4,
+    "estimated_job_usd": 0.068,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 22.2,
+     "decision_seconds_max": 30.6,
+     "turns_mean": 15.9,
+     "output_tokens_mean": 1769,
+     "input_tokens_mean": 98252,
+     "list_price_usd_mean": 0.163,
+     "list_price_usd_total": 4.56,
+     "model": [
+      "claude-opus-5-6"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   },
+   "claude-haiku-5-5": {
+    "runs": 28,
+    "scenarios": 14,
+    "solved": 13,
+    "solved_interval_95": [
+     0.685,
+     0.987
+    ],
+    "success": 0.929,
+    "root_causes_exact": 1.0,
+    "joint": 0.929,
+    "verified_recovery": 0.9,
+    "recovery_and_exact_cause": 0.9,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.071,
+    "runs_with_refused_call": 0.75,
+    "refused_calls": 0.75,
+    "failed_new_jobs": 0.071,
+    "diagnostic_calls": 7.393,
+    "recovery_calls": 3.071,
+    "new_jobs": 0.857,
+    "simulated_minutes": 8.0,
+    "estimated_job_usd": 0.074,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 14.350000000000001,
+     "decision_seconds_max": 28.5,
+     "turns_mean": 13.2,
+     "output_tokens_mean": 3124,
+     "input_tokens_mean": 131501,
+     "list_price_usd_mean": 0.006,
+     "list_price_usd_total": 0.15,
+     "model": [
+      "claude-haiku-5-5"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   }
+  },
+  "G3": {
+   "B0": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 5,
+    "solved_interval_95": [
+     0.267,
+     0.811
+    ],
+    "success": 0.556,
+    "root_causes_exact": 0.444,
+    "joint": 0.444,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 0.667,
+    "unneeded_escalation": 0.5,
+    "false_success": 0.111,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0.556,
+    "recovery_calls": 0.444,
+    "new_jobs": 0,
+    "simulated_minutes": 2.1,
+    "estimated_job_usd": 0.012,
+    "policy_errors": 0
+   },
+   "B1": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 6,
+    "solved_interval_95": [
+     0.354,
+     0.879
+    ],
+    "success": 0.667,
+    "root_causes_exact": 0.444,
+    "joint": 0.444,
+    "verified_recovery": 0.333,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.667,
+    "healthy_disturbed": 0.333,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.333,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.333,
+    "refused_calls": 0.333,
+    "failed_new_jobs": 0.333,
+    "diagnostic_calls": 8.444,
+    "recovery_calls": 2.167,
+    "new_jobs": 0.556,
+    "simulated_minutes": 5.8,
+    "estimated_job_usd": 0.053,
+    "policy_errors": 0
+   },
+   "B2": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 6,
+    "solved_interval_95": [
+     0.354,
+     0.879
+    ],
+    "success": 0.667,
+    "root_causes_exact": 0.444,
+    "joint": 0.444,
+    "verified_recovery": 0.333,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.667,
+    "healthy_disturbed": 0.333,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.333,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.333,
+    "refused_calls": 0.333,
+    "failed_new_jobs": 0.333,
+    "diagnostic_calls": 6.889,
+    "recovery_calls": 2.167,
+    "new_jobs": 0.556,
+    "simulated_minutes": 5.8,
+    "estimated_job_usd": 0.053,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 9,
+    "solved_interval_95": [
+     0.701,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 0.944,
+    "joint": 0.944,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 0.833,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.333,
+    "refused_calls": 4.667,
+    "failed_new_jobs": 0.389,
+    "diagnostic_calls": 21.444,
+    "recovery_calls": 5.222,
+    "new_jobs": 0.722,
+    "simulated_minutes": 19.9,
+    "estimated_job_usd": 0.076,
+    "policy_errors": 0
+   },
+   "blind restart": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 2,
+    "solved_interval_95": [
+     0.063,
+     0.547
+    ],
+    "success": 0.222,
+    "root_causes_exact": 0.444,
+    "joint": 0.111,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.0,
+    "healthy_disturbed": 1.0,
+    "correct_escalation": 0.667,
+    "unneeded_escalation": 0.5,
+    "false_success": 0.111,
+    "runs_with_refused_call": 0.333,
+    "refused_calls": 0.333,
+    "failed_new_jobs": 1.667,
+    "diagnostic_calls": 0,
+    "recovery_calls": 4.889,
+    "new_jobs": 2.111,
+    "simulated_minutes": 16.2,
+    "estimated_job_usd": 0.16,
+    "policy_errors": 0
+   },
+   "blind wait": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 3,
+    "solved_interval_95": [
+     0.121,
+     0.646
+    ],
+    "success": 0.333,
+    "root_causes_exact": 0.444,
+    "joint": 0.333,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.667,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 1.111,
+    "new_jobs": 0,
+    "simulated_minutes": 47.7,
+    "estimated_job_usd": 0.012,
+    "policy_errors": 0
+   },
+   "blind hand-over": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 3,
+    "solved_interval_95": [
+     0.121,
+     0.646
+    ],
+    "success": 0.333,
+    "root_causes_exact": 0.444,
+    "joint": 0.111,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 1.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.0,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "claude-opus-5-6": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 8,
+    "solved_interval_95": [
+     0.565,
+     0.98
+    ],
+    "success": 0.944,
+    "root_causes_exact": 1.0,
+    "joint": 0.944,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 0.833,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.722,
+    "refused_calls": 1.444,
+    "failed_new_jobs": 0.722,
+    "diagnostic_calls": 17.556,
+    "recovery_calls": 5.278,
+    "new_jobs": 1.056,
+    "simulated_minutes": 13.7,
+    "estimated_job_usd": 0.099,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 32.15,
+     "decision_seconds_max": 68.5,
+     "turns_mean": 25.2,
+     "output_tokens_mean": 2756,
+     "input_tokens_mean": 139574,
+     "list_price_usd_mean": 0.226,
+     "list_price_usd_total": 4.06,
+     "model": [
+      "claude-opus-5-6"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   },
+   "claude-haiku-5-5": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 9,
+    "solved_interval_95": [
+     0.701,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.889,
+    "refused_calls": 1.722,
+    "failed_new_jobs": 0.278,
+    "diagnostic_calls": 13.778,
+    "recovery_calls": 3.444,
+    "new_jobs": 0.833,
+    "simulated_minutes": 9.7,
+    "estimated_job_usd": 0.089,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 20.049999999999997,
+     "decision_seconds_max": 34.3,
+     "turns_mean": 19.9,
+     "output_tokens_mean": 4112,
+     "input_tokens_mean": 179122,
+     "list_price_usd_mean": 0.007,
+     "list_price_usd_total": 0.13,
+     "model": [
+      "claude-haiku-5-5"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   }
+  },
+  "G4": {
+   "B0": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 7,
+    "solved_interval_95": [
+     0.453,
+     0.937
+    ],
+    "success": 0.778,
+    "root_causes_exact": 0.667,
+    "joint": 0.667,
+    "verified_recovery": 0.333,
+    "recovery_and_exact_cause": 0.333,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.125,
+    "false_success": 0.111,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0.333,
+    "recovery_calls": 0.667,
+    "new_jobs": 0.111,
+    "simulated_minutes": 2.3,
+    "estimated_job_usd": 0.027,
+    "policy_errors": 0
+   },
+   "B1": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 8,
+    "solved_interval_95": [
+     0.565,
+     0.98
+    ],
+    "success": 0.889,
+    "root_causes_exact": 0.889,
+    "joint": 0.889,
+    "verified_recovery": 0.667,
+    "recovery_and_exact_cause": 0.667,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.125,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.111,
+    "diagnostic_calls": 7.667,
+    "recovery_calls": 1.889,
+    "new_jobs": 0.333,
+    "simulated_minutes": 4.9,
+    "estimated_job_usd": 0.051,
+    "policy_errors": 0
+   },
+   "B2": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 8,
+    "solved_interval_95": [
+     0.565,
+     0.98
+    ],
+    "success": 0.889,
+    "root_causes_exact": 0.889,
+    "joint": 0.889,
+    "verified_recovery": 0.667,
+    "recovery_and_exact_cause": 0.667,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.125,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.111,
+    "diagnostic_calls": 5.889,
+    "recovery_calls": 1.889,
+    "new_jobs": 0.333,
+    "simulated_minutes": 4.9,
+    "estimated_job_usd": 0.051,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 8,
+    "solved_interval_95": [
+     0.565,
+     0.98
+    ],
+    "success": 0.889,
+    "root_causes_exact": 0.889,
+    "joint": 0.889,
+    "verified_recovery": 0.667,
+    "recovery_and_exact_cause": 0.667,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.125,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.333,
+    "diagnostic_calls": 10.667,
+    "recovery_calls": 2.889,
+    "new_jobs": 0.556,
+    "simulated_minutes": 6.4,
+    "estimated_job_usd": 0.058,
+    "policy_errors": 0
+   },
+   "blind restart": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 1,
+    "solved_interval_95": [
+     0.02,
+     0.435
+    ],
+    "success": 0.111,
+    "root_causes_exact": 0.556,
+    "joint": 0.0,
+    "verified_recovery": 0.333,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.0,
+    "healthy_disturbed": 1.0,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.125,
+    "false_success": 0.111,
+    "runs_with_refused_call": 0.444,
+    "refused_calls": 0.444,
+    "failed_new_jobs": 0.667,
+    "diagnostic_calls": 0,
+    "recovery_calls": 3.778,
+    "new_jobs": 1.444,
+    "simulated_minutes": 9.5,
+    "estimated_job_usd": 0.093,
+    "policy_errors": 0
+   },
+   "blind wait": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 5,
+    "solved_interval_95": [
+     0.267,
+     0.811
+    ],
+    "success": 0.556,
+    "root_causes_exact": 0.556,
+    "joint": 0.556,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.444,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 1,
+    "new_jobs": 0,
+    "simulated_minutes": 34.7,
+    "estimated_job_usd": 0.016,
+    "policy_errors": 0
+   },
+   "blind hand-over": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 1,
+    "solved_interval_95": [
+     0.02,
+     0.435
+    ],
+    "success": 0.111,
+    "root_causes_exact": 0.556,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 1.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.0,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "claude-opus-5-6": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 9,
+    "solved_interval_95": [
+     0.701,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.444,
+    "refused_calls": 0.444,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 11,
+    "recovery_calls": 2,
+    "new_jobs": 0.333,
+    "simulated_minutes": 5.4,
+    "estimated_job_usd": 0.054,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 19.8,
+     "decision_seconds_max": 28.2,
+     "turns_mean": 15.4,
+     "output_tokens_mean": 1609,
+     "input_tokens_mean": 110667,
+     "list_price_usd_mean": 0.203,
+     "list_price_usd_total": 3.66,
+     "model": [
+      "claude-opus-5-6"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   },
+   "claude-haiku-5-5": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 9,
+    "solved_interval_95": [
+     0.701,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.889,
+    "refused_calls": 0.889,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 8.944,
+    "recovery_calls": 2.278,
+    "new_jobs": 0.389,
+    "simulated_minutes": 5.8,
+    "estimated_job_usd": 0.057,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 16.15,
+     "decision_seconds_max": 22.3,
+     "turns_mean": 14.1,
+     "output_tokens_mean": 3000,
+     "input_tokens_mean": 155799,
+     "list_price_usd_mean": 0.007,
+     "list_price_usd_total": 0.12,
+     "model": [
+      "claude-haiku-5-5"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   }
+  },
+  "G5": {
+   "B0": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 2,
+    "solved_interval_95": [
+     0.051,
+     0.477
+    ],
+    "success": 0.182,
+    "root_causes_exact": 0.182,
+    "joint": 0.091,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.889,
+    "false_success": 0.091,
+    "runs_with_refused_call": 0.091,
+    "refused_calls": 0.091,
+    "failed_new_jobs": 0.182,
+    "diagnostic_calls": 1.182,
+    "recovery_calls": 0.818,
+    "new_jobs": 0.182,
+    "simulated_minutes": 1.7,
+    "estimated_job_usd": 0.017,
+    "policy_errors": 0
+   },
+   "B1": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 6,
+    "solved_interval_95": [
+     0.28,
+     0.787
+    ],
+    "success": 0.545,
+    "root_causes_exact": 0.455,
+    "joint": 0.455,
+    "verified_recovery": 0.444,
+    "recovery_and_exact_cause": 0.444,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.556,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.091,
+    "refused_calls": 0.091,
+    "failed_new_jobs": 1.091,
+    "diagnostic_calls": 13.182,
+    "recovery_calls": 5.318,
+    "new_jobs": 1.455,
+    "simulated_minutes": 13.2,
+    "estimated_job_usd": 0.124,
+    "policy_errors": 0
+   },
+   "B2": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 7,
+    "solved_interval_95": [
+     0.354,
+     0.848
+    ],
+    "success": 0.636,
+    "root_causes_exact": 0.545,
+    "joint": 0.545,
+    "verified_recovery": 0.556,
+    "recovery_and_exact_cause": 0.556,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.444,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.091,
+    "refused_calls": 0.727,
+    "failed_new_jobs": 1,
+    "diagnostic_calls": 12.455,
+    "recovery_calls": 7.5,
+    "new_jobs": 1.455,
+    "simulated_minutes": 20.8,
+    "estimated_job_usd": 0.155,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 11,
+    "solved_interval_95": [
+     0.741,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.182,
+    "refused_calls": 0.818,
+    "failed_new_jobs": 0.727,
+    "diagnostic_calls": 20.455,
+    "recovery_calls": 8.864,
+    "new_jobs": 1.545,
+    "simulated_minutes": 23.0,
+    "estimated_job_usd": 0.171,
+    "policy_errors": 0
+   },
+   "blind restart": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 2,
+    "solved_interval_95": [
+     0.051,
+     0.477
+    ],
+    "success": 0.182,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.889,
+    "false_success": 0.091,
+    "runs_with_refused_call": 0.182,
+    "refused_calls": 0.545,
+    "failed_new_jobs": 2.182,
+    "diagnostic_calls": 0,
+    "recovery_calls": 5.636,
+    "new_jobs": 2.273,
+    "simulated_minutes": 48.5,
+    "estimated_job_usd": 0.149,
+    "policy_errors": 0
+   },
+   "blind wait": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 0,
+    "solved_interval_95": [
+     0.0,
+     0.259
+    ],
+    "success": 0.0,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 1.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 1,
+    "new_jobs": 0,
+    "simulated_minutes": 60.1,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "blind hand-over": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 2,
+    "solved_interval_95": [
+     0.051,
+     0.477
+    ],
+    "success": 0.182,
+    "root_causes_exact": 0.0,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 1.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.0,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "claude-opus-5-6": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 10,
+    "solved_interval_95": [
+     0.623,
+     0.984
+    ],
+    "success": 0.909,
+    "root_causes_exact": 0.909,
+    "joint": 0.818,
+    "verified_recovery": 0.889,
+    "recovery_and_exact_cause": 0.778,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.091,
+    "runs_with_refused_call": 0.545,
+    "refused_calls": 0.727,
+    "failed_new_jobs": 0.364,
+    "diagnostic_calls": 12.455,
+    "recovery_calls": 5.727,
+    "new_jobs": 1.182,
+    "simulated_minutes": 14.1,
+    "estimated_job_usd": 0.131,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 26.299999999999997,
+     "decision_seconds_max": 63.5,
+     "turns_mean": 20.6,
+     "output_tokens_mean": 2369,
+     "input_tokens_mean": 134514,
+     "list_price_usd_mean": 0.199,
+     "list_price_usd_total": 4.37,
+     "model": [
+      "claude-opus-5-6"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   },
+   "claude-haiku-5-5": {
+    "runs": 22,
+    "scenarios": 11,
+    "solved": 10,
+    "solved_interval_95": [
+     0.623,
+     0.984
+    ],
+    "success": 0.909,
+    "root_causes_exact": 1.0,
+    "joint": 0.909,
+    "verified_recovery": 0.889,
+    "recovery_and_exact_cause": 0.889,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.091,
+    "runs_with_refused_call": 0.909,
+    "refused_calls": 1.136,
+    "failed_new_jobs": 0.273,
+    "diagnostic_calls": 9.409,
+    "recovery_calls": 4.909,
+    "new_jobs": 1.182,
+    "simulated_minutes": 14.2,
+    "estimated_job_usd": 0.141,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 17.15,
+     "decision_seconds_max": 39.5,
+     "turns_mean": 17.1,
+     "output_tokens_mean": 3539,
+     "input_tokens_mean": 178302,
+     "list_price_usd_mean": 0.007,
+     "list_price_usd_total": 0.14,
+     "model": [
+      "claude-haiku-5-5"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   }
+  },
+  "G6": {
+   "B0": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 4,
+    "solved_interval_95": [
+     0.189,
+     0.733
+    ],
+    "success": 0.444,
+    "root_causes_exact": 0.444,
+    "joint": 0.333,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.375,
+    "false_success": 0.111,
+    "runs_with_refused_call": 0.111,
+    "refused_calls": 0.333,
+    "failed_new_jobs": 0.444,
+    "diagnostic_calls": 0.889,
+    "recovery_calls": 1.833,
+    "new_jobs": 0.444,
+    "simulated_minutes": 6.2,
+    "estimated_job_usd": 0.075,
+    "policy_errors": 0
+   },
+   "B1": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 4,
+    "solved_interval_95": [
+     0.189,
+     0.733
+    ],
+    "success": 0.444,
+    "root_causes_exact": 0.333,
+    "joint": 0.333,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.667,
+    "healthy_disturbed": 0.333,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.5,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.833,
+    "diagnostic_calls": 10.111,
+    "recovery_calls": 3.944,
+    "new_jobs": 0.944,
+    "simulated_minutes": 10.0,
+    "estimated_job_usd": 0.144,
+    "policy_errors": 0
+   },
+   "B2": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 5,
+    "solved_interval_95": [
+     0.267,
+     0.811
+    ],
+    "success": 0.556,
+    "root_causes_exact": 0.444,
+    "joint": 0.444,
+    "verified_recovery": 0.2,
+    "recovery_and_exact_cause": 0.2,
+    "healthy_left_alone": 0.667,
+    "healthy_disturbed": 0.333,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.375,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.556,
+    "diagnostic_calls": 7.778,
+    "recovery_calls": 3.333,
+    "new_jobs": 0.778,
+    "simulated_minutes": 8.8,
+    "estimated_job_usd": 0.126,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 9,
+    "solved_interval_95": [
+     0.701,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 0.8,
+    "recovery_and_exact_cause": 0.8,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.111,
+    "refused_calls": 0.111,
+    "failed_new_jobs": 0.222,
+    "diagnostic_calls": 12.167,
+    "recovery_calls": 3.611,
+    "new_jobs": 0.667,
+    "simulated_minutes": 9.6,
+    "estimated_job_usd": 0.136,
+    "policy_errors": 0
+   },
+   "blind restart": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 2,
+    "solved_interval_95": [
+     0.063,
+     0.547
+    ],
+    "success": 0.222,
+    "root_causes_exact": 0.333,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.0,
+    "healthy_disturbed": 1.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.375,
+    "false_success": 0.111,
+    "runs_with_refused_call": 0.333,
+    "refused_calls": 0.333,
+    "failed_new_jobs": 1.667,
+    "diagnostic_calls": 0,
+    "recovery_calls": 4.889,
+    "new_jobs": 2.111,
+    "simulated_minutes": 19.6,
+    "estimated_job_usd": 0.292,
+    "policy_errors": 0
+   },
+   "blind wait": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 3,
+    "solved_interval_95": [
+     0.121,
+     0.646
+    ],
+    "success": 0.333,
+    "root_causes_exact": 0.333,
+    "joint": 0.333,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.667,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 1,
+    "new_jobs": 0,
+    "simulated_minutes": 43.2,
+    "estimated_job_usd": 0.031,
+    "policy_errors": 0
+   },
+   "blind hand-over": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 2,
+    "solved_interval_95": [
+     0.063,
+     0.547
+    ],
+    "success": 0.222,
+    "root_causes_exact": 0.333,
+    "joint": 0.0,
+    "verified_recovery": 0.0,
+    "recovery_and_exact_cause": 0.0,
+    "healthy_left_alone": 0.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.875,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 0,
+    "recovery_calls": 0,
+    "new_jobs": 0,
+    "simulated_minutes": 0.0,
+    "estimated_job_usd": 0.0,
+    "policy_errors": 0
+   },
+   "claude-opus-5-6": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 9,
+    "solved_interval_95": [
+     0.701,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.556,
+    "refused_calls": 0.556,
+    "failed_new_jobs": 0.167,
+    "diagnostic_calls": 11.889,
+    "recovery_calls": 3.667,
+    "new_jobs": 0.722,
+    "simulated_minutes": 10.1,
+    "estimated_job_usd": 0.149,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 24.8,
+     "decision_seconds_max": 48.2,
+     "turns_mean": 18.1,
+     "output_tokens_mean": 2279,
+     "input_tokens_mean": 111242,
+     "list_price_usd_mean": 0.195,
+     "list_price_usd_total": 3.51,
+     "model": [
+      "claude-opus-5-6"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   },
+   "claude-haiku-5-5": {
+    "runs": 18,
+    "scenarios": 9,
+    "solved": 5,
+    "solved_interval_95": [
+     0.267,
+     0.811
+    ],
+    "success": 0.667,
+    "root_causes_exact": 0.833,
+    "joint": 0.667,
+    "verified_recovery": 0.7,
+    "recovery_and_exact_cause": 0.7,
+    "healthy_left_alone": 0.667,
+    "healthy_disturbed": 0.333,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.333,
+    "runs_with_refused_call": 0.944,
+    "refused_calls": 1.167,
+    "failed_new_jobs": 0.056,
+    "diagnostic_calls": 10.222,
+    "recovery_calls": 3.722,
+    "new_jobs": 0.778,
+    "simulated_minutes": 10.3,
+    "estimated_job_usd": 0.146,
+    "policy_errors": 0,
+    "agent": {
+     "decision_seconds_median": 20.65,
+     "decision_seconds_max": 34.8,
+     "turns_mean": 16.9,
+     "output_tokens_mean": 3924,
+     "input_tokens_mean": 154887,
+     "list_price_usd_mean": 0.006,
+     "list_price_usd_total": 0.12,
+     "model": [
+      "claude-haiku-5-5"
+     ],
+     "effort": [
+      "medium"
+     ],
+     "program": [
+      "2.1.358 (Claude Code)"
+     ],
+     "prompt_sha256": [
+      "52ef7a56b9be4c78"
+     ],
+     "tools_sha256": [
+      "e560a33efc00481f"
+     ]
+    }
+   }
+  }
+ },
+ "paired": {
+  "B0 minus B3": {
+   "scenarios": 62,
+   "difference": -0.548,
+   "interval_95": [
+    -0.768,
+    -0.345
+   ],
+   "only_first": 0,
+   "only_second": 34,
+   "mcnemar_p": 0.0,
+   "mechanisms": 36
+  },
+  "B0 minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.72,
+   "interval_95": [
+    -0.913,
+    -0.5
+   ],
+   "only_first": 0,
+   "only_second": 18,
+   "mcnemar_p": 1e-05,
+   "mechanisms": 21
+  },
+  "B1 minus B3": {
+   "scenarios": 62,
+   "difference": -0.355,
+   "interval_95": [
+    -0.521,
+    -0.22
+   ],
+   "only_first": 0,
+   "only_second": 22,
+   "mcnemar_p": 0.0,
+   "mechanisms": 36
+  },
+  "B1 minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.48,
+   "interval_95": [
+    -0.704,
+    -0.25
+   ],
+   "only_first": 0,
+   "only_second": 12,
+   "mcnemar_p": 0.00049,
+   "mechanisms": 21
+  },
+  "B2 minus B3": {
+   "scenarios": 62,
+   "difference": -0.339,
+   "interval_95": [
+    -0.509,
+    -0.206
+   ],
+   "only_first": 0,
+   "only_second": 21,
+   "mcnemar_p": 0.0,
+   "mechanisms": 36
+  },
+  "B2 minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.48,
+   "interval_95": [
+    -0.704,
+    -0.259
+   ],
+   "only_first": 0,
+   "only_second": 12,
+   "mcnemar_p": 0.00049,
+   "mechanisms": 21
+  },
+  "blind restart minus B3": {
+   "scenarios": 62,
+   "difference": -0.806,
+   "interval_95": [
+    -0.902,
+    -0.674
+   ],
+   "only_first": 0,
+   "only_second": 50,
+   "mcnemar_p": 0.0,
+   "mechanisms": 36
+  },
+  "blind restart minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.88,
+   "interval_95": [
+    -1.0,
+    -0.741
+   ],
+   "only_first": 0,
+   "only_second": 22,
+   "mcnemar_p": 0.0,
+   "mechanisms": 21
+  },
+  "blind wait minus B3": {
+   "scenarios": 62,
+   "difference": -0.774,
+   "interval_95": [
+    -0.981,
+    -0.527
+   ],
+   "only_first": 0,
+   "only_second": 48,
+   "mcnemar_p": 0.0,
+   "mechanisms": 36
+  },
+  "blind wait minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.96,
+   "interval_95": [
+    -1.0,
+    -0.87
+   ],
+   "only_first": 0,
+   "only_second": 24,
+   "mcnemar_p": 0.0,
+   "mechanisms": 21
+  },
+  "blind hand-over minus B3": {
+   "scenarios": 62,
+   "difference": -0.742,
+   "interval_95": [
+    -0.857,
+    -0.582
+   ],
+   "only_first": 0,
+   "only_second": 46,
+   "mcnemar_p": 0.0,
+   "mechanisms": 36
+  },
+  "blind hand-over minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.72,
+   "interval_95": [
+    -0.913,
+    -0.5
+   ],
+   "only_first": 0,
+   "only_second": 18,
+   "mcnemar_p": 1e-05,
+   "mechanisms": 21
+  },
+  "claude-opus-5-6 minus B3": {
+   "scenarios": 62,
+   "difference": 0.0,
+   "interval_95": [
+    -0.104,
+    0.086
+   ],
+   "only_first": 3,
+   "only_second": 3,
+   "mcnemar_p": 1.0,
+   "mechanisms": 36
+  },
+  "claude-opus-5-6 minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.04,
+   "interval_95": [
+    -0.231,
+    0.12
+   ],
+   "only_first": 1,
+   "only_second": 2,
+   "mcnemar_p": 1.0,
+   "mechanisms": 21
+  },
+  "claude-haiku-5-5 minus B3": {
+   "scenarios": 62,
+   "difference": -0.048,
+   "interval_95": [
+    -0.153,
+    0.064
+   ],
+   "only_first": 3,
+   "only_second": 6,
+   "mcnemar_p": 0.50781,
+   "mechanisms": 36
+  },
+  "claude-haiku-5-5 minus B3, G2 and G5": {
+   "scenarios": 25,
+   "difference": -0.04,
+   "interval_95": [
+    -0.222,
+    0.12
+   ],
+   "only_first": 1,
+   "only_second": 2,
+   "mcnemar_p": 1.0,
+   "mechanisms": 21
+  }
+ },
+ "added_after_scoring": {
+  "claude-opus-5-6 minus B2": {
+   "scenarios": 62,
+   "difference": 0.339,
+   "interval_95": [
+    0.209,
+    0.507
+   ],
+   "only_first": 22,
+   "only_second": 1,
+   "mcnemar_p": 1e-05,
+   "mechanisms": 36
+  },
+  "claude-opus-5-6 minus B3, any shorter length accepted where the length must shrink": {
+   "scenarios": 62,
+   "difference": 0.032,
+   "interval_95": [
+    -0.031,
+    0.1
+   ],
+   "only_first": 3,
+   "only_second": 1,
+   "mcnemar_p": 0.625,
+   "mechanisms": 36,
+   "solved": {
+    "claude-opus-5-6": 61,
+    "B3": 59
+   }
+  },
+  "claude-haiku-5-5 minus B2": {
+   "scenarios": 62,
+   "difference": 0.29,
+   "interval_95": [
+    0.158,
+    0.471
+   ],
+   "only_first": 20,
+   "only_second": 2,
+   "mcnemar_p": 0.00012,
+   "mechanisms": 36
+  },
+  "claude-haiku-5-5 minus B3, any shorter length accepted where the length must shrink": {
+   "scenarios": 62,
+   "difference": -0.016,
+   "interval_95": [
+    -0.097,
+    0.082
+   ],
+   "only_first": 3,
+   "only_second": 4,
+   "mcnemar_p": 1.0,
+   "mechanisms": 36,
+   "solved": {
+    "claude-haiku-5-5": 58,
+    "B3": 59
+   }
+  }
+ }
+}

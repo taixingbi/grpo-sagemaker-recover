@@ -23,12 +23,15 @@ sys.path.insert(0, str(ROOT))
 from recovery_env import v3  # noqa: E402
 from recovery_env.evaluate import interval  # noqa: E402
 
+# "Blind" policies need no diagnosis. They show what a score is worth; they are not rule baselines.
+BLIND = {"blind restart": "restart_only", "blind wait": "wait_only", "blind hand-over": "hand_over"}
 RULES = {"B0": "rules_text", "B1": "rules_blind", "B2": "rules_revised", "B3": "rules_generic"}
 
 
 def rule_episode(job):
     name, spec, seed = job
-    r = v3.episode(importlib.import_module(f"recovery_env.{RULES[name]}").policy, spec, seed)
+    policy = getattr(importlib.import_module("scripts.phase2c_validate"), BLIND[name]) if name in BLIND else importlib.import_module(f"recovery_env.{RULES[name]}").policy
+    r = v3.episode(policy, spec, seed)
     return name, {k: v for k, v in r.items() if k != "trace"}
 
 
@@ -91,7 +94,7 @@ def main() -> int:
     ids, mechanism = {s["id"] for s in specs}, {s["id"]: s["mechanism"] for s in specs}
     seeds = [0] if a.dev else [0, 1]
     with ProcessPoolExecutor(8) as pool:
-        done = list(pool.map(rule_episode, [(n, s, k) for n in RULES if (ROOT / f"recovery_env/{RULES[n]}.py").exists() for s in specs for k in seeds], chunksize=8))
+        done = list(pool.map(rule_episode, [(n, s, k) for n in [*RULES, *BLIND] for s in specs for k in seeds], chunksize=8))
     methods = defaultdict(list)
     for name, r in done:
         methods[name].append(r)
@@ -109,10 +112,17 @@ def main() -> int:
             result["paired"][f"{n} minus {best}"] = compare(complete[n], complete[best], mechanism)
             pick = lambda r: [x for x in r if x["track"] in ("G2", "G5")]  # noqa: E731
             result["paired"][f"{n} minus {best}, G2 and G5"] = compare(pick(complete[n]), pick(complete[best]), mechanism)
+    result["added_after_scoring"] = {}
+    for n in complete:                           # not registered: shown for context, not used for the decision
+        if n not in RULES and n not in BLIND:
+            result["added_after_scoring"][f"{n} minus B2"] = compare(complete[n], complete["B2"], mechanism)
+            floor = {s["id"] for s in specs if isinstance(s["truth"].get("must_keep", {}).get("max_length"), dict)}
+            lenient = {m: [r | {"success": r["success"] or (r["scenario"] in floor and r["claimed"] == "recovered" and all(v for k, v in r["checks"].items() if k != "settings_kept"))} for r in complete[m]] for m in (n, best)}
+            result["added_after_scoring"][f"{n} minus {best}, any shorter length accepted where the length must shrink"] = compare(lenient[n], lenient[best], mechanism) | {"solved": {m: sum(solved(r).values()) for m, r in lenient.items()}}
     for n, v in result["all"].items():
         print(f"{n:20} solved {v['solved']}/{v['scenarios']} {v['solved_interval_95']} causes {v['root_causes_exact']} joint {v['joint']} recovery {v['verified_recovery']} healthy {v['healthy_left_alone']} escalation {v['correct_escalation']} false {v['false_success']} | "
               + " ".join(f"{t} {result['by_track'][t][n]['solved']}/{result['by_track'][t][n]['scenarios']}" for t in v3.TRACKS))
-    print(json.dumps({"best_rules": best, "incomplete": result["incomplete"], "paired": result["paired"]}, indent=1))
+    print(json.dumps({"best_rules": best, "incomplete": result["incomplete"], "paired": {k: v for k, v in result["paired"].items() if "blind" not in k and k[:2] not in RULES}, "added_after_scoring": result["added_after_scoring"]}, indent=1))
     if a.without:
         return 0
     if a.dev:

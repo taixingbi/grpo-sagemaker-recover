@@ -4,6 +4,13 @@ Newest first. Dates are when the decision was made.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **NO-GO** after Phase 2C. No SFT, no GRPO | Agent and generic rules tie at 59 of 62; registered criteria needed 15 points ([decision](../reports/phase2c_research_decision.md)) |
+| 2026-12-27 | Keep the hidden minimum length in the score, and report the result without it as well | Criteria must not change after scoring; the conclusion is the same |
+| 2026-12-27 | Use the signed-in Claude Code CLI for the agent | An existing interface: no API key, no purchase, no paid overage |
+| 2026-12-27 | Compare the agent with the best rules, chosen after scoring | Favours the rules, so an advantage would be real |
+| 2026-12-27 | Let the author of B3 read the simulator | The rules must be as strong as possible |
+| 2026-12-27 | Have the private set written by another model than the one tested, and audited by a third agent | Limits shared bias; all are still Claude models |
+| 2026-12-27 | Block all AWS use with a file until the owner confirms access | The owner confirmed the account suspension |
 | 2026-12-27 | **Keep the NO-GO** for an agent, SFT and GRPO on this benchmark | Unchanged rules solve 18 of 20 new private scenarios with real evidence, revised rules 20 ([second round](../reports/phase2b_v2_results.md)) |
 | 2026-12-27 | Leave two scoring gaps in the frozen simulator and report them | Changing it after the private set existed would weaken the freeze |
 | 2026-12-27 | Keep the AWS incidents out of the benchmark | Their cause is unknown, so there is no true answer to score |

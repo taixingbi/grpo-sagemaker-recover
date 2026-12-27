@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 2C - 2026-12-27
+
+- Added simulator version 3, 28 public and 62 private scenarios in six tracks, and generic rules (B3). Versions 1 and 2, their results and the older rules are unchanged.
+- Added an interface that lets any MCP-capable agent work on the scenarios, and ran Claude Opus 5.6 through it. It ties with B3 at 59 of 62. Decision: NO-GO.
+- Changed: AWS sign-in accepts only the operator session set up by our scripts. `configs/aws_hold.txt` blocks AWS while the account is suspended.
+- Fixed: `scripts/operator_profile.sh` had no failure handling.
+- Commit `3a0075a` was pushed with one failing test, because its exit code was hidden. The next commit fixed the test.
+
 ## Phase 2B, second round - 2026-12-27
 
 - Added simulator version 2 (`recovery_env/v2.py`) with real SageMaker messages, tracebacks, progress bars and metric noise, 8 public and 20 private scenarios. Version 1 and its results are unchanged.

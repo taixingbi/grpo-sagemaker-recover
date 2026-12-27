@@ -28,6 +28,8 @@ terraform -chdir=terraform apply phase1.tfplan
 
 ## 3. Run a job (operator)
 
+**Blocked at present.** While `configs/aws_hold.txt` exists, sign-in refuses. Only the account owner removes it, after access is restored.
+
 ```bash
 export AWS_PROFILE=<profile listed in operator_principal_arns>
 source scripts/env.sh || echo "sign-in failed: stop here"
@@ -59,7 +61,19 @@ $PY scripts/phase2b_cloud.py plan      # cloud pilot: jobs and worst-case cost, 
 
 `recovery_env/freeze.json` holds the hashes of everything that must not change. The private scenarios are not in the repository, so `--heldout` works only for the project owner. Published totals are in `analysis/phase2b_heldout_totals.json`. Version 2 has its own `freeze_v2.json` and `phase2b_v2_heldout_totals.json`.
 
-## 5. Clean up
+## 5. Reproduce Phase 2C (local)
+
+```bash
+$PY scripts/phase2c_validate.py        # every public scenario is solvable and leaks nothing, seconds
+$PY scripts/phase2c_benchmark.py --dev # all rules, and the stored agent runs, seconds
+$PY scripts/phase2c_local_errors.py    # cause the new error texts on CPU, under a minute
+$PY scripts/phase2c_local_runs.py      # real training script against the simulator, under a minute
+AGENT_CLAUDE=<claude program> $PY scripts/phase2c_agent.py --dev --out /tmp/agent.json   # LLM agent, about 2 minutes; uses your Claude plan
+```
+
+The agent run needs a signed-in Claude Code CLI (2.1.358 was used). It stops near the plan's usage limit. Without `--out` it keeps and skips the stored runs. Hashes are in `recovery_env/freeze_2c.json`, private totals in `analysis/phase2c_heldout_totals.json`. `--heldout` works only for the project owner.
+
+## 6. Clean up
 
 ```bash
 $PY scripts/sm.py cleanup --bucket $BUCKET --prefix runs/<id>         # lists what would go
