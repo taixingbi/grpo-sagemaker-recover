@@ -12,6 +12,7 @@ start "credential tests" .venv-train/bin/python -m pytest -q tests/test_credenti
 start "phase 2a tests" .venv-train/bin/python -m pytest -q tests/test_phase2a.py
 start "phase 2b tests" .venv-train/bin/python -m pytest -q tests/test_phase2b.py
 start "phase 2b v2 tests" .venv-train/bin/python -m pytest -q tests/test_phase2b_v2.py
+start "phase 2c tests" .venv-train/bin/python -m pytest -q tests/test_phase2c.py
 start "training tests" .venv-train/bin/python -m pytest -q tests/test_training_local.py -k "not pilot_faults"
 start "pilot fault test" .venv-train/bin/python -m pytest -q tests/test_training_local.py -k pilot_faults
 start "terraform"      bash -c 'terraform fmt -check -recursive terraform && terraform -chdir=terraform init -backend=false -input=false >/dev/null && terraform -chdir=terraform validate -no-color'

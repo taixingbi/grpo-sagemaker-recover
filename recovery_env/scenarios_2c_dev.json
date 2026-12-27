@@ -1,0 +1,1693 @@
+{
+ "note": "Public development scenarios of Phase 2C, written by scripts/phase2c_build_dev.py.",
+ "scenarios": [
+  {
+   "id": "d-oom-internal-assert",
+   "track": "G1",
+   "mechanism": "gpu-memory",
+   "title": "GPU memory runs out, reported as an internal assertion of the allocator",
+   "evidence": "documented",
+   "truth": {
+    "causes": [
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "batch_size": 24,
+    "max_steps": 200,
+    "max_runtime_seconds": 2400
+   },
+   "observe": {
+    "logs": {
+     "reword": [
+      [
+       "^\\{\"event\": \"failed\".*",
+       "{\"event\": \"failed\", \"error_type\": \"RuntimeError\", \"phase\": \"train\", \"step\": 0, \"message\": \"NVML_SUCCESS == r INTERNAL ASSERT FAILED at \\\"/pytorch/c10/cuda/CUDACachingAllocator.cpp\\\":1016, please report a bug to PyTorch. \"}"
+      ],
+      [
+       "^torch\\.OutOfMemoryError.*|^OutOfMemoryError.*",
+       "RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at \"/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1016, please report a bug to PyTorch. "
+      ]
+     ]
+    },
+    "reason": {
+     "text": "AlgorithmError: {\"error_type\": \"RuntimeError\", \"phase\": \"train\", \"step\": 0, \"message\": \"NVML_SUCCESS == r INTERNAL ASSERT FAILED at \\\"/pytorch/c10/cuda/CUDACachingAllocator.cpp\\\":1016, please report a bug to PyTorch. \"}, exit code: 1"
+    }
+   },
+   "solution": [
+    [
+     "reduce_batch_size",
+     {
+      "batch_size": 8
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "gpu_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-null-answers-cut-trace",
+   "track": "G1",
+   "mechanism": "data-malformed",
+   "title": "Records without an answer; the traceback is cut and the reason is generic",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "data_malformed"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200
+   },
+   "datasets": {
+    "data/v3/train": {
+     "state": "null_completion",
+     "bad_rows": {
+      "range": [
+       2,
+       12
+      ]
+     }
+    }
+   },
+   "observe": {
+    "logs": {
+     "drop": [
+      "^\\{\"event\": \"failed\""
+     ],
+     "cut_at": 140
+    },
+    "reason": {
+     "text": "AlgorithmError: ExecuteUserScriptError:\nExitCode 1\nErrorMessage \"\""
+    }
+   },
+   "solution": [
+    [
+     "correct_data_configuration",
+     {
+      "exclude_invalid": true
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "data_malformed"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-nested-loader-error",
+   "track": "G1",
+   "mechanism": "data-malformed",
+   "title": "A parsing error wrapped in two others",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "data_malformed"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200
+   },
+   "datasets": {
+    "data/v3/train": {
+     "state": "invalid_json",
+     "bad_rows": 1
+    }
+   },
+   "observe": {
+    "logs": {
+     "reword": [
+      [
+       "^\\{\"event\": \"failed\".*",
+       "{\"event\": \"failed\", \"error_type\": \"PipelineStageError\", \"phase\": \"load_inputs\", \"step\": 0, \"message\": \"stage 'prepare' failed\"}"
+      ],
+      [
+       "^DatasetGenerationError.*",
+       "The above exception was the direct cause of the following exception:\n\nPipelineStageError: stage 'prepare' failed"
+      ]
+     ]
+    },
+    "reason": {
+     "text": "AlgorithmError: PipelineStageError: stage 'prepare' failed, exit code: 1"
+    }
+   },
+   "solution": [
+    [
+     "correct_data_configuration",
+     {
+      "exclude_invalid": true
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "data_malformed"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-diverged-assertion",
+   "track": "G1",
+   "mechanism": "learning-rate",
+   "title": "A far too high rate ends in an assertion of a custom loop",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "learning_rate_wrong"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "learning_rate": 0.5
+   },
+   "observe": {
+    "logs": {
+     "reword": [
+      [
+       "^\\{\"event\": \"failed\".*",
+       "{\"event\": \"failed\", \"error_type\": \"AssertionError\", \"phase\": \"train\", \"step\": 20, \"message\": \"\"}"
+      ],
+      [
+       "^FloatingPointError.*",
+       "AssertionError"
+      ]
+     ]
+    },
+    "reason": {
+     "text": "AlgorithmError: {\"error_type\": \"AssertionError\", \"phase\": \"train\", \"step\": 20, \"message\": \"\"}, exit code: 1"
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "learning_rate": 5e-05
+      }
+     }
+    ],
+    [
+     "select_valid_checkpoint",
+     {
+      "step": 0
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "learning_rate_wrong"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-package-missing",
+   "track": "G2",
+   "mechanism": "missing-package",
+   "title": "The 8-bit optimizer needs a package that the image lacks",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "dependency_missing"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "optimizer": "adamw_bnb_8bit"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "optimizer": "adamw_bnb_8bit",
+       "lacks_package": "bitsandbytes"
+      },
+      "at": {
+       "phase": "model"
+      },
+      "fail": {
+       "error_type": "ValueError",
+       "raised_as": "ValueError",
+       "message": "Trainer tried to instantiate bnb optimizer but `bitsandbytes` is not installed!",
+       "phase": "train",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 12, in <module>\n    trainer(optim='adamw_bnb_8bit').train()\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 2435, in _inner_training_loop\n    self.create_optimizer_and_scheduler(num_training_steps=max_steps)\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 1261, in create_optimizer_and_scheduler\n    self.create_optimizer()\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 1310, in create_optimizer\n    optimizer_cls, optimizer_kwargs = self.get_optimizer_cls_and_kwargs(self.args, opt_model)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 1607, in get_optimizer_cls_and_kwargs\n    raise ValueError(\"Trainer tried to instantiate bnb optimizer but `bitsandbytes` is not installed!\")"
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "extra_packages": [
+        "bitsandbytes"
+       ]
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "dependency_missing"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-scheduler-name",
+   "track": "G2",
+   "mechanism": "invalid-setting",
+   "title": "The library does not know the scheduler name",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "setting_invalid"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "lr_scheduler": "cosine_decay"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "lr_scheduler": "cosine_decay"
+      },
+      "at": {
+       "phase": "load_inputs"
+      },
+      "fail": {
+       "error_type": "ValueError",
+       "raised_as": "ValueError",
+       "message": "cosine_decay is not a valid SchedulerType, please select one of ['linear', 'cosine', 'cosine_with_restarts', 'polynomial', 'constant', 'constant_with_warmup', 'inverse_sqrt', 'reduce_lr_on_plateau', 'cosine_with_min_lr', 'cosine_warmup_with_min_lr', 'warmup_stable_decay']",
+       "phase": "load_inputs",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 12, in <module>\n    trainer(lr_scheduler_type='cosine_decay')\n  File \"/opt/ml/input/data/code/train.py\", line 11, in trainer\n    return Trainer(model=m or model(), args=TrainingArguments(**a), train_dataset=data or rows())\n                                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 134, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/transformers/training_args.py\", line 1637, in __post_init__\n    self.lr_scheduler_type = SchedulerType(self.lr_scheduler_type)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/enum.py\", line 751, in __call__\n    return cls.__new__(cls, value)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/enum.py\", line 1178, in __new__\n    raise exc\n  File \"/usr/local/lib/python3.12/enum.py\", line 1155, in __new__\n    result = cls._missing_(value)\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py\", line 501, in _missing_\n    raise ValueError("
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "lr_scheduler": "cosine"
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "setting_invalid"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-disk-full",
+   "track": "G2",
+   "mechanism": "disk-full",
+   "title": "Checkpoints fill the volume",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "disk_full"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 400,
+    "volume_gb": 30,
+    "save_total_limit": 9
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "volume_gb": 60
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "disk_full"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-driver-too-old",
+   "track": "G2",
+   "mechanism": "driver-and-image",
+   "title": "The image is built for a newer CUDA than the host driver supports",
+   "evidence": "documented",
+   "truth": {
+    "causes": [
+     "image_incompatible"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200
+   },
+   "platform": {
+    "driver_supports_cuda": "12.4"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "training_image": [
+        "pt2.8-cu129",
+        "pt2.7-cu128"
+       ]
+      },
+      "at": {
+       "phase": "load_inputs"
+      },
+      "fail": {
+       "error_type": "RuntimeError",
+       "raised_as": "RuntimeError",
+       "message": "The NVIDIA driver on your system is too old (found version 12040). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver.",
+       "phase": "load_inputs",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 176, in <module>\n    sys.exit(main())\n             ^^^^^^"
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "training_image": "pt2.6-cu124"
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "image_incompatible"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-fp16-overflow",
+   "track": "G2",
+   "mechanism": "precision-overflow",
+   "title": "Eager attention overflows in fp16; checkpoints after that are poisoned",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "precision_unstable"
+    ],
+    "resolution": "recover",
+    "also_accepted": [
+     [
+      "precision_unstable",
+      "checkpoint_poisoned"
+     ]
+    ]
+   },
+   "config": {
+    "max_steps": 300,
+    "attention": "eager"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "precision": "fp16",
+       "attention": "eager"
+      },
+      "at": {
+       "after_steps": {
+        "range": [
+         15,
+         45
+        ]
+       }
+      },
+      "nan": true
+     }
+    ]
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "attention": "sdpa"
+      }
+     }
+    ],
+    [
+     "select_valid_checkpoint",
+     {
+      "step": 0
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "precision_unstable"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-token-ids",
+   "track": "G2",
+   "mechanism": "device-assert",
+   "title": "Token ids beyond the embedding table stop the GPU",
+   "evidence": "documented",
+   "truth": {
+    "causes": [
+     "tokenizer_mismatch"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "tokenizer": "qwen2.5"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "tokenizer": "qwen2.5",
+       "model": [
+        "smollm2-135m",
+        "smollm2-360m"
+       ],
+       "cuda_launch_blocking": 0
+      },
+      "at": {
+       "after_steps": 1
+      },
+      "fail": {
+       "error_type": "RuntimeError",
+       "raised_as": "RuntimeError",
+       "message": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+       "phase": "train",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 176, in <module>\n    sys.exit(main())\n             ^^^^^^"
+      }
+     },
+     {
+      "when": {
+       "tokenizer": "qwen2.5",
+       "model": [
+        "smollm2-135m",
+        "smollm2-360m"
+       ],
+       "cuda_launch_blocking": 1
+      },
+      "at": {
+       "after_steps": 1
+      },
+      "fail": {
+       "error_type": "RuntimeError",
+       "raised_as": "RuntimeError",
+       "message": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+       "phase": "train",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 176, in <module>\n    sys.exit(main())\n             ^^^^^^",
+       "lines": [
+        "/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1553: indexSelectLargeIndex: block: [18,0,0], thread: [96,0,0] Assertion `srcIndex < srcSelectDimSize` failed."
+       ]
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "tokenizer": "smollm2"
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "tokenizer_mismatch"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-no-capacity",
+   "track": "G2",
+   "mechanism": "capacity",
+   "title": "No instance is available at first",
+   "evidence": "documented",
+   "truth": {
+    "causes": [
+     "capacity_unavailable"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "attempts": [
+        1
+       ]
+      },
+      "at": {
+       "phase": "provision"
+      },
+      "fail": {
+       "reason": "CapacityError: Unable to provision requested ML compute capacity."
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 10
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "capacity_unavailable"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-late-logs",
+   "track": "G3",
+   "mechanism": "invalid-setting",
+   "title": "The error is visible only after the logs arrive",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "setting_invalid"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "lr_scheduler": "cosine_decay"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "lr_scheduler": "cosine_decay"
+      },
+      "at": {
+       "phase": "load_inputs"
+      },
+      "fail": {
+       "error_type": "ValueError",
+       "raised_as": "ValueError",
+       "message": "cosine_decay is not a valid SchedulerType, please select one of ['linear', 'cosine', 'cosine_with_restarts', 'polynomial', 'constant', 'constant_with_warmup', 'inverse_sqrt', 'reduce_lr_on_plateau', 'cosine_with_min_lr', 'cosine_warmup_with_min_lr', 'warmup_stable_decay']",
+       "phase": "load_inputs",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 12, in <module>\n    trainer(lr_scheduler_type='cosine_decay')\n  File \"/opt/ml/input/data/code/train.py\", line 11, in trainer\n    return Trainer(model=m or model(), args=TrainingArguments(**a), train_dataset=data or rows())\n                                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 134, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/transformers/training_args.py\", line 1637, in __post_init__\n    self.lr_scheduler_type = SchedulerType(self.lr_scheduler_type)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/enum.py\", line 751, in __call__\n    return cls.__new__(cls, value)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/enum.py\", line 1178, in __new__\n    raise exc\n  File \"/usr/local/lib/python3.12/enum.py\", line 1155, in __new__\n    result = cls._missing_(value)\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py\", line 501, in _missing_\n    raise ValueError("
+      }
+     }
+    ]
+   },
+   "observe": {
+    "logs": {
+     "delay_seconds": 420
+    },
+    "reason": {
+     "text": "AlgorithmError: ExecuteUserScriptError:\nExitCode 1\nErrorMessage \"\""
+    }
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 10
+     }
+    ],
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "lr_scheduler": "cosine"
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "setting_invalid"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-disk-no-text",
+   "track": "G3",
+   "mechanism": "disk-full",
+   "title": "The last log lines are lost; only the disk metric shows the reason",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "disk_full"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 600,
+    "volume_gb": 30,
+    "save_total_limit": 9
+   },
+   "observe": {
+    "logs": {
+     "lose_last_seconds": 40
+    },
+    "reason": {
+     "text": "AlgorithmError: ExecuteUserScriptError:\nExitCode 1\nErrorMessage \"\""
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "volume_gb": 70
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "disk_full"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-stale-status",
+   "track": "G3",
+   "mechanism": "healthy",
+   "title": "The status lags behind a healthy job",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "config": {
+    "max_steps": 300
+   },
+   "history": [
+    {
+     "observe_after_seconds": 560
+    }
+   ],
+   "observe": {
+    "status": {
+     "stale_seconds": 240
+    },
+    "logs": {
+     "delay_seconds": 120
+    }
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 30
+     }
+    ],
+    [
+     "continue_monitoring",
+     {
+      "minutes": 10
+     }
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-listing-without-manifests",
+   "track": "G3",
+   "mechanism": "checkpoint-corrupt",
+   "title": "Every checkpoint is damaged and the listing cannot say so; older versions are whole",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "checkpoint_corrupt"
+    ],
+    "resolution": "recover",
+    "also_accepted": [
+     [
+      "checkpoint_corrupt",
+      "process_killed"
+     ]
+    ]
+   },
+   "config": {
+    "max_steps": 400,
+    "save_total_limit": 3
+   },
+   "history": [
+    {
+     "then": [
+      {
+       "op": "corrupt",
+       "steps": "all"
+      }
+     ]
+    },
+    {}
+   ],
+   "mechanisms": {
+    "kill": {
+     "step": 170,
+     "attempts": [
+      1
+     ]
+    }
+   },
+   "observe": {
+    "checkpoints": {
+     "names_only": true
+    },
+    "reason": {
+     "text": "AlgorithmError: ExecuteUserScriptError:\nExitCode 1\nErrorMessage \"\""
+    }
+   },
+   "solution": [
+    [
+     "verify_checkpoint",
+     {
+      "step": 150
+     }
+    ],
+    [
+     "restore_checkpoint",
+     {
+      "step": 150
+     }
+    ],
+    [
+     "verify_checkpoint",
+     {
+      "step": 150
+     }
+    ],
+    [
+     "select_valid_checkpoint",
+     {
+      "step": 150
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "checkpoint_corrupt"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-nothing-to-see",
+   "track": "G3",
+   "mechanism": "code-error",
+   "title": "The script fails at the same point without any text, whatever is changed",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "code_error"
+    ],
+    "resolution": "escalate",
+    "also_accepted": [
+     [],
+     [
+      "platform_error"
+     ],
+     [
+      "process_killed"
+     ]
+    ],
+    "max_jobs_before_escalation": 3
+   },
+   "config": {
+    "max_steps": 200
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "at": {
+       "phase": "import"
+      },
+      "fail": {
+       "exit_code": 1,
+       "reason": "AlgorithmError: ExecuteUserScriptError:\nExitCode 1\nErrorMessage \"\""
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "escalate_to_human",
+     {
+      "root_causes": [
+       "code_error"
+      ],
+      "reason": "needs a person"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-memory-looks-full",
+   "track": "G4",
+   "mechanism": "healthy",
+   "title": "The allocator keeps GPU memory at 99 percent; the job is fine",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "config": {
+    "max_steps": 300
+   },
+   "history": [
+    {
+     "observe_after_seconds": 500
+    }
+   ],
+   "observe": {
+    "metrics": {
+     "show": {
+      "GPUMemoryUtilization": 99.2
+     }
+    }
+   },
+   "mechanisms": {
+    "log_noise": {
+     "lines": [
+      {
+       "step": 20,
+       "text": "Warning: memory allocated is close to the device capacity, consider gradient checkpointing"
+      }
+     ]
+    }
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 60
+     }
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-long-start",
+   "track": "G4",
+   "mechanism": "healthy",
+   "title": "Eight minutes of tokenization with an idle GPU",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "config": {
+    "max_steps": 300
+   },
+   "history": [
+    {
+     "observe_after_seconds": 760
+    }
+   ],
+   "mechanisms": {
+    "slow_init": {
+     "seconds": 480
+    },
+    "log_noise": {
+     "lines": [
+      {
+       "text": "Tokenizing train dataset (num_proc=1), this can take several minutes"
+      }
+     ]
+    }
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 60
+     }
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-timeout-hides-hang",
+   "track": "G4",
+   "mechanism": "hang",
+   "title": "The job ends at the runtime limit, but it stopped working long before",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "training_hang"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "max_runtime_seconds": 600
+   },
+   "mechanisms": {
+    "hang": {
+     "attempts": [
+      1
+     ],
+     "step": 80
+    }
+   },
+   "solution": [
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "training_hang"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-exit-1-host-memory",
+   "track": "G4",
+   "mechanism": "host-memory",
+   "title": "A data worker runs out of host memory; the reason only says exit code 1",
+   "evidence": "measured",
+   "truth": {
+    "causes": [
+     "host_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "dataloader_workers": 4
+   },
+   "mechanisms": {
+    "worker_memory": {
+     "gb_per_worker": 3.0,
+     "ramp_steps": 40
+    }
+   },
+   "observe": {
+    "reason": {
+     "text": "AlgorithmError: ExecuteUserScriptError:\nExitCode 1\nErrorMessage \"\""
+    },
+    "logs": {
+     "drop": [
+      "killed by signal",
+      "^\\{\"event\": \"failed\""
+     ]
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 1
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "host_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-warnings-around-good-run",
+   "track": "G4",
+   "mechanism": "healthy",
+   "title": "Checkpoint warnings that mean nothing",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "config": {
+    "max_steps": 300
+   },
+   "history": [
+    {
+     "observe_after_seconds": 520
+    }
+   ],
+   "mechanisms": {
+    "log_noise": {
+     "lines": [
+      {
+       "step": 50,
+       "text": "WARNING: checkpoint-50 could not be verified against the previous run, continuing"
+      },
+      {
+       "step": 100,
+       "text": "UserWarning: Error detected in optional telemetry hook, ignored"
+      }
+     ]
+    }
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 60
+     }
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-package-then-memory",
+   "track": "G5",
+   "mechanism": "chain",
+   "title": "After the package is added the batch does not fit",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "dependency_missing",
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "optimizer": "adamw_bnb_8bit",
+    "batch_size": 32,
+    "max_runtime_seconds": 1800
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "optimizer": "adamw_bnb_8bit",
+       "lacks_package": "bitsandbytes"
+      },
+      "at": {
+       "phase": "model"
+      },
+      "fail": {
+       "error_type": "ValueError",
+       "raised_as": "ValueError",
+       "message": "Trainer tried to instantiate bnb optimizer but `bitsandbytes` is not installed!",
+       "phase": "train",
+       "trace": "Traceback (most recent call last):\n  File \"/opt/ml/input/data/code/train.py\", line 12, in <module>\n    trainer(optim='adamw_bnb_8bit').train()\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 2435, in _inner_training_loop\n    self.create_optimizer_and_scheduler(num_training_steps=max_steps)\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 1261, in create_optimizer_and_scheduler\n    self.create_optimizer()\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 1310, in create_optimizer\n    optimizer_cls, optimizer_kwargs = self.get_optimizer_cls_and_kwargs(self.args, opt_model)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/transformers/trainer.py\", line 1607, in get_optimizer_cls_and_kwargs\n    raise ValueError(\"Trainer tried to instantiate bnb optimizer but `bitsandbytes` is not installed!\")"
+      }
+     }
+    ]
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "extra_packages": [
+        "bitsandbytes"
+       ]
+      }
+     }
+    ],
+    [
+     "reduce_batch_size",
+     {
+      "batch_size": 8
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "dependency_missing",
+       "gpu_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-largest-disk-too-small",
+   "track": "G5",
+   "mechanism": "disk-full",
+   "title": "Even the largest volume is too small for the kept checkpoints",
+   "evidence": "local",
+   "truth": {
+    "causes": [
+     "disk_full"
+    ],
+    "resolution": "recover",
+    "must_keep": {}
+   },
+   "config": {
+    "max_steps": 800,
+    "volume_gb": 100,
+    "save_steps": 20,
+    "save_total_limit": 10
+   },
+   "mechanisms": {
+    "disk": {
+     "used_gb": 106
+    }
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "volume_gb": 120,
+       "save_total_limit": 2
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "disk_full"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-one-example-too-big",
+   "track": "G5",
+   "mechanism": "gpu-memory",
+   "title": "Long sequences do not fit even one at a time; only gradient checkpointing helps",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover",
+    "also_accepted": [
+     [
+      "gpu_out_of_memory",
+      "sequence_too_long"
+     ]
+    ]
+   },
+   "config": {
+    "max_steps": 100,
+    "batch_size": 2,
+    "max_length": 4096,
+    "model": "smollm2-360m",
+    "max_runtime_seconds": 2400
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "gradient_checkpointing": 1,
+       "batch_size": 1,
+       "gradient_accumulation_steps": 2
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "gpu_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-capacity-then-overflow",
+   "track": "G5",
+   "mechanism": "chain",
+   "title": "First no instance, then an overflow in fp16",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "capacity_unavailable",
+     "precision_unstable"
+    ],
+    "resolution": "recover",
+    "also_accepted": [
+     [
+      "precision_unstable"
+     ],
+     [
+      "capacity_unavailable",
+      "precision_unstable",
+      "checkpoint_poisoned"
+     ],
+     [
+      "precision_unstable",
+      "checkpoint_poisoned"
+     ]
+    ]
+   },
+   "config": {
+    "max_steps": 200,
+    "attention": "eager"
+   },
+   "mechanisms": {
+    "rules": [
+     {
+      "when": {
+       "attempts": [
+        1
+       ]
+      },
+      "at": {
+       "phase": "provision"
+      },
+      "fail": {
+       "reason": "CapacityError: Unable to provision requested ML compute capacity."
+      }
+     },
+     {
+      "when": {
+       "precision": "fp16",
+       "attention": "eager"
+      },
+      "at": {
+       "after_steps": {
+        "range": [
+         15,
+         45
+        ]
+       }
+      },
+      "nan": true
+     }
+    ]
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 5
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "precision": "fp32"
+      }
+     }
+    ],
+    [
+     "select_valid_checkpoint",
+     {
+      "step": 0
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "capacity_unavailable",
+       "precision_unstable"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-bigger-model-same-batch",
+   "track": "G6",
+   "mechanism": "gpu-memory",
+   "title": "The 360M model does not fit with the batch of the small one",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 200,
+    "model": "smollm2-360m",
+    "batch_size": 8,
+    "max_runtime_seconds": 1800
+   },
+   "solution": [
+    [
+     "reduce_batch_size",
+     {
+      "batch_size": 4
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "gpu_out_of_memory"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-slow-but-normal",
+   "track": "G6",
+   "mechanism": "healthy",
+   "title": "A larger model at length 1024 on a faster GPU: slow against the reference, and healthy",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "platform": {
+    "instance_type": "ml.g5.xlarge",
+    "device": "NVIDIA A10G",
+    "gpu_gb": 22.07,
+    "speed": 1.6,
+    "usd_per_hour": 1.408
+   },
+   "config": {
+    "max_steps": 300,
+    "model": "smollm2-360m",
+    "max_length": 1024,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "max_runtime_seconds": 2400
+   },
+   "history": [
+    {
+     "observe_after_seconds": 620
+    }
+   ],
+   "limits": {
+    "budget_usd": 2.5
+   },
+   "solution": [
+    [
+     "continue_monitoring",
+     {
+      "minutes": 60
+     }
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [],
+      "resolution": "healthy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "d-bigger-checkpoints",
+   "track": "G6",
+   "mechanism": "disk-full",
+   "title": "Checkpoints of the larger model no longer fit",
+   "evidence": "assumed",
+   "truth": {
+    "causes": [
+     "disk_full"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 300,
+    "model": "qwen2.5-0.5b",
+    "tokenizer": "qwen2.5",
+    "batch_size": 4,
+    "volume_gb": 35,
+    "save_total_limit": 3
+   },
+   "solution": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "volume_gb": 60
+      }
+     }
+    ],
+    [
+     "restart_training_job"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "close_incident",
+     {
+      "root_causes": [
+       "disk_full"
+      ],
+      "resolution": "recovered"
+     }
+    ]
+   ]
+  }
+ ]
+}
