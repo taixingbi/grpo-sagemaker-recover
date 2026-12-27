@@ -1,0 +1,8 @@
+rule,faults,repeats,flagged,flagged_and_repeated,precision,recall
+always expect a repeat,573,178,573,178,0.311,1.0
+any earlier fault,573,178,344,117,0.34,0.657
+two or more earlier faults,573,178,210,76,0.362,0.427
+earlier fault ended less than 7 days before,573,178,175,77,0.44,0.433
+earlier fault ended less than 30 days before,573,178,243,95,0.391,0.534
+repair took under 24 hours,573,178,302,109,0.361,0.612
+cause recorded as unknown,573,178,249,83,0.333,0.466

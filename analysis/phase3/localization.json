@@ -1,0 +1,7 @@
+{
+  "jobs": 98,
+  "job_groups_sharing_half_their_nodes": 32,
+  "jobs_where_a_faulty_node_alerted": 32,
+  "faulty_nodes": 144,
+  "faulty_nodes_that_alerted": 36
+}
