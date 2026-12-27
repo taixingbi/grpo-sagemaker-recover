@@ -44,7 +44,7 @@ EC2 lists g4dn.xlarge, g5.xlarge and g6.xlarge in five us-east-1 zones (a, b, c,
 | `research-user` | Could not call SageMaker, S3, ECR or quotas. Now allowed to assume the operator role |
 | Operator role (new) | Submits and inspects jobs, within limits |
 | Administrator role | `terraform apply` and `destroy` only |
-| Default profile | Notes in a related project describe it as the root user. **Never used here** |
+| Default profile | Notes in a related project describe it as the root user. **Not to be used.** Two rejected read-only requests used it by mistake on 2026-12-26 ([incident](incident_2026-12-26_aws_access.md)) |
 
 ## Container access
 

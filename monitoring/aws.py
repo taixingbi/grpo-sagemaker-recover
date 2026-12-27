@@ -23,7 +23,7 @@ class AwsCallError(RuntimeError):
     """A failed AWS call in a form suitable for later diagnosis research."""
 
     def __init__(self, operation: str, code: str, message: str, *, request_id=None, http_status=None, retries=0):
-        super().__init__(f"{operation}: {code}: {message}")
+        super().__init__(f"{operation}: {code}: {message}" + (f" (request {request_id})" if request_id else ""))
         self.operation, self.code, self.message = operation, code, message
         self.request_id, self.http_status, self.retries = request_id, http_status, retries
         self.time = time.time()
@@ -37,7 +37,18 @@ class AwsCallError(RuntimeError):
                 "http_status": self.http_status, "retries": self.retries, "transient": self.transient, "time": self.time}
 
 
+def require_role() -> None:
+    """Refuse long-lived keys. The operator role always has a session token; the root and user profiles do not.
+
+    Without this, a failed role assumption can fall through to the `default` profile.
+    """
+    c = boto3.Session().get_credentials()
+    if c is None or not (c.method.startswith("assume-role") or c.token):
+        raise RuntimeError("refused: no operator role session. Run `source scripts/env.sh` and check that it succeeded")
+
+
 def client(service: str, region: str):
+    require_role()
     return boto3.client(service, region_name=region, config=CONFIG)
 
 

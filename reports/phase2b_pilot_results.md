@@ -1,6 +1,6 @@
 # Phase 2B cloud pilot: interim results
 
-**Status: incomplete.** 4 of 9 cases are done. Since 2026-12-26 21:58, AWS has refused new jobs with `ResourceLimitExceeded`; the cause is unknown. Compute so far: **$0.79** for 8 jobs, calculated from billed seconds.
+**Status: incomplete.** 4 of 9 cases are done. Since 2026-12-26 21:58, AWS has refused new jobs with `ResourceLimitExceeded`; the cause is unknown ([investigation](aws_job_rejections_2026-12-26.md)). Since 23:45, AWS also rejects our access keys ([incident](incident_2026-12-26_aws_access.md)). Compute so far: **$0.79** for 8 jobs, calculated from billed seconds.
 
 **Main result: the NO-GO is less certain than we reported.** On real evidence, the frozen blind rules name the right cause in only 2 of 4 cases. In the simulator they were right in 82% of private episodes.
 

@@ -30,7 +30,7 @@ terraform -chdir=terraform apply phase1.tfplan
 
 ```bash
 export AWS_PROFILE=<profile listed in operator_principal_arns>
-source scripts/env.sh
+source scripts/env.sh || echo "sign-in failed: stop here"
 PY=.venv-train/bin/python
 $PY scripts/sm.py upload --bucket $BUCKET --yes
 $PY scripts/sm.py plan   --run-id <id> --bucket $BUCKET --role-arn $ROLE_ARN

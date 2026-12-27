@@ -11,7 +11,8 @@ start "ops tests"      .venv-train/bin/python -m pytest -q tests/test_ops.py
 start "phase 2a tests" .venv-train/bin/python -m pytest -q tests/test_phase2a.py
 start "phase 2b tests" .venv-train/bin/python -m pytest -q tests/test_phase2b.py
 start "phase 2b v2 tests" .venv-train/bin/python -m pytest -q tests/test_phase2b_v2.py
-start "training tests" .venv-train/bin/python -m pytest -q tests/test_training_local.py
+start "training tests" .venv-train/bin/python -m pytest -q tests/test_training_local.py -k "not pilot_faults"
+start "pilot fault test" .venv-train/bin/python -m pytest -q tests/test_training_local.py -k pilot_faults
 start "terraform"      bash -c 'terraform fmt -check -recursive terraform && terraform -chdir=terraform init -backend=false -input=false >/dev/null && terraform -chdir=terraform validate -no-color'
 command -v gitleaks >/dev/null && start "secret scan" gitleaks dir --no-banner --redact --config .gitleaks.toml .
 start "privacy scan"   bash -c '! git grep -nIE --untracked "/Users/[a-z]|[0-9]{12}\.dkr\.ecr|arn:aws:[a-z0-9-]*:[a-z0-9-]*:[0-9]{12}:|@gmail\.com" -- . | grep -vE "763104351884|123456789012"'
