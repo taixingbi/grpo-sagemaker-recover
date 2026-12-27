@@ -19,6 +19,8 @@ class Ledger:
         if self.path.exists():
             for line in self.path.read_text().splitlines():
                 r = json.loads(line)
+                if r["kind"] == "reserve":  # a second reservation follows a rejected request
+                    self.jobs.pop(r["job"], None)
                 self.jobs.setdefault(r["job"], {}).update({r["kind"]: r["usd"]})
 
     def _write(self, kind: str, job: str, usd: float, **extra) -> None:
@@ -37,10 +39,11 @@ class Ledger:
         return sum(j.get("settle", 0.0) for j in self.jobs.values())
 
     def reserve(self, job: str, usd: float) -> None:
-        if job in self.jobs:  # restart of the runner
+        if job in self.jobs and self.jobs[job].get("settle") != 0:  # restart of the runner
             return
         if self.committed + usd > self.limit + 1e-9:
             raise BudgetExceeded(f"{job} could cost ${usd:.3f}; committed ${self.committed:.3f} of ${self.limit:.2f}")
+        self.jobs.pop(job, None)  # settled at zero: the request was rejected, so a retry needs a new reservation
         self._write("reserve", job, usd)
 
     def settle(self, job: str, usd: float, billed_seconds: int | None) -> None:

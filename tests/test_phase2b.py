@@ -331,3 +331,20 @@ def test_pilot_plan_fits_the_limit_and_names_reveal_nothing():
         for a in (1, 2):
             for name, body in pilot2b.code_files(c, a).items():
                 compile(body, name, "exec")
+
+
+def test_a_retry_after_a_rejected_request_is_reserved_and_charged(tmp_path):
+    from injection.budget import BudgetExceeded, Ledger
+    f = tmp_path / "l.jsonl"
+    a = Ledger(f, 1.0)
+    a.reserve("j", 0.6)
+    a.settle("j", 0.0, 0)
+    a = Ledger(f, 1.0)
+    a.reserve("j", 0.6)
+    assert a.committed == 0.6 and Ledger(f, 1.0).committed == 0.6
+    with pytest.raises(BudgetExceeded):
+        a.reserve("k", 0.6)
+    a.settle("j", 0.2, 900)
+    assert a.settled == Ledger(f, 1.0).settled == 0.2
+    a.reserve("j", 0.6)  # a finished job is not reserved again
+    assert a.committed == 0.2
