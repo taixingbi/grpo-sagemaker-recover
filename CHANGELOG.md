@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 2B, local part - 2026-12-26
+
+- Added a simulated recovery environment (`recovery_env/`), 18 public and 12 private scenarios, 19 tools, and the same tools for AWS.
+- Added five baselines. Rules written without seeing the private set solve 11 of its 12 scenarios, so the recommendation is NO-GO for agent training on this benchmark.
+- Reproduced 9 failure types locally with the real training script. `training/train.py` has four new settings; defaults behave as before.
+- Added the simulated dataset, nine reports, a decision log and a cloud pilot that has not been run.
+- Fixed: a job without a reported billed time would have been recorded as $0. No past result was affected.
+- No AWS job was launched.
+
 ## Phase 2A - 2026-12-26
 
 - Added the fault injection benchmark (`injection/`, `scripts/phase2a.py`), a spending ledger across jobs, and a common entry point for training.

@@ -45,7 +45,19 @@ $PY scripts/sm.py verify-model grpo-sm-recover-<id>-a1
 **Resume:** submit again with the same `--run-id` and `--attempt 2`.
 **Stop:** `$PY scripts/sm.py stop <job>`. Billing continues until the job reaches `Stopped`.
 
-## 4. Clean up
+## 4. Reproduce Phase 2B (local, free)
+
+```bash
+$PY scripts/local_faults.py            # cause 25 local cases with a tiny model, under a minute
+$PY scripts/local_faults.py --curves   # real 135M model on CPU, slower
+$PY scripts/validate_env.py            # compare the simulator with the Phase 2A episodes
+$PY scripts/phase2b_benchmark.py       # score all rules on the public scenarios, rebuild the dataset
+$PY scripts/phase2b_cloud.py plan      # cloud pilot: jobs and worst-case cost, launches nothing
+```
+
+`recovery_env/freeze.json` holds the hashes of everything that must not change. The private scenarios are not in the repository, so `--heldout` works only for the project owner. Published totals are in `analysis/phase2b_heldout_totals.json`.
+
+## 5. Clean up
 
 ```bash
 $PY scripts/sm.py cleanup --bucket $BUCKET --prefix runs/<id>         # lists what would go
