@@ -1,0 +1,132 @@
+{
+ "d-scheduler-name": {
+  "real": {
+   "error_type": "ValueError",
+   "phase": "load_inputs",
+   "message": "cosine_decay is not a valid SchedulerType, please select one of ['linear', 'cosine', 'cosine_with_restarts', 'polynomial', 'constant', 'constant_with_warmup', '",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "failed"
+   ],
+   "exit_code": 1
+  },
+  "simulated": {
+   "error_type": "ValueError",
+   "phase": "load_inputs",
+   "message": "cosine_decay is not a valid SchedulerType, please select one of ['linear', 'cosine', 'cosine_with_restarts', 'polynomial', 'constant', 'constant_with_warmup', '",
+   "events": [
+    "start",
+    "fresh_start",
+    "failed"
+   ]
+  },
+  "same": {
+   "error_type": true,
+   "phase": true,
+   "text": true,
+   "data_line_before_failure": false
+  }
+ },
+ "d-package-missing": {
+  "real": {
+   "error_type": "ValueError",
+   "phase": "train",
+   "message": "Trainer tried to instantiate bnb optimizer but `bitsandbytes` is not installed!",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "failed"
+   ],
+   "exit_code": 1
+  },
+  "simulated": {
+   "error_type": "ValueError",
+   "phase": "train",
+   "message": "Trainer tried to instantiate bnb optimizer but `bitsandbytes` is not installed!",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "failed"
+   ]
+  },
+  "same": {
+   "error_type": true,
+   "phase": true,
+   "text": true,
+   "data_line_before_failure": true
+  }
+ },
+ "d-token-ids": {
+  "real": {
+   "error_type": "IndexError",
+   "phase": "train",
+   "message": "index out of range in self",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "failed"
+   ],
+   "exit_code": 1
+  },
+  "simulated": {
+   "error_type": "RuntimeError",
+   "phase": "train",
+   "message": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "failed"
+   ]
+  },
+  "same": {
+   "error_type": false,
+   "phase": true,
+   "text": false,
+   "data_line_before_failure": true
+  }
+ },
+ "d-disk-full": {
+  "real": {
+   "error_type": "SafetensorError",
+   "phase": "train",
+   "message": "Error while serializing: I/O error: No space left on device (os error 28)",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "failed"
+   ],
+   "exit_code": 1
+  },
+  "simulated": {
+   "error_type": "SafetensorError",
+   "phase": "train",
+   "message": "Error while serializing: I/O error: No space left on device (os error 28)",
+   "events": [
+    "start",
+    "fresh_start",
+    "data",
+    "checkpoint_saved",
+    "checkpoint_saved",
+    "checkpoint_saved",
+    "checkpoint_saved",
+    "checkpoint_saved",
+    "checkpoint_saved",
+    "checkpoint_saved",
+    "failed"
+   ]
+  },
+  "same": {
+   "error_type": true,
+   "phase": true,
+   "text": true,
+   "data_line_before_failure": true
+  }
+ }
+}
