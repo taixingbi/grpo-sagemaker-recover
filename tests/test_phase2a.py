@@ -281,6 +281,7 @@ def test_damage_keeps_size_and_restore_brings_back_the_original(monkeypatch, tmp
     monkeypatch.delenv("AWS_PROFILE", raising=False)
     monkeypatch.delenv("AWS_CONFIG_FILE", raising=False)
     with mock_aws():
+        monkeypatch.setenv("SM_OPERATOR_SESSION", os.environ["AWS_ACCESS_KEY_ID"])  # moto sets its own key
         s3 = boto3.client("s3", region_name="us-east-1")
         s3.create_bucket(Bucket="bkt")
         s3.put_bucket_versioning(Bucket="bkt", VersioningConfiguration={"Status": "Enabled"})
