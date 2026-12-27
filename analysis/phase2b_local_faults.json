@@ -1,0 +1,776 @@
+{
+ "control": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806,
+   10.768,
+   10.784,
+   10.811,
+   10.798,
+   10.779,
+   10.774,
+   10.756
+  ],
+  "seconds_per_step": 0.037,
+  "eval_loss": 10.752174377441406,
+  "peak_rss_mb": 668,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "resume_control": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "resume",
+   "data",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.798,
+   10.779,
+   10.774,
+   10.756
+  ],
+  "seconds_per_step": 0.045,
+  "eval_loss": 10.752174377441406,
+  "peak_rss_mb": 675,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "sigkill": {
+  "exit_code": 137,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved"
+  ],
+  "last_step": 5,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806
+  ],
+  "seconds_per_step": 0.084,
+  "eval_loss": null,
+  "peak_rss_mb": 619,
+  "harness": null,
+  "stderr_tail": [
+   "Truncating eval dataset:   0%|          | 0/69 [00:00<?, ? examples/s]",
+   "Truncating eval dataset: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 69/69 [00:00<00:00, 48282.78 examples/s]"
+  ]
+ },
+ "host_memory_growth": {
+  "exit_code": 137,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved"
+  ],
+  "last_step": 5,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.773,
+   10.804
+  ],
+  "seconds_per_step": 0.114,
+  "eval_loss": null,
+  "peak_rss_mb": 1670,
+  "harness": "killed by the harness above the memory limit",
+  "stderr_tail": [
+   "Truncating eval dataset:   0%|          | 0/69 [00:00<?, ? examples/s]",
+   "Truncating eval dataset: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 69/69 [00:00<00:00, 51141.01 examples/s]"
+  ]
+ },
+ "loader_worker_killed": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "RuntimeError",
+   "phase": "train",
+   "step": 3,
+   "message": "DataLoader worker (pid N) is killed by signal: Killed: 9. "
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "failed"
+  ],
+  "last_step": 3,
+  "losses": [
+   10.823,
+   10.813,
+   10.82
+  ],
+  "seconds_per_step": 0.036,
+  "eval_loss": null,
+  "peak_rss_mb": 617,
+  "harness": null,
+  "stderr_tail": [
+   "    _error_if_any_worker_fails()",
+   "RuntimeError: DataLoader worker (pid N) is killed by signal: Killed: 9."
+  ]
+ },
+ "hang": {
+  "exit_code": 137,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved"
+  ],
+  "last_step": 5,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806
+  ],
+  "seconds_per_step": 0.045,
+  "eval_loss": null,
+  "peak_rss_mb": 615,
+  "harness": "SIGTERM ignored, then SIGKILL",
+  "stderr_tail": [
+   "Truncating eval dataset:   0%|          | 0/69 [00:00<?, ? examples/s]",
+   "Truncating eval dataset: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 69/69 [00:00<00:00, 53773.13 examples/s]"
+  ]
+ },
+ "slow_loading": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806,
+   10.768,
+   10.784,
+   10.811,
+   10.798,
+   10.779,
+   10.774,
+   10.756
+  ],
+  "seconds_per_step": 0.547,
+  "eval_loss": 10.752174377441406,
+  "peak_rss_mb": 670,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "slow_compute": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806,
+   10.768,
+   10.784,
+   10.811,
+   10.798,
+   10.779,
+   10.774,
+   10.756
+  ],
+  "seconds_per_step": 0.546,
+  "eval_loss": 10.752174377441406,
+  "peak_rss_mb": 669,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "frequent_saves": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806,
+   10.768,
+   10.784,
+   10.811,
+   10.798,
+   10.779,
+   10.774,
+   10.756
+  ],
+  "seconds_per_step": 0.102,
+  "eval_loss": 10.752174377441406,
+  "peak_rss_mb": 683,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "checkpoints_corrupt": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "CheckpointError",
+   "phase": "resume_check",
+   "step": 0,
+   "message": "no valid checkpoint among ['checkpoint-4', 'checkpoint-8']"
+  },
+  "events": [
+   "start",
+   "checkpoint_rejected",
+   "checkpoint_rejected",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 361,
+  "harness": null,
+  "stderr_tail": [
+   "    raise CheckpointError(f\"no valid checkpoint among {sorted(rejected)}\")",
+   "CheckpointError: no valid checkpoint among ['checkpoint-4', 'checkpoint-8']"
+  ]
+ },
+ "checkpoints_missing": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.823,
+   10.813,
+   10.82,
+   10.774,
+   10.806,
+   10.768,
+   10.784,
+   10.811,
+   10.798,
+   10.779,
+   10.774,
+   10.756
+  ],
+  "seconds_per_step": 0.045,
+  "eval_loss": 10.752174377441406,
+  "peak_rss_mb": 682,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "checkpoint_incompatible": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "RuntimeError",
+   "phase": "train",
+   "step": 0,
+   "message": "Error(s) in loading state_dict for LlamaForCausalLM:\n\tsize mismatch for model.embed_tokens.weight: copying a param with shape torch.Size([49152, 32]) from checkpoint, the shape in current model is torch.Size([49152, 48]).\n\tsize mismatch for model.layers.0.self_attn.q_proj.weight: copying a param with shape torch.Size([32, 32]) from checkpoint, the shape in current model is torch.Size([48, 48]).\n\tsize mismatch for model.layers.0.self_attn.k_proj.weight: copying a param with shape torch.Size([32, 32]) from checkpoint, the shape in current model is torch.Size([48, 48]).\n\tsize mismatch for model.layers.0.self_attn.v_proj.weight: copying a param with shape torch.Size([32, 32]) from checkpoint, th"
+  },
+  "events": [
+   "start",
+   "resume",
+   "data",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 439,
+  "harness": null,
+  "stderr_tail": [
+   "\tsize mismatch for model.norm.weight: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([48]).",
+   "\tsize mismatch for lm_head.weight: copying a param with shape torch.Size([49152, 32]) from checkpoint, the shape in current model is torch.Size([49152, 48])."
+  ]
+ },
+ "checkpoint_nan_weights": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "FloatingPointError",
+   "phase": "train",
+   "step": 9,
+   "message": "non-finite train_loss at step 9"
+  },
+  "events": [
+   "start",
+   "resume",
+   "data",
+   "failed"
+  ],
+  "last_step": 9,
+  "losses": [
+   "NaN"
+  ],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 603,
+  "harness": null,
+  "stderr_tail": [
+   "    raise FloatingPointError(f\"non-finite train_loss at step {st.global_step}\")",
+   "FloatingPointError: non-finite train_loss at step 9"
+  ]
+ },
+ "data_invalid_json": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "DatasetGenerationError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "An error occurred while generating the dataset"
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 412,
+  "harness": null,
+  "stderr_tail": [
+   "    raise DatasetGenerationError(\"An error occurred while generating the dataset\") from e",
+   "datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset"
+  ]
+ },
+ "data_missing_field": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "DatasetGenerationCastError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "An error occurred while generating the dataset\n\nAll the data files must have the same columns, but at some point there are 1 new columns ({'prompt'})\n\nThis happened while the json dataset builder was generating data using\n\n/opt/ml/input/data/train/eval.jsonl\n\nPlease either edit the data files to have matching columns, or separate them into different configurations (see docs at https://hf.co/docs/hub/datasets-manual-configuration#multiple-configurations)"
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 410,
+  "harness": null,
+  "stderr_tail": [
+   "",
+   "Please either edit the data files to have matching columns, or separate them into different configurations (see docs at https://hf.co/docs/hub/datasets-manual-configuration#multiple-configurations)"
+  ]
+ },
+ "data_null_prompt": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "ValueError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "You need to specify either `text` or `text_target`."
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 424,
+  "harness": null,
+  "stderr_tail": [
+   "    raise ValueError(\"You need to specify either `text` or `text_target`.\")",
+   "ValueError: You need to specify either `text` or `text_target`."
+  ]
+ },
+ "data_wrong_type": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "DatasetGenerationError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "An error occurred while generating the dataset"
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 411,
+  "harness": null,
+  "stderr_tail": [
+   "    raise DatasetGenerationError(\"An error occurred while generating the dataset\") from e",
+   "datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset"
+  ]
+ },
+ "data_null_completion": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "AttributeError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "'NoneType' object has no attribute 'endswith'"
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 428,
+  "harness": null,
+  "stderr_tail": [
+   "                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "AttributeError: 'NoneType' object has no attribute 'endswith'"
+  ]
+ },
+ "data_empty_completions": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.641,
+   10.648,
+   10.436,
+   10.3,
+   10.158,
+   10.086,
+   10.015,
+   9.976,
+   9.949,
+   9.93,
+   9.917,
+   9.901
+  ],
+  "seconds_per_step": 0.041,
+  "eval_loss": 10.796833992004395,
+  "peak_rss_mb": 834,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "data_empty_file": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "DatasetGenerationError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "An error occurred while generating the dataset"
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 406,
+  "harness": null,
+  "stderr_tail": [
+   "    raise DatasetGenerationError(\"An error occurred while generating the dataset\") from e",
+   "datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset"
+  ]
+ },
+ "data_file_missing": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "FileNotFoundError",
+   "phase": "load_inputs",
+   "step": 0,
+   "message": "Unable to find '/opt/ml/input/data/train/train.jsonl'"
+  },
+  "events": [
+   "start",
+   "fresh_start",
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 405,
+  "harness": null,
+  "stderr_tail": [
+   "    raise FileNotFoundError(error_msg)",
+   "FileNotFoundError: Unable to find '/opt/ml/input/data/train/train.jsonl'"
+  ]
+ },
+ "learning_rate_huge": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 40,
+  "losses": [
+   10.823,
+   10.813,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803
+  ],
+  "seconds_per_step": 0.061,
+  "eval_loss": 10.802672386169434,
+  "peak_rss_mb": 674,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "learning_rate_huge_unguarded": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 40,
+  "losses": [
+   10.823,
+   10.813,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803,
+   10.803
+  ],
+  "seconds_per_step": 0.061,
+  "eval_loss": 10.802672386169434,
+  "peak_rss_mb": 666,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "learning_rate_tiny": {
+  "exit_code": 0,
+  "failure": null,
+  "events": [
+   "start",
+   "fresh_start",
+   "data",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "checkpoint_saved",
+   "completed"
+  ],
+  "last_step": 12,
+  "losses": [
+   10.823,
+   10.813,
+   10.826,
+   10.785,
+   10.829,
+   10.803,
+   10.819,
+   10.836,
+   10.839,
+   10.861,
+   10.812,
+   10.787
+  ],
+  "seconds_per_step": 0.063,
+  "eval_loss": 10.815313339233398,
+  "peak_rss_mb": 671,
+  "harness": null,
+  "stderr_tail": []
+ },
+ "unknown_setting": {
+  "exit_code": 1,
+  "failure": {
+   "error_type": "ValueError",
+   "phase": "startup",
+   "step": 0,
+   "message": "unknown hyperparameters: ['batchsize']"
+  },
+  "events": [
+   "failed"
+  ],
+  "last_step": 0,
+  "losses": [],
+  "seconds_per_step": null,
+  "eval_loss": null,
+  "peak_rss_mb": 358,
+  "harness": null,
+  "stderr_tail": [
+   "    raise ValueError(f\"unknown hyperparameters: {sorted(unknown)}\")",
+   "ValueError: unknown hyperparameters: ['batchsize']"
+  ]
+ }
+}

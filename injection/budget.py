@@ -44,5 +44,10 @@ class Ledger:
         self._write("reserve", job, usd)
 
     def settle(self, job: str, usd: float, billed_seconds: int | None) -> None:
-        if "settle" not in self.jobs.get(job, {}):
+        """Record the final cost. Without a billed time the cost is unknown, so the full reservation stays."""
+        if "settle" in self.jobs.get(job, {}):
+            return
+        if billed_seconds is None:
+            self._write("settle", job, self.jobs[job]["reserve"], billed_seconds=None, estimated=True)
+        else:
             self._write("settle", job, usd, billed_seconds=billed_seconds)

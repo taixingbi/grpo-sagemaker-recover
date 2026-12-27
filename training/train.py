@@ -26,6 +26,8 @@ EXIT_SIGTERM = 143
 DEFAULTS = {
     "max_steps": 200, "batch_size": 8, "max_length": 512, "learning_rate": 5e-5, "warmup_steps": 10,
     "logging_steps": 10, "save_steps": 50, "save_total_limit": 2, "seed": 42, "precision": "fp16",
+    # Added in Phase 2B. The defaults keep the earlier behavior.
+    "gradient_accumulation_steps": 1, "dataloader_workers": 0, "max_grad_norm": 1.0, "stop_on_nonfinite": 1,
 }
 PRECISIONS = ("fp16", "bf16", "fp32")
 state = {"step": 0, "phase": "startup"}
@@ -46,9 +48,11 @@ def load_hyperparameters(path: Path) -> dict:
     if unknown:
         raise ValueError(f"unknown hyperparameters: {sorted(unknown)}")
     hp = {k: type(d)(raw.get(k, d)) for k, d in DEFAULTS.items()}
-    for k in ("max_steps", "batch_size", "max_length", "logging_steps", "save_steps", "save_total_limit"):
+    for k in ("max_steps", "batch_size", "max_length", "logging_steps", "save_steps", "save_total_limit", "gradient_accumulation_steps"):
         if hp[k] < 1:
             raise ValueError(f"{k} must be at least 1, got {hp[k]}")
+    if hp["dataloader_workers"] < 0 or hp["max_grad_norm"] < 0 or hp["stop_on_nonfinite"] not in (0, 1):
+        raise ValueError("dataloader_workers and max_grad_norm must not be negative; stop_on_nonfinite must be 0 or 1")
     if not (math.isfinite(hp["learning_rate"]) and hp["learning_rate"] > 0):
         raise ValueError(f"learning_rate must be positive and finite, got {hp['learning_rate']}")
     if hp["precision"] not in PRECISIONS:
@@ -118,7 +122,7 @@ def run() -> int:
                 if cuda:
                     m["gpu_peak_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 3)
                 emit("metric", step=st.global_step, **m)
-            if not math.isfinite(m.get("train_loss", 0.0)):
+            if hp["stop_on_nonfinite"] and not math.isfinite(m.get("train_loss", 0.0)):
                 raise FloatingPointError(f"non-finite train_loss at step {st.global_step}")
 
         def on_save(self, args, st, control, **_):
@@ -132,7 +136,8 @@ def run() -> int:
         warmup_steps=hp["warmup_steps"], logging_steps=hp["logging_steps"], logging_nan_inf_filter=False,
         save_strategy="steps", save_steps=hp["save_steps"], save_total_limit=hp["save_total_limit"],
         seed=hp["seed"], data_seed=hp["seed"], fp16=precision == "fp16", bf16=precision == "bf16", use_cpu=not cuda,
-        gradient_checkpointing=False, dataloader_pin_memory=cuda, report_to="none", disable_tqdm=True,
+        gradient_accumulation_steps=hp["gradient_accumulation_steps"], dataloader_num_workers=hp["dataloader_workers"],
+        max_grad_norm=hp["max_grad_norm"], gradient_checkpointing=False, dataloader_pin_memory=cuda, report_to="none", disable_tqdm=True,
     )
     trainer = SFTTrainer(model=model, args=args, train_dataset=data["train"], eval_dataset=data["eval"],
                          processing_class=tokenizer, callbacks=[Callback()])

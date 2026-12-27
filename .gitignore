@@ -35,3 +35,6 @@ checkpoints/
 
 # Phase 2A: the reviewed, scrubbed dataset is tracked; everything raw stays in experiments/
 !datasets/phase2a/**/*.jsonl
+
+# Phase 2B: held-out scenarios, their answers and results
+private/

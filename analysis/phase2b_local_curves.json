@@ -1,0 +1,182 @@
+{
+ "settings": {
+  "max_steps": 60,
+  "batch_size": 4,
+  "max_length": 128,
+  "logging_steps": 5,
+  "save_steps": 1000,
+  "save_total_limit": 1,
+  "warmup_steps": 5,
+  "learning_rate": 5e-05
+ },
+ "runs": {
+  "healthy": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    2.287,
+    2.511,
+    2.325,
+    2.4,
+    2.086,
+    2.376,
+    2.46,
+    1.898,
+    2.159,
+    2.348,
+    2.325,
+    1.867
+   ],
+   "eval_loss": 2.1797831058502197,
+   "seconds_per_step": 8.238
+  },
+  "healthy_seed_7": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    2.447,
+    2.194,
+    2.676,
+    2.391,
+    2.099,
+    2.027,
+    2.034,
+    2.342,
+    2.12,
+    2.163,
+    2.408,
+    2.333
+   ],
+   "eval_loss": 2.1848974227905273,
+   "seconds_per_step": 8.335
+  },
+  "learning_rate_5e-7": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    2.294,
+    2.571,
+    2.381,
+    2.602,
+    2.161,
+    2.483,
+    2.547,
+    2.007,
+    2.273,
+    2.457,
+    2.447,
+    1.968
+   ],
+   "eval_loss": 2.287971258163452,
+   "seconds_per_step": 8.265
+  },
+  "learning_rate_5e-3": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    2.772,
+    6.292,
+    6.218,
+    6.083,
+    6.076,
+    7.312,
+    8.409,
+    7.115,
+    8.063,
+    7.779,
+    7.603,
+    7.12
+   ],
+   "eval_loss": 7.280595302581787,
+   "seconds_per_step": 6.838
+  },
+  "learning_rate_1e-1": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    29.34,
+    105.987,
+    155.312,
+    117.32,
+    82.439,
+    64.912,
+    53.409,
+    40.934,
+    24.827,
+    13.938,
+    9.839,
+    8.695
+   ],
+   "eval_loss": 8.839287757873535,
+   "seconds_per_step": 6.787
+  },
+  "learning_rate_10_no_clipping": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    1224.534,
+    24224.494,
+    38628.331,
+    45448.997,
+    46737.741,
+    43918.009,
+    46804.05,
+    33944.622,
+    36300.659,
+    29266.106,
+    24501.45,
+    20995.136
+   ],
+   "eval_loss": 19506.892578125,
+   "seconds_per_step": 6.548
+  },
+  "completions_shuffled": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    3.242,
+    2.733,
+    2.962,
+    2.9,
+    3.056,
+    2.613,
+    2.856,
+    2.958,
+    2.652,
+    2.858,
+    2.856,
+    2.844
+   ],
+   "eval_loss": 2.409668445587158,
+   "seconds_per_step": 4.749
+  },
+  "completions_empty": {
+   "exit_code": 0,
+   "failure": null,
+   "last_step": 60,
+   "losses": [
+    6.313,
+    0.161,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eval_loss": 3.634270429611206,
+   "seconds_per_step": 3.084
+  }
+ }
+}

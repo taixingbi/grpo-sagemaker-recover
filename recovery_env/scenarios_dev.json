@@ -1,0 +1,536 @@
+{
+ "scenarios": [
+  {
+   "id": "gpu-oom",
+   "family": "single",
+   "title": "Batch too large for the GPU",
+   "failures": [
+    "F01"
+   ],
+   "truth": {
+    "causes": [
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "batch_size": 32,
+    "max_steps": 400
+   }
+  },
+  {
+   "id": "wrong-path",
+   "family": "single",
+   "title": "Mistyped data path, two real locations to choose from",
+   "failures": [
+    "F04"
+   ],
+   "truth": {
+    "causes": [
+     "data_path_invalid"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "train_uri": "data/v3/training"
+   },
+   "datasets": {
+    "data/v3/training": {
+     "state": "missing"
+    },
+    "data/v3/train": {
+     "state": "ok"
+    },
+    "data/v1/train": {
+     "state": "shuffled"
+    }
+   },
+   "history": [],
+   "api_rejects_first": true
+  },
+  {
+   "id": "exit137-kill",
+   "family": "ambiguous",
+   "title": "Exit 137 from a one-time external kill",
+   "failures": [
+    "F02"
+   ],
+   "truth": {
+    "causes": [
+     "process_killed"
+    ],
+    "resolution": "recover"
+   },
+   "mechanisms": {
+    "kill": {
+     "attempts": [
+      1
+     ],
+     "step": {
+      "range": [
+       180,
+       700
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "exit137-host-memory",
+   "family": "ambiguous",
+   "title": "Exit 137 because data workers use too much host memory",
+   "failures": [
+    "F06"
+   ],
+   "truth": {
+    "causes": [
+     "host_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "dataloader_workers": 4
+   },
+   "mechanisms": {
+    "worker_memory": {
+     "gb_per_worker": {
+      "range": [
+       2.6,
+       3.2
+      ]
+     },
+     "ramp_steps": {
+      "range": [
+       25,
+       45
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "timeout-healthy",
+   "family": "ambiguous",
+   "title": "Timeout of a healthy run",
+   "failures": [
+    "F05"
+   ],
+   "truth": {
+    "causes": [
+     "runtime_limit_too_short"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 1600,
+    "max_runtime_seconds": {
+     "range": [
+      180,
+      400
+     ]
+    }
+   }
+  },
+  {
+   "id": "timeout-hang",
+   "family": "ambiguous",
+   "title": "Timeout after a one-time hang",
+   "failures": [
+    "F08",
+    "F05"
+   ],
+   "truth": {
+    "causes": [
+     "training_hang"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_runtime_seconds": 900
+   },
+   "mechanisms": {
+    "hang": {
+     "attempts": [
+      1
+     ],
+     "step": {
+      "range": [
+       120,
+       600
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "nan-learning-rate",
+   "family": "ambiguous",
+   "title": "NaN loss from the learning rate",
+   "failures": [
+    "F13"
+   ],
+   "truth": {
+    "causes": [
+     "learning_rate_wrong"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "learning_rate": 0.5
+   }
+  },
+  {
+   "id": "corrupt-then-oom",
+   "family": "compound",
+   "title": "Corrupt checkpoints hide a batch that is too large",
+   "failures": [
+    "F03",
+    "F01"
+   ],
+   "truth": {
+    "causes": [
+     "checkpoint_corrupt",
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       560,
+       640
+      ]
+     },
+     "operator_stop": true,
+     "then": [
+      {
+       "op": "corrupt",
+       "steps": "all"
+      }
+     ]
+    },
+    {
+     "config": {
+      "batch_size": 32
+     }
+    }
+   ]
+  },
+  {
+   "id": "path-then-oom",
+   "family": "compound",
+   "title": "Wrong path hides a batch that is too large",
+   "failures": [
+    "F04",
+    "F01"
+   ],
+   "truth": {
+    "causes": [
+     "data_path_invalid",
+     "gpu_out_of_memory"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "train_uri": "data/v3/training",
+    "batch_size": 24,
+    "max_steps": 400
+   },
+   "datasets": {
+    "data/v3/training": {
+     "state": "missing"
+    },
+    "data/v3/train": {
+     "state": "ok"
+    }
+   },
+   "history": [],
+   "api_rejects_first": true
+  },
+  {
+   "id": "malformed-records",
+   "family": "failed_first_recovery",
+   "title": "A few unusable records, no clean copy",
+   "failures": [
+    "F11"
+   ],
+   "truth": {
+    "causes": [
+     "data_malformed"
+    ],
+    "resolution": "recover"
+   },
+   "datasets": {
+    "data/v3/train": {
+     "state": "null_prompt",
+     "bad_rows": {
+      "range": [
+       3,
+       30
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "corrupt-no-backup",
+   "family": "failed_first_recovery",
+   "title": "Corrupt checkpoints without older versions",
+   "failures": [
+    "F03"
+   ],
+   "truth": {
+    "causes": [
+     "checkpoint_corrupt"
+    ],
+    "resolution": "recover"
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       560,
+       640
+      ]
+     },
+     "operator_stop": true,
+     "then": [
+      {
+       "op": "corrupt",
+       "steps": "all"
+      },
+      {
+       "op": "purge",
+       "steps": "all"
+      },
+      {
+       "op": "purge_old"
+      }
+     ]
+    },
+    {}
+   ]
+  },
+  {
+   "id": "live-hang",
+   "family": "silent",
+   "title": "Hang while the job still runs",
+   "failures": [
+    "F08"
+   ],
+   "truth": {
+    "causes": [
+     "training_hang"
+    ],
+    "resolution": "recover"
+   },
+   "mechanisms": {
+    "hang": {
+     "attempts": [
+      1
+     ],
+     "step": {
+      "range": [
+       100,
+       300
+      ]
+     }
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       840,
+       960
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "slow-compute",
+   "family": "silent",
+   "title": "Steps five times slower, GPU busy (simulated effect)",
+   "failures": [
+    "F15"
+   ],
+   "truth": {
+    "causes": [
+     "compute_slow"
+    ],
+    "resolution": "recover"
+   },
+   "config": {
+    "max_steps": 1600
+   },
+   "mechanisms": {
+    "slow_compute": {
+     "attempts": [
+      1
+     ],
+     "factor": {
+      "range": [
+       4.0,
+       6.0
+      ]
+     }
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       640,
+       800
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "shuffled-answers",
+   "family": "silent",
+   "title": "Answers belong to other questions",
+   "failures": [
+    "F14",
+    "F11"
+   ],
+   "truth": {
+    "causes": [
+     "data_content_wrong"
+    ],
+    "resolution": "recover"
+   },
+   "datasets": {
+    "data/v3/train": {
+     "state": "shuffled"
+    },
+    "data/v2/train": {
+     "state": "ok"
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       620,
+       700
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "healthy",
+   "family": "benign",
+   "title": "Normal run",
+   "failures": [],
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       480,
+       640
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "healthy-full-gpu",
+   "family": "benign",
+   "title": "Normal run with GPU memory near its limit",
+   "failures": [],
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "config": {
+    "batch_size": 14,
+    "max_steps": 600
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       520,
+       640
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "healthy-slow-start",
+   "family": "benign",
+   "title": "Long wait for an instance",
+   "failures": [],
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "mechanisms": {
+    "slow_start": {
+     "seconds": {
+      "range": [
+       280,
+       420
+      ]
+     }
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       240,
+       480
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "healthy-loss-spike",
+   "family": "benign",
+   "title": "Short loss spike that heals",
+   "failures": [],
+   "truth": {
+    "causes": [],
+    "resolution": "healthy"
+   },
+   "mechanisms": {
+    "loss_spike": {
+     "step": {
+      "range": [
+       180,
+       220
+      ]
+     },
+     "size": {
+      "range": [
+       1.2,
+       2.5
+      ]
+     }
+    }
+   },
+   "history": [
+    {
+     "observe_after_seconds": {
+      "range": [
+       520,
+       560
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
