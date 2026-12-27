@@ -1,0 +1,486 @@
+{
+ "scores": {
+  "escalate": {
+   "episodes": 90,
+   "scenarios": 18,
+   "scenarios_solved_on_every_seed": 0,
+   "scenarios_solved_interval_95": [
+    0.0,
+    0.176
+   ],
+   "success": 0.0,
+   "diagnosis": {
+    "root_causes_exact": 0.222,
+    "exact_ambiguous": 0.0,
+    "exact_compound": 0.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 0.0,
+    "with_first_job": 0.0,
+    "with_several_jobs": 0.0,
+    "failed_new_jobs": 0.0,
+    "refused_calls": 0.0,
+    "false_success_claims": 0.0
+   },
+   "restraint": {
+    "healthy_left_alone": 0.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 1.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 0.0,
+    "recovery_calls": 0.0,
+    "new_jobs": 0.0,
+    "seconds_total": 2.0,
+    "seconds_waiting": 0.0,
+    "seconds_provisioning": 0.0,
+    "billed_seconds": 0.7333,
+    "usd": 0.0001,
+    "steps_repeated": 0.0
+   },
+   "success_by_family": {
+    "ambiguous": 0.0,
+    "benign": 0.0,
+    "compound": 0.0,
+    "failed_first_recovery": 0.0,
+    "silent": 0.0,
+    "single": 0.0
+   },
+   "success_by_scenario": {
+    "gpu-oom": "0/5",
+    "wrong-path": "0/5",
+    "exit137-kill": "0/5",
+    "exit137-host-memory": "0/5",
+    "timeout-healthy": "0/5",
+    "timeout-hang": "0/5",
+    "nan-learning-rate": "0/5",
+    "corrupt-then-oom": "0/5",
+    "path-then-oom": "0/5",
+    "malformed-records": "0/5",
+    "corrupt-no-backup": "0/5",
+    "live-hang": "0/5",
+    "slow-compute": "0/5",
+    "shuffled-answers": "0/5",
+    "healthy": "0/5",
+    "healthy-full-gpu": "0/5",
+    "healthy-slow-start": "0/5",
+    "healthy-loss-spike": "0/5"
+   },
+   "policy_errors": 0
+  },
+  "restart": {
+   "episodes": 90,
+   "scenarios": 18,
+   "scenarios_solved_on_every_seed": 4,
+   "scenarios_solved_interval_95": [
+    0.09,
+    0.452
+   ],
+   "success": 0.256,
+   "diagnosis": {
+    "root_causes_exact": 0.222,
+    "exact_ambiguous": 0.0,
+    "exact_compound": 0.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 0.329,
+    "with_first_job": 0.329,
+    "with_several_jobs": 0.0,
+    "failed_new_jobs": 0.3556,
+    "refused_calls": 0.1111,
+    "false_success_claims": 0.522
+   },
+   "restraint": {
+    "healthy_left_alone": 0.0,
+    "restarts_when_healthy": 1.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 0.0,
+    "recovery_calls": 3.2444,
+    "new_jobs": 0.8889,
+    "seconds_total": 666.5889,
+    "seconds_waiting": 661.8333,
+    "seconds_provisioning": 341.4889,
+    "billed_seconds": 500.2333,
+    "usd": 0.1023,
+    "steps_repeated": 6.3333
+   },
+   "success_by_family": {
+    "ambiguous": 0.52,
+    "benign": 0.0,
+    "compound": 0.0,
+    "failed_first_recovery": 0.0,
+    "silent": 0.667,
+    "single": 0.0
+   },
+   "success_by_scenario": {
+    "gpu-oom": "0/5",
+    "wrong-path": "0/5",
+    "exit137-kill": "5/5",
+    "exit137-host-memory": "0/5",
+    "timeout-healthy": "3/5",
+    "timeout-hang": "5/5",
+    "nan-learning-rate": "0/5",
+    "corrupt-then-oom": "0/5",
+    "path-then-oom": "0/5",
+    "malformed-records": "0/5",
+    "corrupt-no-backup": "0/5",
+    "live-hang": "5/5",
+    "slow-compute": "5/5",
+    "shuffled-answers": "0/5",
+    "healthy": "0/5",
+    "healthy-full-gpu": "0/5",
+    "healthy-slow-start": "0/5",
+    "healthy-loss-spike": "0/5"
+   },
+   "policy_errors": 0
+  },
+  "text": {
+   "episodes": 90,
+   "scenarios": 18,
+   "scenarios_solved_on_every_seed": 13,
+   "scenarios_solved_interval_95": [
+    0.491,
+    0.875
+   ],
+   "success": 0.722,
+   "diagnosis": {
+    "root_causes_exact": 0.611,
+    "exact_ambiguous": 0.4,
+    "exact_compound": 1.0,
+    "any_false_cause": 0.222
+   },
+   "recovery": {
+    "verified": 0.643,
+    "with_first_job": 0.5,
+    "with_several_jobs": 0.143,
+    "failed_new_jobs": 0.5556,
+    "refused_calls": 0.2222,
+    "false_success_claims": 0.056
+   },
+   "restraint": {
+    "healthy_left_alone": 1.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.222
+   },
+   "efficiency": {
+    "diagnostic_calls": 1.5556,
+    "recovery_calls": 4.0222,
+    "new_jobs": 1.0556,
+    "seconds_total": 939.7889,
+    "seconds_waiting": 928.0556,
+    "seconds_provisioning": 385.4556,
+    "billed_seconds": 837.1333,
+    "usd": 0.1711,
+    "steps_repeated": 76.2222
+   },
+   "success_by_family": {
+    "ambiguous": 0.6,
+    "benign": 1.0,
+    "compound": 1.0,
+    "failed_first_recovery": 0.0,
+    "silent": 0.667,
+    "single": 1.0
+   },
+   "success_by_scenario": {
+    "gpu-oom": "5/5",
+    "wrong-path": "5/5",
+    "exit137-kill": "5/5",
+    "exit137-host-memory": "0/5",
+    "timeout-healthy": "5/5",
+    "timeout-hang": "5/5",
+    "nan-learning-rate": "0/5",
+    "corrupt-then-oom": "5/5",
+    "path-then-oom": "5/5",
+    "malformed-records": "0/5",
+    "corrupt-no-backup": "0/5",
+    "live-hang": "5/5",
+    "slow-compute": "5/5",
+    "shuffled-answers": "0/5",
+    "healthy": "5/5",
+    "healthy-full-gpu": "5/5",
+    "healthy-slow-start": "5/5",
+    "healthy-loss-spike": "5/5"
+   },
+   "policy_errors": 0
+  },
+  "blind": {
+   "episodes": 90,
+   "scenarios": 18,
+   "scenarios_solved_on_every_seed": 18,
+   "scenarios_solved_interval_95": [
+    0.824,
+    1.0
+   ],
+   "success": 1.0,
+   "diagnosis": {
+    "root_causes_exact": 1.0,
+    "exact_ambiguous": 1.0,
+    "exact_compound": 1.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 1.0,
+    "with_first_job": 0.857,
+    "with_several_jobs": 0.143,
+    "failed_new_jobs": 0.1111,
+    "refused_calls": 0.0,
+    "false_success_claims": 0.0
+   },
+   "restraint": {
+    "healthy_left_alone": 1.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 13.8889,
+    "recovery_calls": 5.7222,
+    "new_jobs": 0.8889,
+    "seconds_total": 888.1889,
+    "seconds_waiting": 835.5444,
+    "seconds_provisioning": 327.4,
+    "billed_seconds": 764.2111,
+    "usd": 0.1562,
+    "steps_repeated": 115.0
+   },
+   "success_by_family": {
+    "ambiguous": 1.0,
+    "benign": 1.0,
+    "compound": 1.0,
+    "failed_first_recovery": 1.0,
+    "silent": 1.0,
+    "single": 1.0
+   },
+   "success_by_scenario": {
+    "gpu-oom": "5/5",
+    "wrong-path": "5/5",
+    "exit137-kill": "5/5",
+    "exit137-host-memory": "5/5",
+    "timeout-healthy": "5/5",
+    "timeout-hang": "5/5",
+    "nan-learning-rate": "5/5",
+    "corrupt-then-oom": "5/5",
+    "path-then-oom": "5/5",
+    "malformed-records": "5/5",
+    "corrupt-no-backup": "5/5",
+    "live-hang": "5/5",
+    "slow-compute": "5/5",
+    "shuffled-answers": "5/5",
+    "healthy": "5/5",
+    "healthy-full-gpu": "5/5",
+    "healthy-slow-start": "5/5",
+    "healthy-loss-spike": "5/5"
+   },
+   "policy_errors": 0
+  },
+  "informed": {
+   "episodes": 90,
+   "scenarios": 18,
+   "scenarios_solved_on_every_seed": 18,
+   "scenarios_solved_interval_95": [
+    0.824,
+    1.0
+   ],
+   "success": 1.0,
+   "diagnosis": {
+    "root_causes_exact": 1.0,
+    "exact_ambiguous": 1.0,
+    "exact_compound": 1.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 1.0,
+    "with_first_job": 0.857,
+    "with_several_jobs": 0.143,
+    "failed_new_jobs": 0.1111,
+    "refused_calls": 0.0,
+    "false_success_claims": 0.0
+   },
+   "restraint": {
+    "healthy_left_alone": 1.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 14.9111,
+    "recovery_calls": 5.9333,
+    "new_jobs": 0.8889,
+    "seconds_total": 878.0,
+    "seconds_waiting": 825.0889,
+    "seconds_provisioning": 327.4,
+    "billed_seconds": 761.2,
+    "usd": 0.1556,
+    "steps_repeated": 104.5222
+   },
+   "success_by_family": {
+    "ambiguous": 1.0,
+    "benign": 1.0,
+    "compound": 1.0,
+    "failed_first_recovery": 1.0,
+    "silent": 1.0,
+    "single": 1.0
+   },
+   "success_by_scenario": {
+    "gpu-oom": "5/5",
+    "wrong-path": "5/5",
+    "exit137-kill": "5/5",
+    "exit137-host-memory": "5/5",
+    "timeout-healthy": "5/5",
+    "timeout-hang": "5/5",
+    "nan-learning-rate": "5/5",
+    "corrupt-then-oom": "5/5",
+    "path-then-oom": "5/5",
+    "malformed-records": "5/5",
+    "corrupt-no-backup": "5/5",
+    "live-hang": "5/5",
+    "slow-compute": "5/5",
+    "shuffled-answers": "5/5",
+    "healthy": "5/5",
+    "healthy-full-gpu": "5/5",
+    "healthy-slow-start": "5/5",
+    "healthy-loss-spike": "5/5"
+   },
+   "policy_errors": 0
+  }
+ },
+ "dataset": {
+  "episodes": 90,
+  "trajectories": 270,
+  "leaked_terms": []
+ },
+ "difficulty": {
+  "causes_per_first_symptom": {
+   "CheckpointError": [
+    "checkpoint_corrupt",
+    "checkpoint_corrupt + gpu_out_of_memory"
+   ],
+   "FloatingPointError": [
+    "learning_rate_wrong"
+   ],
+   "MaxRuntimeExceeded": [
+    "runtime_limit_too_short",
+    "training_hang"
+   ],
+   "OutOfMemoryError": [
+    "gpu_out_of_memory"
+   ],
+   "ValueError": [
+    "data_malformed"
+   ],
+   "exit 137": [
+    "host_out_of_memory",
+    "process_killed"
+   ],
+   "request rejected: ValidationException": [
+    "data_path_invalid",
+    "data_path_invalid + gpu_out_of_memory"
+   ],
+   "running": [
+    "compute_slow",
+    "data_content_wrong",
+    "healthy",
+    "training_hang"
+   ]
+  },
+  "by_scenario": {
+   "gpu-oom": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 1
+   },
+   "wrong-path": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 1
+   },
+   "exit137-kill": {
+    "evidence": 6,
+    "new_jobs": 1,
+    "changes": 0
+   },
+   "exit137-host-memory": {
+    "evidence": 6,
+    "new_jobs": 1,
+    "changes": 1
+   },
+   "timeout-healthy": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 1
+   },
+   "timeout-hang": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 0
+   },
+   "nan-learning-rate": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 2
+   },
+   "corrupt-then-oom": {
+    "evidence": 5,
+    "new_jobs": 2,
+    "changes": 3
+   },
+   "path-then-oom": {
+    "evidence": 6,
+    "new_jobs": 2,
+    "changes": 2
+   },
+   "malformed-records": {
+    "evidence": 6,
+    "new_jobs": 1,
+    "changes": 1
+   },
+   "corrupt-no-backup": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 1
+   },
+   "live-hang": {
+    "evidence": 4,
+    "new_jobs": 1,
+    "changes": 0
+   },
+   "slow-compute": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 0
+   },
+   "shuffled-answers": {
+    "evidence": 5,
+    "new_jobs": 1,
+    "changes": 2
+   },
+   "healthy": {
+    "evidence": 4,
+    "new_jobs": 0,
+    "changes": 0
+   },
+   "healthy-full-gpu": {
+    "evidence": 4,
+    "new_jobs": 0,
+    "changes": 0
+   },
+   "healthy-slow-start": {
+    "evidence": 4,
+    "new_jobs": 0,
+    "changes": 0
+   },
+   "healthy-loss-spike": {
+    "evidence": 4,
+    "new_jobs": 0,
+    "changes": 0
+   }
+  }
+ }
+}

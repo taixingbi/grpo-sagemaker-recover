@@ -18,5 +18,9 @@
   "recovery_env/rules_text.py": "7b84967801a8ed6c1dc53588d8c10719180214c13845e5823da9d2171a3e698f",
   "recovery_env/rules_informed.py": "620bdd0133de75da94dbfc85e21f245c77b0252b95e43a74271d424aaea0a34a",
   "private/phase2b/scenarios_heldout.json": "a988b5f29661fc3574e8be8461e83b6e2e10748990367d5e61038560ccfbcec3"
+ },
+ "blind_policy": {
+  "recorded_before_heldout_evaluation": "2026-12-26 20:19:04",
+  "sha256": "6eaa2d5c4d3e0d74a52e59beb34db9dbd3bfc0b224ec832f4a6e28dd8437303d"
  }
 }

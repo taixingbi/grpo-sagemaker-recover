@@ -1,0 +1,16 @@
+{
+  "budget_usd": 10.0,
+  "non_compute_allowance_usd": 1.5,
+  "comment": "One run per case. fix is null when only the failure is of interest. data: variant of the training file. patch: see injection/pilot2b.py",
+  "cases": [
+    {"id": "P1", "question": "What does SageMaker report when data workers exhaust host memory, and do fewer workers fix it?", "patch": "worker_memory", "hp": {"dataloader_workers": 4}, "fix": {"dataloader_workers": 1}},
+    {"id": "P2", "question": "Does a slow host memory leak end the same way, and is the growth visible in one-minute metrics?", "patch": "host_leak", "hp": {"max_steps": 380}, "fix": {}},
+    {"id": "P3", "question": "What does a hang look like at the runtime limit?", "patch": "hang_once", "hp": {}, "limit": 180, "fix": {}},
+    {"id": "P4", "question": "Does slow data loading show as low GPU use, and do workers fix it?", "patch": "slow_loading", "hp": {}, "limit": 180, "fix": {"dataloader_workers": 4}},
+    {"id": "P5", "question": "Does a very high learning rate give NaN in fp16?", "patch": null, "hp": {"learning_rate": 0.5}, "fix": {"learning_rate": 5e-05}},
+    {"id": "P6", "question": "Is the message for an unusable record the same as locally?", "patch": null, "hp": {}, "data": "null_prompt", "fix": null},
+    {"id": "P7", "question": "Healthy 800-step control for P8", "patch": null, "hp": {"max_steps": 800}, "fix": null},
+    {"id": "P8", "question": "How much do shuffled answers change train and eval loss?", "patch": null, "hp": {"max_steps": 800}, "data": "shuffled", "fix": null},
+    {"id": "P9", "question": "Does batch 14 fit, as the linear memory model says?", "patch": null, "hp": {"batch_size": 14}, "fix": null}
+  ]
+}

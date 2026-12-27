@@ -7,6 +7,8 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -110,3 +112,57 @@ def test_sigterm_saves_a_checkpoint_and_no_model(template, tmp_path):
     assert code == 143, err[-3000:]
     best, rejected = ck.latest_valid(tmp_path / "checkpoints")
     assert best and not rejected and events[-1]["event"] == "stopped_by_sigterm" and not (tmp_path / "model").exists()
+
+
+# --- Phase 2B: the pilot's injection code, around the unchanged training script ---
+
+def run_patched(template, root, patch, attempt=1, sizes=None, silence=None, **hp):
+    sys.path.insert(0, str(ROOT))
+    from injection import pilot2b
+    shutil.copytree(template, root, dirs_exist_ok=True)
+    (root / "input/config/hyperparameters.json").write_text(json.dumps(HP | hp))
+    code = root / "code"
+    code.mkdir()
+    for n, body in pilot2b.code_files({"patch": patch}, attempt, sizes).items():
+        if patch == "worker_memory" and n == "train.py":  # Linux starts workers by fork; also leave a trace that the patch ran
+            body = body.replace(b"def step(n): pass", b"import multiprocessing as mp; mp.set_start_method('fork')\ndef step(n): pass")
+            body = body.replace(b"def _fill(_): ", b"def _fill(_): (R / f'filled-{_}').touch(); ")
+        (code / n).write_bytes(body)
+    env = os.environ | {"ML_ROOT": str(root), "HF_HUB_OFFLINE": "1", "HF_DATASETS_CACHE": str(root / "cache")}
+    p = subprocess.Popen([sys.executable, str(code / "launch.py")], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    lines, last = [], [time.time()]
+
+    def read():
+        for x in p.stdout:
+            lines.append(x)
+            last[0] = time.time()
+    threads = [threading.Thread(target=read), threading.Thread(target=lambda: errors.append(p.stderr.read()))]
+    errors: list[str] = []
+    [t.start() for t in threads]
+    began = time.time()
+    while p.poll() is None:
+        time.sleep(0.2)
+        stuck = silence and any('"train_loss"' in x for x in lines) and time.time() - last[0] > silence
+        if stuck or time.time() - began > 120:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+    [t.join() for t in threads]
+    return p.returncode, [json.loads(x) for x in lines if x.startswith('{"event"')], "".join(errors)
+
+
+def test_pilot_faults_take_effect_around_the_real_script(template, tmp_path):
+    """All runs at once, because each is mostly start-up or waiting."""
+    from concurrent.futures import ThreadPoolExecutor
+    runs = {"leak": ("host_leak", {"sizes": {"gb": 0.01}}), "slow": ("slow_loading", {"sizes": {"seconds": 0.2}}), "workers": ("worker_memory", {"sizes": {"gb": 0.01}, "dataloader_workers": "2"}),
+            "hang": ("hang_once", {"sizes": {"step": 4}, "silence": 6}), "hang_fixed": ("hang_once", {"sizes": {"step": 4}, "attempt": 2})}
+    with ThreadPoolExecutor(5) as pool:
+        got = {k: pool.submit(run_patched, template, tmp_path / k, patch, **kw) for k, (patch, kw) in runs.items()}
+        got = {k: f.result() for k, f in got.items()}
+    for k in ("leak", "slow", "workers", "hang_fixed"):
+        code, events, err = got[k]
+        assert code == 0 and events[-1]["event"] == "completed", (k, err[-2000:])
+    times = [e["time"] for e in got["slow"][1] if "train_loss" in e]
+    assert (times[-1] - times[0]) / (len(times) - 1) > 0.18
+    code, events, _ = got["hang"]
+    assert code != 0 and max(e["step"] for e in events if "train_loss" in e) == 3 and events[-1]["event"] != "completed"
+    assert all((tmp_path / f"workers/filled-{i}").exists() for i in (0, 1))

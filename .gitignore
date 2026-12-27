@@ -38,3 +38,5 @@ checkpoints/
 
 # Phase 2B: held-out scenarios, their answers and results
 private/
+
+!datasets/phase2b/**/*.jsonl

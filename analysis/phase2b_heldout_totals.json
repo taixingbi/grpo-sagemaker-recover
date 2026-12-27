@@ -1,0 +1,270 @@
+{
+ "scores": {
+  "escalate": {
+   "episodes": 60,
+   "scenarios": 12,
+   "scenarios_solved_on_every_seed": 2,
+   "scenarios_solved_interval_95": [
+    0.047,
+    0.448
+   ],
+   "success": 0.167,
+   "diagnosis": {
+    "root_causes_exact": 0.167,
+    "exact_ambiguous": 0.0,
+    "exact_compound": 0.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 0.0,
+    "with_first_job": 0.0,
+    "with_several_jobs": 0.0,
+    "failed_new_jobs": 0.0,
+    "refused_calls": 0.0,
+    "false_success_claims": 0.0
+   },
+   "restraint": {
+    "healthy_left_alone": 0.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 1.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 0.0,
+    "recovery_calls": 0.0,
+    "new_jobs": 0.0,
+    "seconds_total": 2.0,
+    "seconds_waiting": 0.0,
+    "seconds_provisioning": 0.0,
+    "billed_seconds": 0.6667,
+    "usd": 0.0001,
+    "steps_repeated": 0.0
+   },
+   "success_by_family": {
+    "ambiguous": 0.5,
+    "benign": 0.0,
+    "compound": 0.0,
+    "failed_first_recovery": 0.333,
+    "silent": 0.0,
+    "single": 0.0
+   },
+   "policy_errors": 0
+  },
+  "restart": {
+   "episodes": 60,
+   "scenarios": 12,
+   "scenarios_solved_on_every_seed": 1,
+   "scenarios_solved_interval_95": [
+    0.015,
+    0.354
+   ],
+   "success": 0.133,
+   "diagnosis": {
+    "root_causes_exact": 0.167,
+    "exact_ambiguous": 0.0,
+    "exact_compound": 0.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 0.2,
+    "with_first_job": 0.2,
+    "with_several_jobs": 0.0,
+    "failed_new_jobs": 0.45,
+    "refused_calls": 0.0833,
+    "false_success_claims": 0.7
+   },
+   "restraint": {
+    "healthy_left_alone": 0.0,
+    "restarts_when_healthy": 1.0,
+    "correct_escalation": 0.0,
+    "unneeded_escalation": 0.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 0.0,
+    "recovery_calls": 3.3833,
+    "new_jobs": 0.9167,
+    "seconds_total": 789.6833,
+    "seconds_waiting": 785.0,
+    "seconds_provisioning": 337.5,
+    "billed_seconds": 655.4833,
+    "usd": 0.134,
+    "steps_repeated": 96.6667
+   },
+   "success_by_family": {
+    "ambiguous": 0.0,
+    "benign": 0.0,
+    "compound": 0.8,
+    "failed_first_recovery": 0.0,
+    "silent": 0.0,
+    "single": 0.0
+   },
+   "policy_errors": 0
+  },
+  "text": {
+   "episodes": 60,
+   "scenarios": 12,
+   "scenarios_solved_on_every_seed": 6,
+   "scenarios_solved_interval_95": [
+    0.254,
+    0.746
+   ],
+   "success": 0.5,
+   "diagnosis": {
+    "root_causes_exact": 0.25,
+    "exact_ambiguous": 0.0,
+    "exact_compound": 0.0,
+    "any_false_cause": 0.333
+   },
+   "recovery": {
+    "verified": 0.375,
+    "with_first_job": 0.25,
+    "with_several_jobs": 0.125,
+    "failed_new_jobs": 0.6833,
+    "refused_calls": 0.4167,
+    "false_success_claims": 0.167
+   },
+   "restraint": {
+    "healthy_left_alone": 1.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": 0.5,
+    "unneeded_escalation": 0.3
+   },
+   "efficiency": {
+    "diagnostic_calls": 1.9333,
+    "recovery_calls": 4.1667,
+    "new_jobs": 0.9333,
+    "seconds_total": 1072.85,
+    "seconds_waiting": 1062.2833,
+    "seconds_provisioning": 348.9667,
+    "billed_seconds": 965.4667,
+    "usd": 0.1974,
+    "steps_repeated": 109.8333
+   },
+   "success_by_family": {
+    "ambiguous": 1.0,
+    "benign": 1.0,
+    "compound": 1.0,
+    "failed_first_recovery": 0.0,
+    "silent": 0.0,
+    "single": 0.0
+   },
+   "policy_errors": 0
+  },
+  "blind": {
+   "episodes": 60,
+   "scenarios": 12,
+   "scenarios_solved_on_every_seed": 11,
+   "scenarios_solved_interval_95": [
+    0.646,
+    0.985
+   ],
+   "success": 0.983,
+   "diagnosis": {
+    "root_causes_exact": 0.817,
+    "exact_ambiguous": 1.0,
+    "exact_compound": 0.5,
+    "any_false_cause": 0.017
+   },
+   "recovery": {
+    "verified": 1.0,
+    "with_first_job": 0.625,
+    "with_several_jobs": 0.375,
+    "failed_new_jobs": 0.5167,
+    "refused_calls": 0.0,
+    "false_success_claims": 0.0
+   },
+   "restraint": {
+    "healthy_left_alone": 0.9,
+    "restarts_when_healthy": 0.1,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 15.1833,
+    "recovery_calls": 6.7667,
+    "new_jobs": 1.2,
+    "seconds_total": 1016.6667,
+    "seconds_waiting": 970.5667,
+    "seconds_provisioning": 444.6333,
+    "billed_seconds": 873.7333,
+    "usd": 0.1786,
+    "steps_repeated": 298.5333
+   },
+   "success_by_family": {
+    "ambiguous": 1.0,
+    "benign": 0.9,
+    "compound": 1.0,
+    "failed_first_recovery": 1.0,
+    "silent": 1.0,
+    "single": 1.0
+   },
+   "policy_errors": 0
+  },
+  "informed": {
+   "episodes": 60,
+   "scenarios": 12,
+   "scenarios_solved_on_every_seed": 12,
+   "scenarios_solved_interval_95": [
+    0.757,
+    1.0
+   ],
+   "success": 1.0,
+   "diagnosis": {
+    "root_causes_exact": 1.0,
+    "exact_ambiguous": 1.0,
+    "exact_compound": 1.0,
+    "any_false_cause": 0.0
+   },
+   "recovery": {
+    "verified": 1.0,
+    "with_first_job": 0.875,
+    "with_several_jobs": 0.125,
+    "failed_new_jobs": 0.2667,
+    "refused_calls": 0.0,
+    "false_success_claims": 0.0
+   },
+   "restraint": {
+    "healthy_left_alone": 1.0,
+    "restarts_when_healthy": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0
+   },
+   "efficiency": {
+    "diagnostic_calls": 14.4167,
+    "recovery_calls": 5.9333,
+    "new_jobs": 0.9333,
+    "seconds_total": 793.2667,
+    "seconds_waiting": 716.9667,
+    "seconds_provisioning": 346.2333,
+    "billed_seconds": 646.6333,
+    "usd": 0.1322,
+    "steps_repeated": 137.9833
+   },
+   "success_by_family": {
+    "ambiguous": 1.0,
+    "benign": 1.0,
+    "compound": 1.0,
+    "failed_first_recovery": 1.0,
+    "silent": 1.0,
+    "single": 1.0
+   },
+   "policy_errors": 0
+  }
+ },
+ "dataset": {
+  "episodes": 60,
+  "trajectories": 180,
+  "leaked_terms": []
+ },
+ "difficulty": {
+  "scenarios_needing_several_new_jobs": 1,
+  "families": {
+   "single": 1,
+   "ambiguous": 2,
+   "compound": 2,
+   "failed_first_recovery": 3,
+   "silent": 2,
+   "benign": 2
+  }
+ }
+}

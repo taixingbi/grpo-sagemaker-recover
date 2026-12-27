@@ -1,0 +1,194 @@
+{
+ "C00": {
+  "episodes_measured": 5,
+  "first_result_measured": [
+   "Completed/-/-"
+  ],
+  "first_result_simulated": [
+   "Completed/-/-"
+  ],
+  "recovered_measured": [
+   "None"
+  ],
+  "recovered_simulated": [
+   "None"
+  ],
+  "billed_median_measured": [
+   440
+  ],
+  "billed_median_simulated": [
+   429
+  ],
+  "resumed_from_measured": [
+   0
+  ],
+  "resumed_from_simulated": [
+   0
+  ],
+  "eval_loss_measured": 2.0565,
+  "eval_loss_simulated": 2.0565,
+  "agrees": true
+ },
+ "F01": {
+  "episodes_measured": 5,
+  "first_result_measured": [
+   "Failed/OutOfMemoryError/1"
+  ],
+  "first_result_simulated": [
+   "Failed/OutOfMemoryError/1"
+  ],
+  "recovered_measured": [
+   "True"
+  ],
+  "recovered_simulated": [
+   "True"
+  ],
+  "billed_median_measured": [
+   320,
+   435
+  ],
+  "billed_median_simulated": [
+   318,
+   431
+  ],
+  "resumed_from_measured": [
+   0
+  ],
+  "resumed_from_simulated": [
+   0
+  ],
+  "eval_loss_measured": 2.0565,
+  "eval_loss_simulated": 2.0565,
+  "agrees": true
+ },
+ "F02": {
+  "episodes_measured": 5,
+  "first_result_measured": [
+   "Failed/-/137"
+  ],
+  "first_result_simulated": [
+   "Failed/-/137"
+  ],
+  "recovered_measured": [
+   "True"
+  ],
+  "recovered_simulated": [
+   "True"
+  ],
+  "billed_median_measured": [
+   365,
+   421
+  ],
+  "billed_median_simulated": [
+   355,
+   409
+  ],
+  "resumed_from_measured": [
+   50
+  ],
+  "resumed_from_simulated": [
+   50
+  ],
+  "eval_loss_measured": 2.0566,
+  "eval_loss_simulated": 2.0564,
+  "agrees": true
+ },
+ "F03": {
+  "episodes_measured": 5,
+  "first_result_measured": [
+   "Failed/CheckpointError/1"
+  ],
+  "first_result_simulated": [
+   "Failed/CheckpointError/1"
+  ],
+  "recovered_measured": [
+   "True"
+  ],
+  "recovered_simulated": [
+   "True"
+  ],
+  "billed_median_measured": [
+   315,
+   370
+  ],
+  "billed_median_simulated": [
+   317,
+   351
+  ],
+  "resumed_from_measured": [
+   150
+  ],
+  "resumed_from_simulated": [
+   150
+  ],
+  "eval_loss_measured": 2.0565,
+  "eval_loss_simulated": 2.0565,
+  "agrees": true
+ },
+ "F04": {
+  "episodes_measured": 5,
+  "first_result_measured": [
+   "Rejected/ValidationException/-"
+  ],
+  "first_result_simulated": [
+   "Rejected/ValidationException/-"
+  ],
+  "recovered_measured": [
+   "True"
+  ],
+  "recovered_simulated": [
+   "True"
+  ],
+  "billed_median_measured": [
+   0,
+   441
+  ],
+  "billed_median_simulated": [
+   0,
+   424
+  ],
+  "resumed_from_measured": [
+   0
+  ],
+  "resumed_from_simulated": [
+   0
+  ],
+  "eval_loss_measured": 2.0564,
+  "eval_loss_simulated": 2.0565,
+  "agrees": true
+ },
+ "F05": {
+  "episodes_measured": 3,
+  "first_result_measured": [
+   "MaxRuntimeExceeded/-/-"
+  ],
+  "first_result_simulated": [
+   "MaxRuntimeExceeded/-/-"
+  ],
+  "recovered_measured": [
+   "True"
+  ],
+  "recovered_simulated": [
+   "True"
+  ],
+  "billed_median_measured": [
+   607,
+   481
+  ],
+  "billed_median_simulated": [
+   614,
+   456
+  ],
+  "resumed_from_measured": [
+   544,
+   550,
+   551
+  ],
+  "resumed_from_simulated": [
+   550
+  ],
+  "eval_loss_measured": 2.1481,
+  "eval_loss_simulated": 2.148,
+  "agrees": true
+ }
+}
