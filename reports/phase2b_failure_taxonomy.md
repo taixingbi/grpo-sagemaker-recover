@@ -13,19 +13,19 @@ Fifteen failure types for one training job on one GPU, plus healthy runs that lo
 | F03 | Corrupted checkpoint | **Actual**, 5 of 5 | Actual | Yes |
 | F04 | Invalid S3 path | **Actual**, 5 of 5 | Actual (missing file) | Yes |
 | F05 | Runtime limit too short | **Actual**, 3 of 5 | Not possible; SageMaker feature | Yes |
-| F06 | Host memory exhausted at once | Not run; pilot P1 | Actual worker kill; the memory kill was done by our harness | Yes |
-| F07 | Host memory grows steadily | Not run; pilot P2 | Actual growth; the kill was done by our harness | No |
-| F08 | Training hangs | Not run; pilot P3 | Actual | Yes |
+| F06 | Host memory exhausted at once | **Actual**, 1 of 1 (pilot P1) | Actual worker kill; the memory kill was done by our harness | Yes |
+| F07 | Host memory grows steadily | **Actual**, 1 of 1 (pilot P2) | Actual growth; the kill was done by our harness | No |
+| F08 | Training hangs | **Actual**, 1 of 1 (pilot P3) | Actual | Yes |
 | F09 | Checkpoints missing | Not run | Actual | No |
 | F10 | Checkpoint from another model | Not run | Actual | No |
 | F11 | Malformed data | Not run; pilot P6 | Actual, seven variants | Yes |
-| F12 | Slow data loading | Not run; pilot P4 | Actual delay in the loader | No |
+| F12 | Slow data loading | **Actual**, 1 of 1 (pilot P4) | Actual delay in the loader | No |
 | F13 | NaN or infinite loss | Not run; pilot P5 | Actual from damaged weights; **not** from a high learning rate | Yes |
 | F14 | Training runs but learns badly | Not run; pilots P7 and P8 | Actual, real 135M model for 60 steps | Yes |
 | F15 | Slow compute | Not planned | **Imitated** with a delay | Yes, marked as simulated |
 | | Healthy but suspicious | 5 controls (Phase 2A) | Actual controls | Yes, 4 |
 
-**Validated categories: 5 on SageMaker, 9 more reproduced locally, 1 only imitated.** Types without a public scenario may or may not appear in the private set.
+**Validated categories: 9 on SageMaker (four of them in one job each), 5 more reproduced locally, 1 only imitated.** Types without a public scenario may or may not appear in the private set.
 
 ## Why these failures matter: public evidence
 

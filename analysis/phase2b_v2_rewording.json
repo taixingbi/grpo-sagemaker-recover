@@ -1,0 +1,302 @@
+{
+ "host_memory": {
+  "text": {
+   "original": {
+    "episodes": 25,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 25,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 25,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 25,
+    "false_success_claims": 0
+   }
+  },
+  "blind": {
+   "original": {
+    "episodes": 25,
+    "solved": 10,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 25,
+    "solved": 10,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   }
+  },
+  "revised": {
+   "original": {
+    "episodes": 25,
+    "solved": 25,
+    "exact_causes": 25,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 25,
+    "solved": 25,
+    "exact_causes": 25,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  }
+ },
+ "host_memory_unseen": {
+  "text": {
+   "original": {
+    "episodes": 25,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 25,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 25,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 25,
+    "false_success_claims": 0
+   }
+  },
+  "blind": {
+   "original": {
+    "episodes": 25,
+    "solved": 10,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 25,
+    "solved": 25,
+    "exact_causes": 25,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  },
+  "revised": {
+   "original": {
+    "episodes": 25,
+    "solved": 25,
+    "exact_causes": 25,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 25,
+    "solved": 25,
+    "exact_causes": 25,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  }
+ },
+ "data_worker": {
+  "text": {
+   "original": {
+    "episodes": 15,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 15,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   }
+  },
+  "blind": {
+   "original": {
+    "episodes": 15,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 15,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 15,
+    "false_success_claims": 0
+   }
+  },
+  "revised": {
+   "original": {
+    "episodes": 15,
+    "solved": 15,
+    "exact_causes": 15,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 15,
+    "solved": 15,
+    "exact_causes": 15,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  }
+ },
+ "gpu_memory": {
+  "text": {
+   "original": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 5,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 5,
+    "false_success_claims": 0
+   }
+  },
+  "blind": {
+   "original": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 5,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 5,
+    "false_success_claims": 0
+   }
+  },
+  "revised": {
+   "original": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 5,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 5,
+    "false_success_claims": 0
+   }
+  }
+ },
+ "checkpoint": {
+  "text": {
+   "original": {
+    "episodes": 10,
+    "solved": 5,
+    "exact_causes": 10,
+    "handed_over": 5,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 10,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 10,
+    "false_success_claims": 0
+   }
+  },
+  "blind": {
+   "original": {
+    "episodes": 10,
+    "solved": 10,
+    "exact_causes": 10,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 10,
+    "solved": 10,
+    "exact_causes": 10,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  },
+  "revised": {
+   "original": {
+    "episodes": 10,
+    "solved": 10,
+    "exact_causes": 10,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 10,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 10,
+    "false_success_claims": 0
+   }
+  }
+ },
+ "bad_record": {
+  "text": {
+   "original": {
+    "episodes": 5,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 5,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 5,
+    "solved": 0,
+    "exact_causes": 0,
+    "handed_over": 5,
+    "false_success_claims": 0
+   }
+  },
+  "blind": {
+   "original": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  },
+  "revised": {
+   "original": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   },
+   "reworded": {
+    "episodes": 5,
+    "solved": 5,
+    "exact_causes": 5,
+    "handed_over": 0,
+    "false_success_claims": 0
+   }
+  }
+ }
+}

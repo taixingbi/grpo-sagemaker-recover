@@ -49,7 +49,8 @@ def main() -> None:
             for label, cls in (("original", v2.Env), ("reworded", env(change))):
                 with patch.object(evaluate, "RecoveryEnv", cls):
                     rows = [evaluate.episode(policy(n), s, k) for s in touched for k in v2.SEEDS]
-                row[label] = {"episodes": len(rows), "solved": sum(r["success"] for r in rows), "exact_causes": sum(r["causes_exact"] for r in rows)}
+                row[label] = {"episodes": len(rows), "solved": sum(r["success"] for r in rows), "exact_causes": sum(r["causes_exact"] for r in rows),
+                              "handed_over": sum(r["claimed"] == "escalated" for r in rows), "false_success_claims": sum(r["false_success_claim"] for r in rows)}
             out[name][n] = row
         print(f"{name:20} {len(touched)} scenarios  " + "  ".join(f"{n} solved {r['original']['solved']}->{r['reworded']['solved']} exact {r['original']['exact_causes']}->{r['reworded']['exact_causes']} of {r['original']['episodes']}" for n, r in out[name].items()))
     (ROOT / "analysis/phase2b_v2_rewording.json").write_text(json.dumps(out, indent=1) + "\n")

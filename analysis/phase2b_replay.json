@@ -1,0 +1,112 @@
+{
+ "P1": {
+  "truth": "host_out_of_memory",
+  "blind": {
+   "symptom": "checkpoint",
+   "causes": [
+    "checkpoint_missing"
+   ],
+   "right": false,
+   "changes": [
+    [
+     "select_valid_checkpoint",
+     {
+      "step": 0
+     }
+    ]
+   ]
+  },
+  "revised": {
+   "symptom": "killed",
+   "causes": [
+    "host_out_of_memory"
+   ],
+   "right": true,
+   "changes": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 1
+      }
+     }
+    ]
+   ]
+  }
+ },
+ "P2": {
+  "truth": "host_memory_leak",
+  "blind": {
+   "symptom": "unknown",
+   "causes": [
+    "process_killed"
+   ],
+   "right": false,
+   "changes": []
+  },
+  "revised": {
+   "symptom": "killed",
+   "causes": [
+    "host_memory_leak"
+   ],
+   "right": true,
+   "changes": []
+  }
+ },
+ "P3": {
+  "truth": "training_hang",
+  "blind": {
+   "symptom": "hang",
+   "causes": [
+    "training_hang"
+   ],
+   "right": true,
+   "changes": []
+  },
+  "revised": {
+   "symptom": "hang",
+   "causes": [
+    "training_hang"
+   ],
+   "right": true,
+   "changes": []
+  }
+ },
+ "P4": {
+  "truth": "data_loading_slow",
+  "blind": {
+   "symptom": "slow",
+   "causes": [
+    "data_loading_slow"
+   ],
+   "right": true,
+   "changes": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 2
+      }
+     }
+    ]
+   ]
+  },
+  "revised": {
+   "symptom": "slow",
+   "causes": [
+    "data_loading_slow"
+   ],
+   "right": true,
+   "changes": [
+    [
+     "update_training_configuration",
+     {
+      "changes": {
+       "dataloader_workers": 4
+      }
+     }
+    ]
+   ]
+  }
+ }
+}

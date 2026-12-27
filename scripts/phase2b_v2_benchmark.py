@@ -81,6 +81,25 @@ def audit(specs: list[dict]) -> dict:
     return {"answers_per_first_symptom": {k: sorted(v) for k, v in sorted(causes.items())}}
 
 
+def shortcut(train: list[dict], test: list[dict]) -> dict:
+    """Guess the causes without investigating: copy the answer of the most similar public episode, by first symptom and changed settings."""
+    def look(s, k):
+        env = v2.Env(s, k)
+        obs = env.plain(env.reset())
+        kind = "memory" if obs["job"] and obs["job"]["failure_reason"].startswith("ClientError") else signature(obs)
+        c = env.world.config
+        return {kind, *(f"{x}" for x in ("dataloader_workers", "batch_size", "learning_rate", "max_runtime_seconds", "train_uri", "model", "save_steps") if c[x] != scenarios.BASE["config"][x])}, kind
+    known = [(*look(s, 0), sorted(s["truth"]["causes"])) for s in train]
+    right, shared, kinds = 0, Counter(), defaultdict(set)
+    for s in test:
+        seen, kind = look(s, 0)
+        best = max(known, key=lambda x: (x[1] == kind, len(seen & x[0]) - len(seen ^ x[0])))
+        right += best[2] == sorted(s["truth"]["causes"])
+        shared[kind] += 1
+        kinds[kind].add(tuple(sorted(s["truth"]["causes"])))
+    return {"scenarios": len(test), "causes_guessed_right": right, "scenarios_whose_first_symptom_has_other_answers_in_the_set": sum(shared[k] for k in kinds if len(kinds[k]) > 1)}
+
+
 def leaks(rows: list[dict], specs: list[dict]) -> list[str]:
     names = {s["id"]: (s["id"], s["title"]) for s in specs}
     found = set()
@@ -112,8 +131,11 @@ def main() -> None:
         out[name] = {"scores": {n: brief(r) for n, r in rows.items()}, "scoring_gaps": {n: gaps(specs, r) for n, r in rows.items() if n in ("blind", NEW)}, "leaked_terms": leaks([r for x in rows.values() for r in x], specs),
                      "ablation": {n: {k: {x: b[x] for x in ("solved", "solved_with_exact_causes", "episodes_exact_causes")} for k, l in ABLATIONS.items() for b in [brief(v2.run(policy(n), specs, l))]} for n in ("blind", NEW)}}
         d = audit(specs)
+        if a.heldout:
+            out[name]["guess_without_investigation"] = shortcut(v2.load(), specs)
+            print("   guess", out[name]["guess_without_investigation"])
         private[name] = {"difficulty": d, "by_scenario": {n: by_scenario(r) for n, r in rows.items()}}
-        out[name]["difficulty"] = {k: len(v) for k, v in d["answers_per_first_symptom"].items()} if a.heldout else d["answers_per_first_symptom"]
+        out[name]["difficulty"] = {"different_first_symptoms": len(d["answers_per_first_symptom"]), "most_answers_behind_one_symptom": max(map(len, d["answers_per_first_symptom"].values()))} if a.heldout else d["answers_per_first_symptom"]
         for n, s in out[name]["scores"].items():
             print(f"{name:12} {n:9} solved {s['solved']}/{s['scenarios']} {s['interval_95']}  with exact causes {s['solved_with_exact_causes']}  episodes {s['episodes_solved']}/{s['episodes']} exact {s['episodes_exact_causes']}  false claims {s['false_success_claims']}  healthy disturbed {s['healthy_jobs_disturbed']}")
         print("   ablation", json.dumps(out[name]["ablation"]))

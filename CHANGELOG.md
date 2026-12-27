@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 2B, second round - 2026-12-27
+
+- Added simulator version 2 (`recovery_env/v2.py`) with real SageMaker messages, tracebacks, progress bars and metric noise, 8 public and 20 private scenarios. Version 1 and its results are unchanged.
+- Added revised rules. They solve all 20 new private scenarios; the unchanged blind rules solve 18. The NO-GO holds.
+- Added tests of single corrections and of other error wordings, and a replay of both rule sets on the real pilot evidence.
+- Added two reports on real AWS problems: refused jobs and rejected access keys.
+- Fixed: after a failed sign-in, `scripts/env.sh` let AWS tools fall back to the `default` profile. Two read-only requests were sent that way and rejected.
+- Fixed: AWS error messages now include the request ID.
+
 ## Phase 2B, local part - 2026-12-26
 
 - Added a simulated recovery environment (`recovery_env/`), 18 public and 12 private scenarios, 19 tools, and the same tools for AWS.

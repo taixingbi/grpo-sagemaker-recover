@@ -4,6 +4,11 @@ Newest first. Dates are when the decision was made.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **Keep the NO-GO** for an agent, SFT and GRPO on this benchmark | Unchanged rules solve 18 of 20 new private scenarios with real evidence, revised rules 20 ([second round](../reports/phase2b_v2_results.md)) |
+| 2026-12-27 | Leave two scoring gaps in the frozen simulator and report them | Changing it after the private set existed would weaken the freeze |
+| 2026-12-27 | Keep the AWS incidents out of the benchmark | Their cause is unknown, so there is no true answer to score |
+| 2026-12-27 | Refuse any AWS key without a role session | A failed sign-in had fallen through to the `default` profile ([incident](../reports/incident_2026-12-26_aws_access.md)) |
+| 2026-12-27 | Correct the simulator at 2 differing pilot cases instead of 3, as version 2 beside version 1 | The replay showed that both differences mislead the rules |
 | 2026-12-26 | Treat the NO-GO as **provisional** | Blind rules misdiagnosed 2 of the first 4 real pilot cases ([pilot](../reports/phase2b_pilot_results.md)) |
 | 2026-12-26 | Owner approved $10 for the 14-job Phase 2B pilot | Tests whether the simulator is too clean |
 | 2026-12-26 | **Recommend NO-GO** for an LLM agent, SFT and GRPO on the Phase 2B benchmark. Awaiting the owner's decision | Blind rules solve 11 of 12 private scenarios ([audit](../reports/phase2b_rule_baseline_audit.md)) |

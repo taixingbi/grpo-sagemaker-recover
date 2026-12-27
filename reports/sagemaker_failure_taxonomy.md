@@ -12,7 +12,7 @@ Phase 2A reproduced five of these failures. See [observed messages](#observed-in
 | **P** | Inferred from documented platform behavior; exact error text not confirmed |
 | **O** | Observed in this project; see [validation_results.md](validation_results.md) and [Phase 2A](phase2a_fault_injection_results.md) |
 
-AWS's knowledge-center page on training job errors returned HTTP 403, so its content is not used. Exact `FailureReason` strings are confirmed only for the five failures below.
+AWS's knowledge-center page on training job errors returned HTTP 403, so its content is not used. Exact `FailureReason` strings are confirmed only for the failures observed in Phases 2A and 2B, listed below.
 
 ## Where a failure appears
 
@@ -57,7 +57,16 @@ All categories can be examined with `DescribeTrainingJob`. "Logs" means the Clou
 | Empty S3 input prefix | No job | `ValidationException`: `No S3 objects found under S3 URL ...` |
 | Training job timeout | `Stopped`, `MaxRuntimeExceeded` | Empty `FailureReason` |
 
-The JSON part is written by our training script. SageMaker began to stop timed-out jobs about two minutes after their limit, measured from the start of the `Training` stage.
+## Observed in the Phase 2B pilot
+
+| Failure | Status | Message |
+|---|---|---|
+| Host memory exhausted, by data workers or by steady growth | `Failed` | `ClientError: Please use an instance type with more memory, or reduce the size of job data processed on an instance.` No exit code |
+| Training hangs | `Stopped`, `MaxRuntimeExceeded` | Empty `FailureReason` |
+| Slow data loading | `Stopped`, `MaxRuntimeExceeded` | Empty `FailureReason` |
+| Account limit, unplanned | No job | `ResourceLimitExceeded`: `Resource limits for this account have been exceeded. Please contact Customer Support for assistance.` Cause unknown; see [investigation](aws_job_rejections_2026-12-26.md) |
+
+The JSON part in `AlgorithmError` messages is written by our training script. SageMaker began to stop timed-out jobs about two minutes after their limit, measured from the start of the `Training` stage.
 
 ## Misleading symptoms
 

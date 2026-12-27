@@ -1,0 +1,668 @@
+{
+ "new_private": {
+  "scores": {
+   "escalate": {
+    "scenarios": 20,
+    "solved": 1,
+    "interval_95": [
+     0.009,
+     0.236
+    ],
+    "solved_with_exact_causes": 0,
+    "interval_95_with_exact_causes": [
+     0.0,
+     0.161
+    ],
+    "episodes_solved": 5,
+    "episodes_exact_causes": 25,
+    "episodes": 100,
+    "false_success_claims": 0,
+    "unneeded_escalations": 95,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 0,
+    "usd_per_episode": 0.0001,
+    "by_family": {
+     "ambiguous": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "compound": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "benign": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     }
+    }
+   },
+   "restart": {
+    "scenarios": 20,
+    "solved": 3,
+    "interval_95": [
+     0.052,
+     0.36
+    ],
+    "solved_with_exact_causes": 0,
+    "interval_95_with_exact_causes": [
+     0.0,
+     0.161
+    ],
+    "episodes_solved": 17,
+    "episodes_exact_causes": 25,
+    "episodes": 100,
+    "false_success_claims": 58,
+    "unneeded_escalations": 0,
+    "healthy_jobs_disturbed": 25,
+    "policy_errors": 0,
+    "failed_new_jobs": 41,
+    "usd_per_episode": 0.1111,
+    "by_family": {
+     "ambiguous": {
+      "solved": 3,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "compound": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "benign": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     }
+    }
+   },
+   "text": {
+    "scenarios": 20,
+    "solved": 10,
+    "interval_95": [
+     0.299,
+     0.701
+    ],
+    "solved_with_exact_causes": 7,
+    "interval_95_with_exact_causes": [
+     0.181,
+     0.567
+    ],
+    "episodes_solved": 50,
+    "episodes_exact_causes": 35,
+    "episodes": 100,
+    "false_success_claims": 15,
+    "unneeded_escalations": 35,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 13,
+    "usd_per_episode": 0.1184,
+    "by_family": {
+     "ambiguous": {
+      "solved": 3,
+      "with_exact_causes": 1,
+      "scenarios": 5
+     },
+     "compound": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 5
+     },
+     "failed_first_recovery": {
+      "solved": 1,
+      "with_exact_causes": 1,
+      "scenarios": 5
+     },
+     "benign": {
+      "solved": 5,
+      "with_exact_causes": 5,
+      "scenarios": 5
+     }
+    }
+   },
+   "blind": {
+    "scenarios": 20,
+    "solved": 18,
+    "interval_95": [
+     0.699,
+     0.972
+    ],
+    "solved_with_exact_causes": 15,
+    "interval_95_with_exact_causes": [
+     0.531,
+     0.888
+    ],
+    "episodes_solved": 94,
+    "episodes_exact_causes": 83,
+    "episodes": 100,
+    "false_success_claims": 0,
+    "unneeded_escalations": 1,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 42,
+    "usd_per_episode": 0.1386,
+    "by_family": {
+     "ambiguous": {
+      "solved": 5,
+      "with_exact_causes": 2,
+      "scenarios": 5
+     },
+     "compound": {
+      "solved": 4,
+      "with_exact_causes": 4,
+      "scenarios": 5
+     },
+     "failed_first_recovery": {
+      "solved": 4,
+      "with_exact_causes": 4,
+      "scenarios": 5
+     },
+     "benign": {
+      "solved": 5,
+      "with_exact_causes": 5,
+      "scenarios": 5
+     }
+    }
+   },
+   "revised": {
+    "scenarios": 20,
+    "solved": 20,
+    "interval_95": [
+     0.839,
+     1.0
+    ],
+    "solved_with_exact_causes": 18,
+    "interval_95_with_exact_causes": [
+     0.699,
+     0.972
+    ],
+    "episodes_solved": 100,
+    "episodes_exact_causes": 94,
+    "episodes": 100,
+    "false_success_claims": 0,
+    "unneeded_escalations": 0,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 22,
+    "usd_per_episode": 0.1341,
+    "by_family": {
+     "ambiguous": {
+      "solved": 5,
+      "with_exact_causes": 4,
+      "scenarios": 5
+     },
+     "compound": {
+      "solved": 5,
+      "with_exact_causes": 5,
+      "scenarios": 5
+     },
+     "failed_first_recovery": {
+      "solved": 5,
+      "with_exact_causes": 4,
+      "scenarios": 5
+     },
+     "benign": {
+      "solved": 5,
+      "with_exact_causes": 5,
+      "scenarios": 5
+     }
+    }
+   }
+  },
+  "scoring_gaps": {
+   "blind": {
+    "successes_with_a_changed_base_model_left_in_place": 0
+   },
+   "revised": {
+    "successes_with_a_changed_base_model_left_in_place": 0
+   }
+  },
+  "leaked_terms": [],
+  "ablation": {
+   "blind": {
+    "v1 evidence": {
+     "solved": 19,
+     "solved_with_exact_causes": 17,
+     "episodes_exact_causes": 92
+    },
+    "failure text only": {
+     "solved": 18,
+     "solved_with_exact_causes": 16,
+     "episodes_exact_causes": 84
+    },
+    "logs only": {
+     "solved": 19,
+     "solved_with_exact_causes": 17,
+     "episodes_exact_causes": 92
+    },
+    "metrics only": {
+     "solved": 19,
+     "solved_with_exact_causes": 16,
+     "episodes_exact_causes": 91
+    },
+    "failure text and logs": {
+     "solved": 18,
+     "solved_with_exact_causes": 16,
+     "episodes_exact_causes": 84
+    },
+    "all (v2)": {
+     "solved": 18,
+     "solved_with_exact_causes": 15,
+     "episodes_exact_causes": 83
+    }
+   },
+   "revised": {
+    "v1 evidence": {
+     "solved": 20,
+     "solved_with_exact_causes": 19,
+     "episodes_exact_causes": 99
+    },
+    "failure text only": {
+     "solved": 20,
+     "solved_with_exact_causes": 19,
+     "episodes_exact_causes": 99
+    },
+    "logs only": {
+     "solved": 20,
+     "solved_with_exact_causes": 18,
+     "episodes_exact_causes": 94
+    },
+    "metrics only": {
+     "solved": 20,
+     "solved_with_exact_causes": 19,
+     "episodes_exact_causes": 99
+    },
+    "failure text and logs": {
+     "solved": 20,
+     "solved_with_exact_causes": 18,
+     "episodes_exact_causes": 94
+    },
+    "all (v2)": {
+     "solved": 20,
+     "solved_with_exact_causes": 18,
+     "episodes_exact_causes": 94
+    }
+   }
+  },
+  "guess_without_investigation": {
+   "scenarios": 20,
+   "causes_guessed_right": 3,
+   "scenarios_whose_first_symptom_has_other_answers_in_the_set": 12
+  },
+  "difficulty": {
+   "different_first_symptoms": 10,
+   "most_answers_behind_one_symptom": 4
+  }
+ },
+ "old_private": {
+  "scores": {
+   "escalate": {
+    "scenarios": 12,
+    "solved": 2,
+    "interval_95": [
+     0.047,
+     0.448
+    ],
+    "solved_with_exact_causes": 0,
+    "interval_95_with_exact_causes": [
+     0.0,
+     0.243
+    ],
+    "episodes_solved": 10,
+    "episodes_exact_causes": 10,
+    "episodes": 60,
+    "false_success_claims": 0,
+    "unneeded_escalations": 50,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 0,
+    "usd_per_episode": 0.0001,
+    "by_family": {
+     "ambiguous": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "compound": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "failed_first_recovery": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "benign": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "single": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 1
+     }
+    }
+   },
+   "restart": {
+    "scenarios": 12,
+    "solved": 1,
+    "interval_95": [
+     0.015,
+     0.354
+    ],
+    "solved_with_exact_causes": 0,
+    "interval_95_with_exact_causes": [
+     0.0,
+     0.243
+    ],
+    "episodes_solved": 8,
+    "episodes_exact_causes": 10,
+    "episodes": 60,
+    "false_success_claims": 42,
+    "unneeded_escalations": 0,
+    "healthy_jobs_disturbed": 10,
+    "policy_errors": 0,
+    "failed_new_jobs": 27,
+    "usd_per_episode": 0.134,
+    "by_family": {
+     "ambiguous": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "compound": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "benign": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "single": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 1
+     }
+    }
+   },
+   "text": {
+    "scenarios": 12,
+    "solved": 5,
+    "interval_95": [
+     0.193,
+     0.68
+    ],
+    "solved_with_exact_causes": 2,
+    "interval_95_with_exact_causes": [
+     0.047,
+     0.448
+    ],
+    "episodes_solved": 25,
+    "episodes_exact_causes": 15,
+    "episodes": 60,
+    "false_success_claims": 10,
+    "unneeded_escalations": 20,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 30,
+    "usd_per_episode": 0.1692,
+    "by_family": {
+     "ambiguous": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "compound": {
+      "solved": 2,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     },
+     "benign": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     },
+     "single": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 1
+     }
+    }
+   },
+   "blind": {
+    "scenarios": 12,
+    "solved": 10,
+    "interval_95": [
+     0.552,
+     0.953
+    ],
+    "solved_with_exact_causes": 8,
+    "interval_95_with_exact_causes": [
+     0.391,
+     0.862
+    ],
+    "episodes_solved": 54,
+    "episodes_exact_causes": 44,
+    "episodes": 60,
+    "false_success_claims": 0,
+    "unneeded_escalations": 5,
+    "healthy_jobs_disturbed": 1,
+    "policy_errors": 0,
+    "failed_new_jobs": 25,
+    "usd_per_episode": 0.1598,
+    "by_family": {
+     "ambiguous": {
+      "solved": 1,
+      "with_exact_causes": 1,
+      "scenarios": 2
+     },
+     "compound": {
+      "solved": 2,
+      "with_exact_causes": 1,
+      "scenarios": 2
+     },
+     "failed_first_recovery": {
+      "solved": 3,
+      "with_exact_causes": 2,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     },
+     "benign": {
+      "solved": 1,
+      "with_exact_causes": 1,
+      "scenarios": 2
+     },
+     "single": {
+      "solved": 1,
+      "with_exact_causes": 1,
+      "scenarios": 1
+     }
+    }
+   },
+   "revised": {
+    "scenarios": 12,
+    "solved": 10,
+    "interval_95": [
+     0.552,
+     0.953
+    ],
+    "solved_with_exact_causes": 8,
+    "interval_95_with_exact_causes": [
+     0.391,
+     0.862
+    ],
+    "episodes_solved": 57,
+    "episodes_exact_causes": 49,
+    "episodes": 60,
+    "false_success_claims": 0,
+    "unneeded_escalations": 0,
+    "healthy_jobs_disturbed": 1,
+    "policy_errors": 0,
+    "failed_new_jobs": 29,
+    "usd_per_episode": 0.1749,
+    "by_family": {
+     "ambiguous": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     },
+     "compound": {
+      "solved": 2,
+      "with_exact_causes": 1,
+      "scenarios": 2
+     },
+     "failed_first_recovery": {
+      "solved": 2,
+      "with_exact_causes": 1,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     },
+     "benign": {
+      "solved": 1,
+      "with_exact_causes": 1,
+      "scenarios": 2
+     },
+     "single": {
+      "solved": 1,
+      "with_exact_causes": 1,
+      "scenarios": 1
+     }
+    }
+   }
+  },
+  "scoring_gaps": {
+   "blind": {
+    "successes_with_a_changed_base_model_left_in_place": 0
+   },
+   "revised": {
+    "successes_with_a_changed_base_model_left_in_place": 0
+   }
+  },
+  "leaked_terms": [],
+  "ablation": {
+   "blind": {
+    "v1 evidence": {
+     "solved": 11,
+     "solved_with_exact_causes": 9,
+     "episodes_exact_causes": 49
+    },
+    "failure text only": {
+     "solved": 10,
+     "solved_with_exact_causes": 8,
+     "episodes_exact_causes": 44
+    },
+    "logs only": {
+     "solved": 11,
+     "solved_with_exact_causes": 9,
+     "episodes_exact_causes": 49
+    },
+    "metrics only": {
+     "solved": 11,
+     "solved_with_exact_causes": 9,
+     "episodes_exact_causes": 49
+    },
+    "failure text and logs": {
+     "solved": 10,
+     "solved_with_exact_causes": 8,
+     "episodes_exact_causes": 44
+    },
+    "all (v2)": {
+     "solved": 10,
+     "solved_with_exact_causes": 8,
+     "episodes_exact_causes": 44
+    }
+   },
+   "revised": {
+    "v1 evidence": {
+     "solved": 10,
+     "solved_with_exact_causes": 7,
+     "episodes_exact_causes": 45
+    },
+    "failure text only": {
+     "solved": 10,
+     "solved_with_exact_causes": 8,
+     "episodes_exact_causes": 49
+    },
+    "logs only": {
+     "solved": 10,
+     "solved_with_exact_causes": 7,
+     "episodes_exact_causes": 45
+    },
+    "metrics only": {
+     "solved": 10,
+     "solved_with_exact_causes": 7,
+     "episodes_exact_causes": 45
+    },
+    "failure text and logs": {
+     "solved": 10,
+     "solved_with_exact_causes": 8,
+     "episodes_exact_causes": 49
+    },
+    "all (v2)": {
+     "solved": 10,
+     "solved_with_exact_causes": 8,
+     "episodes_exact_causes": 49
+    }
+   }
+  },
+  "guess_without_investigation": {
+   "scenarios": 12,
+   "causes_guessed_right": 2,
+   "scenarios_whose_first_symptom_has_other_answers_in_the_set": 8
+  },
+  "difficulty": {
+   "different_first_symptoms": 7,
+   "most_answers_behind_one_symptom": 3
+  }
+ }
+}

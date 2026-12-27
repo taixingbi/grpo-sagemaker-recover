@@ -13,6 +13,8 @@
 
 The match criteria were fixed before launch in `configs/phase2b_pilot_criteria.json`.
 
+> **Update, 2026-12-27:** the simulator now shows this evidence. The same rules were scored again on 20 new private scenarios and solved 18, so the NO-GO holds. See the [second round](phase2b_v2_results.md).
+
 ## Why the rules failed
 
 - **P1:** the real Python traceback contains the word "checkpoint", and the rules search for that word first. The simulator has no tracebacks.
@@ -29,7 +31,5 @@ Both are easy to repair now that we have seen them. The point is that rules writ
 
 ## Next
 
-1. Finish P5 to P9 once AWS accepts jobs again.
-2. Correct the simulator with real messages and tracebacks, build a new private set, and score the unchanged rules again. Our plan required this at 3 differing cases. With 2 so far, we recommend it anyway because of the replay.
-
-Until then, treat the NO-GO as provisional.
+1. Finish P5 to P9 once access is restored and the [refusals](aws_job_rejections_2026-12-26.md) are explained.
+2. **Done, 2026-12-27:** correct the simulator, build a new private set and score the unchanged rules again. Our plan required this at 3 differing cases; we did it at 2 because of the replay.

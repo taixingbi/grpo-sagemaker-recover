@@ -52,10 +52,12 @@ $PY scripts/local_faults.py            # cause 25 local cases with a tiny model,
 $PY scripts/local_faults.py --curves   # real 135M model on CPU, slower
 $PY scripts/validate_env.py            # compare the simulator with the Phase 2A episodes
 $PY scripts/phase2b_benchmark.py       # score all rules on the public scenarios, rebuild the dataset
+$PY scripts/phase2b_v2_benchmark.py    # second round: version 2 of the simulator, revised rules
+$PY scripts/phase2b_v2_rewording.py    # the same failures in other words
 $PY scripts/phase2b_cloud.py plan      # cloud pilot: jobs and worst-case cost, launches nothing
 ```
 
-`recovery_env/freeze.json` holds the hashes of everything that must not change. The private scenarios are not in the repository, so `--heldout` works only for the project owner. Published totals are in `analysis/phase2b_heldout_totals.json`.
+`recovery_env/freeze.json` holds the hashes of everything that must not change. The private scenarios are not in the repository, so `--heldout` works only for the project owner. Published totals are in `analysis/phase2b_heldout_totals.json`. Version 2 has its own `freeze_v2.json` and `phase2b_v2_heldout_totals.json`.
 
 ## 5. Clean up
 

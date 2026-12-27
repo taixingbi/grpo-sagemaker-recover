@@ -237,7 +237,7 @@
     "healthy_jobs_disturbed": 0,
     "policy_errors": 0,
     "failed_new_jobs": 10,
-    "usd_per_episode": 0.1349,
+    "usd_per_episode": 0.135,
     "by_family": {
      "ambiguous": {
       "solved": 9,
@@ -316,9 +316,9 @@
    },
    "revised": {
     "v1 evidence": {
-     "solved": 23,
-     "solved_with_exact_causes": 21,
-     "episodes_exact_causes": 109
+     "solved": 26,
+     "solved_with_exact_causes": 25,
+     "episodes_exact_causes": 129
     },
     "failure text only": {
      "solved": 26,
@@ -327,13 +327,13 @@
     },
     "logs only": {
      "solved": 26,
-     "solved_with_exact_causes": 24,
-     "episodes_exact_causes": 124
+     "solved_with_exact_causes": 25,
+     "episodes_exact_causes": 129
     },
     "metrics only": {
-     "solved": 23,
-     "solved_with_exact_causes": 21,
-     "episodes_exact_causes": 109
+     "solved": 26,
+     "solved_with_exact_causes": 25,
+     "episodes_exact_causes": 129
     },
     "failure text and logs": {
      "solved": 26,

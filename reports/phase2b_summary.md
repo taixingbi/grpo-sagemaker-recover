@@ -7,6 +7,8 @@
 **Recommendation: NO-GO** for building an LLM agent, SFT or GRPO on this benchmark. **GO, if you want to check that conclusion on real SageMaker,** for a cloud pilot of about $1.50, within a $10 budget that is not yet approved.
 
 > **Update, 2026-12-26: this recommendation is now provisional.** In the first 4 cloud pilot cases, the same rules named the wrong cause twice, because real SageMaker messages differ from the simulated ones. See the [pilot results](phase2b_pilot_results.md). The text below was written before the pilot.
+>
+> **Update, 2026-12-27: the NO-GO holds.** We corrected the simulator with the real evidence and scored the rules on 20 new private scenarios. The unchanged rules solve 18, revised rules all 20. See the [second round](phase2b_v2_results.md).
 
 ## Results
 
