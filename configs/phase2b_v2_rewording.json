@@ -1,0 +1,11 @@
+{
+ "note": "Other wordings of the same failures, fixed before any score on them was seen. 'reported' texts appear in public forum threads; 'from memory' texts were not checked. Applied to everything a policy reads.",
+ "variants": {
+  "host_memory": {"replace": [["reduce the size of job data processed on an instance", "reduce the size of training data processed on an instance"]], "basis": "reported: https://repost.aws/questions/QUW41IwYD1SgWEURXJKMfgVA"},
+  "host_memory_unseen": {"replace": [["ClientError: Please use an instance type with more memory, or reduce the size of job data processed on an instance.", "AlgorithmError: OSError: [Errno 12] Cannot allocate memory, exit code: 1"]], "basis": "from memory: the text Python gives when an allocation is refused instead of the process being killed"},
+  "data_worker": {"replace_regex": [["DataLoader worker \\(pid (\\d+)\\) is killed by signal: Killed\\. ?", "DataLoader worker (pid(s) \\1) exited unexpectedly"]], "basis": "reported: https://discuss.pytorch.org/t/130314"},
+  "gpu_memory": {"replace": [["OutOfMemoryError", "RuntimeError"], ["CUDA out of memory.", "CUDA error: out of memory."]], "basis": "reported: https://discuss.pytorch.org/t/180814"},
+  "checkpoint": {"replace_regex": [["no valid checkpoint among \\[[^\\]]*\\]", "Error while deserializing header: MetadataIncompleteBuffer"], ["CheckpointError", "SafetensorError"]], "basis": "reported: https://huggingface.co/facebook/opt-350m/discussions/35"},
+  "bad_record": {"replace": [["You need to specify either `text` or `text_target`.", "TextEncodeInput must be Union[TextInputSequence, Tuple[InputSequence, InputSequence]]"], ["ValueError", "TypeError"]], "basis": "from memory: another tokenizer version's text for the same bad record"}
+ }
+}

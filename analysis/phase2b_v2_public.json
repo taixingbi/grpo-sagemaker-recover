@@ -1,0 +1,1311 @@
+{
+ "public": {
+  "scores": {
+   "escalate": {
+    "scenarios": 26,
+    "solved": 0,
+    "interval_95": [
+     0.0,
+     0.129
+    ],
+    "solved_with_exact_causes": 0,
+    "interval_95_with_exact_causes": [
+     0.0,
+     0.129
+    ],
+    "episodes_solved": 0,
+    "episodes_exact_causes": 30,
+    "episodes": 130,
+    "false_success_claims": 0,
+    "unneeded_escalations": 130,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 0,
+    "usd_per_episode": 0.0001,
+    "by_family": {
+     "ambiguous": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 9
+     },
+     "compound": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "benign": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 6
+     },
+     "single": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     }
+    }
+   },
+   "restart": {
+    "scenarios": 26,
+    "solved": 8,
+    "interval_95": [
+     0.165,
+     0.5
+    ],
+    "solved_with_exact_causes": 0,
+    "interval_95_with_exact_causes": [
+     0.0,
+     0.129
+    ],
+    "episodes_solved": 43,
+    "episodes_exact_causes": 30,
+    "episodes": 130,
+    "false_success_claims": 57,
+    "unneeded_escalations": 0,
+    "healthy_jobs_disturbed": 30,
+    "policy_errors": 0,
+    "failed_new_jobs": 42,
+    "usd_per_episode": 0.1019,
+    "by_family": {
+     "ambiguous": {
+      "solved": 5,
+      "with_exact_causes": 0,
+      "scenarios": 9
+     },
+     "compound": {
+      "solved": 1,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 2,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "benign": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 6
+     },
+     "single": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 2
+     }
+    }
+   },
+   "text": {
+    "scenarios": 26,
+    "solved": 17,
+    "interval_95": [
+     0.462,
+     0.806
+    ],
+    "solved_with_exact_causes": 12,
+    "interval_95_with_exact_causes": [
+     0.288,
+     0.645
+    ],
+    "episodes_solved": 85,
+    "episodes_exact_causes": 65,
+    "episodes": 130,
+    "false_success_claims": 5,
+    "unneeded_escalations": 40,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 30,
+    "usd_per_episode": 0.12,
+    "by_family": {
+     "ambiguous": {
+      "solved": 5,
+      "with_exact_causes": 2,
+      "scenarios": 9
+     },
+     "compound": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 3
+     },
+     "failed_first_recovery": {
+      "solved": 0,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 2,
+      "with_exact_causes": 0,
+      "scenarios": 3
+     },
+     "benign": {
+      "solved": 6,
+      "with_exact_causes": 6,
+      "scenarios": 6
+     },
+     "single": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     }
+    }
+   },
+   "blind": {
+    "scenarios": 26,
+    "solved": 23,
+    "interval_95": [
+     0.71,
+     0.96
+    ],
+    "solved_with_exact_causes": 21,
+    "interval_95_with_exact_causes": [
+     0.621,
+     0.915
+    ],
+    "episodes_solved": 115,
+    "episodes_exact_causes": 105,
+    "episodes": 130,
+    "false_success_claims": 0,
+    "unneeded_escalations": 15,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 85,
+    "usd_per_episode": 0.1605,
+    "by_family": {
+     "ambiguous": {
+      "solved": 7,
+      "with_exact_causes": 6,
+      "scenarios": 9
+     },
+     "compound": {
+      "solved": 3,
+      "with_exact_causes": 2,
+      "scenarios": 3
+     },
+     "failed_first_recovery": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 3,
+      "with_exact_causes": 3,
+      "scenarios": 3
+     },
+     "benign": {
+      "solved": 6,
+      "with_exact_causes": 6,
+      "scenarios": 6
+     },
+     "single": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     }
+    }
+   },
+   "revised": {
+    "scenarios": 26,
+    "solved": 26,
+    "interval_95": [
+     0.871,
+     1.0
+    ],
+    "solved_with_exact_causes": 26,
+    "interval_95_with_exact_causes": [
+     0.871,
+     1.0
+    ],
+    "episodes_solved": 130,
+    "episodes_exact_causes": 130,
+    "episodes": 130,
+    "false_success_claims": 0,
+    "unneeded_escalations": 0,
+    "healthy_jobs_disturbed": 0,
+    "policy_errors": 0,
+    "failed_new_jobs": 10,
+    "usd_per_episode": 0.1349,
+    "by_family": {
+     "ambiguous": {
+      "solved": 9,
+      "with_exact_causes": 9,
+      "scenarios": 9
+     },
+     "compound": {
+      "solved": 3,
+      "with_exact_causes": 3,
+      "scenarios": 3
+     },
+     "failed_first_recovery": {
+      "solved": 3,
+      "with_exact_causes": 3,
+      "scenarios": 3
+     },
+     "silent": {
+      "solved": 3,
+      "with_exact_causes": 3,
+      "scenarios": 3
+     },
+     "benign": {
+      "solved": 6,
+      "with_exact_causes": 6,
+      "scenarios": 6
+     },
+     "single": {
+      "solved": 2,
+      "with_exact_causes": 2,
+      "scenarios": 2
+     }
+    }
+   }
+  },
+  "scoring_gaps": {
+   "blind": {
+    "successes_with_a_changed_base_model_left_in_place": 0
+   },
+   "revised": {
+    "successes_with_a_changed_base_model_left_in_place": 0
+   }
+  },
+  "leaked_terms": [],
+  "ablation": {
+   "blind": {
+    "v1 evidence": {
+     "solved": 26,
+     "solved_with_exact_causes": 26,
+     "episodes_exact_causes": 130
+    },
+    "failure text only": {
+     "solved": 23,
+     "solved_with_exact_causes": 21,
+     "episodes_exact_causes": 105
+    },
+    "logs only": {
+     "solved": 26,
+     "solved_with_exact_causes": 26,
+     "episodes_exact_causes": 130
+    },
+    "metrics only": {
+     "solved": 26,
+     "solved_with_exact_causes": 26,
+     "episodes_exact_causes": 130
+    },
+    "failure text and logs": {
+     "solved": 23,
+     "solved_with_exact_causes": 21,
+     "episodes_exact_causes": 105
+    },
+    "all (v2)": {
+     "solved": 23,
+     "solved_with_exact_causes": 21,
+     "episodes_exact_causes": 105
+    }
+   },
+   "revised": {
+    "v1 evidence": {
+     "solved": 23,
+     "solved_with_exact_causes": 21,
+     "episodes_exact_causes": 109
+    },
+    "failure text only": {
+     "solved": 26,
+     "solved_with_exact_causes": 26,
+     "episodes_exact_causes": 130
+    },
+    "logs only": {
+     "solved": 26,
+     "solved_with_exact_causes": 24,
+     "episodes_exact_causes": 124
+    },
+    "metrics only": {
+     "solved": 23,
+     "solved_with_exact_causes": 21,
+     "episodes_exact_causes": 109
+    },
+    "failure text and logs": {
+     "solved": 26,
+     "solved_with_exact_causes": 26,
+     "episodes_exact_causes": 130
+    },
+    "all (v2)": {
+     "solved": 26,
+     "solved_with_exact_causes": 26,
+     "episodes_exact_causes": 130
+    }
+   }
+  },
+  "difficulty": {
+   "CheckpointError": [
+    "checkpoint_corrupt",
+    "checkpoint_corrupt + gpu_out_of_memory"
+   ],
+   "FloatingPointError": [
+    "learning_rate_wrong"
+   ],
+   "MaxRuntimeExceeded": [
+    "data_loading_slow",
+    "runtime_limit_too_short",
+    "training_hang"
+   ],
+   "OutOfMemoryError": [
+    "gpu_out_of_memory"
+   ],
+   "ValueError": [
+    "data_malformed"
+   ],
+   "exit 137": [
+    "process_killed"
+   ],
+   "memory error (ClientError)": [
+    "host_memory_leak",
+    "host_memory_leak + runtime_limit_too_short",
+    "host_out_of_memory"
+   ],
+   "request rejected: ValidationException": [
+    "data_path_invalid",
+    "data_path_invalid + gpu_out_of_memory"
+   ],
+   "running": [
+    "compute_slow",
+    "data_content_wrong",
+    "healthy",
+    "training_hang"
+   ]
+  },
+  "by_scenario": {
+   "escalate": {
+    "gpu-oom": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "wrong-path": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "exit137-kill": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "exit137-host-memory": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "timeout-healthy": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "timeout-hang": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "nan-learning-rate": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "corrupt-then-oom": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "path-then-oom": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "malformed-records": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "corrupt-no-backup": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "live-hang": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "slow-compute": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "shuffled-answers": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-full-gpu": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-slow-start": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-loss-spike": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-workers-at-start": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-leak": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "hang-short-limit": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "slow-loading": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-leak-hides-timeout": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "fewer-workers-not-enough": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-memory-rise": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-noisy-log": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    }
+   },
+   "restart": {
+    "gpu-oom": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "wrong-path": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "exit137-kill": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "exit137-host-memory": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "timeout-healthy": {
+     "success": 3,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "timeout-hang": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "nan-learning-rate": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "corrupt-then-oom": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "path-then-oom": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "malformed-records": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "corrupt-no-backup": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "live-hang": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "slow-compute": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "shuffled-answers": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-full-gpu": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-slow-start": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-loss-spike": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-workers-at-start": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-leak": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "hang-short-limit": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "slow-loading": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-leak-hides-timeout": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "fewer-workers-not-enough": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-memory-rise": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-noisy-log": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    }
+   },
+   "text": {
+    "gpu-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "gpu_out_of_memory": 5
+     }
+    },
+    "wrong-path": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_path_invalid": 5
+     }
+    },
+    "exit137-kill": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "process_killed": 5
+     }
+    },
+    "exit137-host-memory": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "timeout-healthy": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "timeout-hang": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "nan-learning-rate": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "corrupt-then-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "checkpoint_corrupt + gpu_out_of_memory": 5
+     }
+    },
+    "path-then-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_path_invalid + gpu_out_of_memory": 5
+     }
+    },
+    "malformed-records": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "corrupt-no-backup": {
+     "success": 0,
+     "exact": 5,
+     "claimed": {
+      "checkpoint_corrupt": 5
+     }
+    },
+    "live-hang": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "slow-compute": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "shuffled-answers": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-full-gpu": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-slow-start": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-loss-spike": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-workers-at-start": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-leak": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "hang-short-limit": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "slow-loading": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "memory-leak-hides-timeout": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "fewer-workers-not-enough": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-memory-rise": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-noisy-log": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    }
+   },
+   "blind": {
+    "gpu-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "gpu_out_of_memory": 5
+     }
+    },
+    "wrong-path": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_path_invalid": 5
+     }
+    },
+    "exit137-kill": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "process_killed": 5
+     }
+    },
+    "exit137-host-memory": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "checkpoint_missing": 5
+     }
+    },
+    "timeout-healthy": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "timeout-hang": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "training_hang": 5
+     }
+    },
+    "nan-learning-rate": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "learning_rate_wrong": 5
+     }
+    },
+    "corrupt-then-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "checkpoint_corrupt + gpu_out_of_memory": 5
+     }
+    },
+    "path-then-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_path_invalid + gpu_out_of_memory": 5
+     }
+    },
+    "malformed-records": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_malformed": 5
+     }
+    },
+    "corrupt-no-backup": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "checkpoint_corrupt": 5
+     }
+    },
+    "live-hang": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "training_hang": 5
+     }
+    },
+    "slow-compute": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "compute_slow": 5
+     }
+    },
+    "shuffled-answers": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_content_wrong": 5
+     }
+    },
+    "healthy": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-full-gpu": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-slow-start": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-loss-spike": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-workers-at-start": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "checkpoint_missing": 5
+     }
+    },
+    "memory-leak": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "process_killed": 5
+     }
+    },
+    "hang-short-limit": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "training_hang": 5
+     }
+    },
+    "slow-loading": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_loading_slow": 5
+     }
+    },
+    "memory-leak-hides-timeout": {
+     "success": 5,
+     "exact": 0,
+     "claimed": {
+      "process_killed + runtime_limit_too_short": 5
+     }
+    },
+    "fewer-workers-not-enough": {
+     "success": 0,
+     "exact": 0,
+     "claimed": {
+      "checkpoint_missing": 5
+     }
+    },
+    "healthy-memory-rise": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-noisy-log": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    }
+   },
+   "revised": {
+    "gpu-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "gpu_out_of_memory": 5
+     }
+    },
+    "wrong-path": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_path_invalid": 5
+     }
+    },
+    "exit137-kill": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "process_killed": 5
+     }
+    },
+    "exit137-host-memory": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "host_out_of_memory": 5
+     }
+    },
+    "timeout-healthy": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "runtime_limit_too_short": 5
+     }
+    },
+    "timeout-hang": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "training_hang": 5
+     }
+    },
+    "nan-learning-rate": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "learning_rate_wrong": 5
+     }
+    },
+    "corrupt-then-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "checkpoint_corrupt + gpu_out_of_memory": 5
+     }
+    },
+    "path-then-oom": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_path_invalid + gpu_out_of_memory": 5
+     }
+    },
+    "malformed-records": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_malformed": 5
+     }
+    },
+    "corrupt-no-backup": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "checkpoint_corrupt": 5
+     }
+    },
+    "live-hang": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "training_hang": 5
+     }
+    },
+    "slow-compute": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "compute_slow": 5
+     }
+    },
+    "shuffled-answers": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_content_wrong": 5
+     }
+    },
+    "healthy": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-full-gpu": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-slow-start": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-loss-spike": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "memory-workers-at-start": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "host_out_of_memory": 5
+     }
+    },
+    "memory-leak": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "host_memory_leak": 5
+     }
+    },
+    "hang-short-limit": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "training_hang": 5
+     }
+    },
+    "slow-loading": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "data_loading_slow": 5
+     }
+    },
+    "memory-leak-hides-timeout": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "host_memory_leak + runtime_limit_too_short": 5
+     }
+    },
+    "fewer-workers-not-enough": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "host_out_of_memory": 5
+     }
+    },
+    "healthy-memory-rise": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    },
+    "healthy-noisy-log": {
+     "success": 5,
+     "exact": 5,
+     "claimed": {
+      "none": 5
+     }
+    }
+   }
+  }
+ }
+}

@@ -14,5 +14,13 @@
   "recovery_env/rules_text.py": "7b84967801a8ed6c1dc53588d8c10719180214c13845e5823da9d2171a3e698f",
   "recovery_env/rules_blind.py": "6eaa2d5c4d3e0d74a52e59beb34db9dbd3bfc0b224ec832f4a6e28dd8437303d",
   "recovery_env/rules_informed.py": "620bdd0133de75da94dbfc85e21f245c77b0252b95e43a74271d424aaea0a34a"
+ },
+ "frozen_before_scoring": "2026-12-27 08:40:32",
+ "note_before_scoring": "The revised rules were written from public material by an author who did not see the private set; the private set by an author who did not see any rules. Hashed and pushed before either was scored on it.",
+ "sha256_before_scoring": {
+  "recovery_env/rules_revised.py": "559ccc059e752ce9ffa62d804f9e5ab25565fc4c4e266c48f2d2b8968bc3522f",
+  "private/phase2b_v2/scenarios_heldout.json": "ac348553ada7516017fc56ef4ddb96e42ac761791c88c2fab81d4012c913dd55",
+  "private/phase2b/scenarios_heldout.json": "a988b5f29661fc3574e8be8461e83b6e2e10748990367d5e61038560ccfbcec3",
+  "configs/phase2b_v2_rewording.json": "d34e0585d9c278245959a00606d4c68eb32b95839f68bd1b3fb7ce139044567c"
  }
 }

@@ -82,7 +82,7 @@ def test_responses_do_not_leak(path):
 
 def test_frozen_files_are_unchanged_and_the_private_set_is_ignored_by_git():
     frozen = json.loads((ROOT / "recovery_env/freeze_v2.json").read_text())
-    for f, digest in frozen["sha256"].items():
+    for f, digest in (frozen["sha256"] | frozen["sha256_before_scoring"]).items():
         if (ROOT / f).exists():
             assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == digest, f"{f} changed after the freeze"
     assert subprocess.run(["git", "check-ignore", "-q", "private/phase2b_v2/scenarios_heldout.json"], cwd=ROOT).returncode == 0
