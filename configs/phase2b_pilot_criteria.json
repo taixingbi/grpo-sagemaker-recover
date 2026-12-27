@@ -1,0 +1,15 @@
+{
+  "written": "before the first pilot job was launched",
+  "rule": "A case matches only if every listed statement is true. 3 or more cases that do not match: correct the simulator and rescore on a new private set.",
+  "expected": {
+    "P1": ["attempt 1 fails with exit code 137 and no message", "attempt 2 with 1 worker completes"],
+    "P2": ["attempt 1 fails with exit code 137 and no message", "MemoryUtilization rises by more than 15 points between the first and last training minute", "attempt 2 completes"],
+    "P3": ["attempt 1 ends as MaxRuntimeExceeded", "no log line for more than 200 seconds before the end", "GPU use falls below 10% during the hang", "attempt 2 completes"],
+    "P4": ["attempt 1 ends as MaxRuntimeExceeded", "GPU use while training is below 71% in every full minute", "attempt 2 with 4 workers completes and is at least twice as fast per step"],
+    "P5": ["attempt 1 fails with FloatingPointError non-finite train_loss", "attempt 2 completes"],
+    "P6": ["fails with ValueError: You need to specify either `text` or `text_target`."],
+    "P7": ["completes", "eval loss within 0.02 of 2.148"],
+    "P8": ["completes", "eval loss more than 0.02 above P7", "median train loss in steps 200 to 800 more than 0.3 above P7"],
+    "P9": ["completes without running out of GPU memory", "step time within 20% of 0.665 s"]
+  }
+}
