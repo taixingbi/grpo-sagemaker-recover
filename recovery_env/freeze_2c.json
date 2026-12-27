@@ -25,5 +25,12 @@
   "effort": "medium",
   "prompt_sha256": "52ef7a56b9be4c78",
   "tools_sha256": "e560a33efc00481f"
+ },
+ "frozen_private_set": "2026-12-27 09:59:32",
+ "note_private_set": "Written by an author who saw no rules, audited by another who saw no rules or results. Hashed and pushed before any method was scored. The list of questionable scenarios is fixed too.",
+ "sha256_private_set": {
+  "private/phase2c/scenarios_heldout.json": "84b12183d82d99e254c67b0d94bfa99ad0c2e7246ecae0cc44280c13d49394ae",
+  "private/phase2c/questionable.json": "267f81c33199dab82d1d67818da7c8d19add97556acd568ba5ec1dd3be6c8533",
+  "private/phase2c/mechanisms.json": "babcb1d831569002a456150e243b0682aadf3ea4af7d945932152b38f4e35274"
  }
 }
