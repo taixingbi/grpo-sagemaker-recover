@@ -5,5 +5,25 @@
   "recovery_env/rules_text.py": "7b84967801a8ed6c1dc53588d8c10719180214c13845e5823da9d2171a3e698f",
   "recovery_env/rules_blind.py": "6eaa2d5c4d3e0d74a52e59beb34db9dbd3bfc0b224ec832f4a6e28dd8437303d",
   "recovery_env/rules_revised.py": "559ccc059e752ce9ffa62d804f9e5ab25565fc4c4e266c48f2d2b8968bc3522f"
+ },
+ "frozen_methods": "2026-12-27 09:58:22",
+ "note_methods": "B3, the simulator, the agent interface with its prompt, and the decision criteria, frozen before the audit of the private set ended and before any method was scored on it.",
+ "sha256_methods": {
+  "recovery_env/rules_generic.py": "5fe52594347cc208150f434efc2838527e226bb1084e421d4589912068da76b4",
+  "recovery_env/v3.py": "1c712a29ebe459f4a0c6fe3d0c88605ca730f1f2d5bbb87b7f57f67e194c8ae4",
+  "recovery_env/scenarios_2c_dev.json": "151aafc3286cc706faa0cad467ca7a951eb74f8b5569c63a69c188319bed8879",
+  "recovery_env/agent.py": "9a43d1453492eaddceb822c1bf5817c2f84c90ef837e80c0047d02c68b169e32",
+  "configs/phase2c_criteria.json": "cb1c2e3861be16faea233517c416daec6bcc69eedc48f5d0029f9779a3c7d5bc",
+  "recovery_env/v2.py": "d84ead16813a4ac2975a61852e0f57ece4bc887ba88200c4da130a9778e9076f",
+  "recovery_env/env.py": "23df8a9be790964ae274afc65f7a95810decbd6070b5ea7dee8a82262f09baae",
+  "recovery_env/world.py": "651beaea39ba5793c70f23a85f7f61ce29a4d0e9b246da4d59cd84792def43e2",
+  "recovery_env/tools.py": "6da18ffc1be3a19b4acecb30bde51bca6a8e61f1b26f692103637da27aa6fc7e",
+  "recovery_env/evaluate.py": "57fe3a102741dd4bc4d6ab6b2b81c210551e0d312e0b4de09a2a819b2f01a011"
+ },
+ "agent": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "prompt_sha256": "52ef7a56b9be4c78",
+  "tools_sha256": "e560a33efc00481f"
  }
 }

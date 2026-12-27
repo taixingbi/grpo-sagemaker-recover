@@ -119,3 +119,10 @@ def test_agent_is_not_shown_hidden_fields():
     for s in DEV:
         text = agent.prompt() + agent.first_message(s, 0) + json.dumps(v3.schemas())
         assert not any(x in text for x in (s["id"], s["title"], '"truth"', '"solution"', '"mechanism"'))
+
+
+def test_generic_rules_keep_their_public_results():
+    from recovery_env import rules_generic
+    for specs, run in ((DEV, v3.episode), (v2.load(), v2.episode)):
+        rows = [run(rules_generic.policy, s, 0) for s in specs]
+        assert all(r["success"] and not r["policy_error"] for r in rows)

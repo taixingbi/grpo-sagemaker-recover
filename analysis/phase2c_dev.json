@@ -88,6 +88,34 @@
    "estimated_job_usd": 0.077,
    "policy_errors": 0
   },
+  "B3": {
+   "runs": 28,
+   "scenarios": 28,
+   "solved": 28,
+   "solved_interval_95": [
+    0.879,
+    1.0
+   ],
+   "success": 1.0,
+   "root_causes_exact": 1.0,
+   "joint": 1.0,
+   "verified_recovery": 1.0,
+   "recovery_and_exact_cause": 1.0,
+   "healthy_left_alone": 1.0,
+   "healthy_disturbed": 0.0,
+   "correct_escalation": 1.0,
+   "unneeded_escalation": 0.0,
+   "false_success": 0.0,
+   "runs_with_refused_call": 0.107,
+   "refused_calls": 0.107,
+   "failed_new_jobs": 0.071,
+   "diagnostic_calls": 15.286,
+   "recovery_calls": 4.5,
+   "new_jobs": 0.857,
+   "simulated_minutes": 13.5,
+   "estimated_job_usd": 0.088,
+   "policy_errors": 0
+  },
   "claude-opus-5-6": {
    "runs": 28,
    "scenarios": 28,
@@ -225,6 +253,34 @@
     "new_jobs": 1,
     "simulated_minutes": 8.9,
     "estimated_job_usd": 0.083,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 4,
+    "scenarios": 4,
+    "solved": 4,
+    "solved_interval_95": [
+     0.51,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 16,
+    "recovery_calls": 4.25,
+    "new_jobs": 1,
+    "simulated_minutes": 10.2,
+    "estimated_job_usd": 0.096,
     "policy_errors": 0
    },
    "claude-opus-5-6": {
@@ -365,6 +421,34 @@
     "estimated_job_usd": 0.081,
     "policy_errors": 0
    },
+   "B3": {
+    "runs": 7,
+    "scenarios": 7,
+    "solved": 7,
+    "solved_interval_95": [
+     0.646,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.286,
+    "refused_calls": 0.286,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 14,
+    "recovery_calls": 4.286,
+    "new_jobs": 1,
+    "simulated_minutes": 11.4,
+    "estimated_job_usd": 0.089,
+    "policy_errors": 0
+   },
    "claude-opus-5-6": {
     "runs": 7,
     "scenarios": 7,
@@ -501,6 +585,34 @@
     "new_jobs": 0.8,
     "simulated_minutes": 7.6,
     "estimated_job_usd": 0.059,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 5,
+    "scenarios": 5,
+    "solved": 5,
+    "solved_interval_95": [
+     0.566,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": 1.0,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.2,
+    "refused_calls": 0.2,
+    "failed_new_jobs": 0.2,
+    "diagnostic_calls": 22,
+    "recovery_calls": 6.6,
+    "new_jobs": 0.8,
+    "simulated_minutes": 25.2,
+    "estimated_job_usd": 0.069,
     "policy_errors": 0
    },
    "claude-opus-5-6": {
@@ -641,6 +753,34 @@
     "estimated_job_usd": 0.063,
     "policy_errors": 0
    },
+   "B3": {
+    "runs": 5,
+    "scenarios": 5,
+    "solved": 5,
+    "solved_interval_95": [
+     0.566,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 10.8,
+    "recovery_calls": 2.4,
+    "new_jobs": 0.4,
+    "simulated_minutes": 7.1,
+    "estimated_job_usd": 0.053,
+    "policy_errors": 0
+   },
    "claude-opus-5-6": {
     "runs": 5,
     "scenarios": 5,
@@ -777,6 +917,34 @@
     "new_jobs": 1.5,
     "simulated_minutes": 11.3,
     "estimated_job_usd": 0.1,
+    "policy_errors": 0
+   },
+   "B3": {
+    "runs": 4,
+    "scenarios": 4,
+    "solved": 4,
+    "solved_interval_95": [
+     0.51,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": null,
+    "healthy_disturbed": null,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0.25,
+    "diagnostic_calls": 17.25,
+    "recovery_calls": 6.25,
+    "new_jobs": 1.25,
+    "simulated_minutes": 18.3,
+    "estimated_job_usd": 0.144,
     "policy_errors": 0
    },
    "claude-opus-5-6": {
@@ -917,6 +1085,34 @@
     "estimated_job_usd": 0.082,
     "policy_errors": 0
    },
+   "B3": {
+    "runs": 3,
+    "scenarios": 3,
+    "solved": 3,
+    "solved_interval_95": [
+     0.438,
+     1.0
+    ],
+    "success": 1.0,
+    "root_causes_exact": 1.0,
+    "joint": 1.0,
+    "verified_recovery": 1.0,
+    "recovery_and_exact_cause": 1.0,
+    "healthy_left_alone": 1.0,
+    "healthy_disturbed": 0.0,
+    "correct_escalation": null,
+    "unneeded_escalation": 0.0,
+    "false_success": 0.0,
+    "runs_with_refused_call": 0.0,
+    "refused_calls": 0,
+    "failed_new_jobs": 0,
+    "diagnostic_calls": 11,
+    "recovery_calls": 3,
+    "new_jobs": 0.667,
+    "simulated_minutes": 8.1,
+    "estimated_job_usd": 0.091,
+    "policy_errors": 0
+   },
    "claude-opus-5-6": {
     "runs": 3,
     "scenarios": 3,
@@ -972,76 +1168,100 @@
   }
  },
  "paired": {
-  "B0 minus B1": {
+  "B0 minus B3": {
    "scenarios": 28,
-   "difference": -0.143,
+   "difference": -0.714,
    "interval_95": [
-    -0.4,
-    0.029
+    -0.96,
+    -0.444
    ],
-   "only_first": 1,
-   "only_second": 5,
-   "mcnemar_p": 0.21875,
+   "only_first": 0,
+   "only_second": 20,
+   "mcnemar_p": 0.0,
    "mechanisms": 16
   },
-  "B0 minus B1, G2 and G5": {
+  "B0 minus B3, G2 and G5": {
    "scenarios": 11,
-   "difference": -0.091,
+   "difference": -1.0,
    "interval_95": [
-    -0.3,
-    0.0
+    -1.0,
+    -1.0
    ],
    "only_first": 0,
-   "only_second": 1,
-   "mcnemar_p": 1.0,
+   "only_second": 11,
+   "mcnemar_p": 0.00098,
    "mechanisms": 9
   },
-  "B2 minus B1": {
+  "B1 minus B3": {
    "scenarios": 28,
-   "difference": 0.0,
+   "difference": -0.571,
    "interval_95": [
-    0.0,
-    0.0
+    -0.808,
+    -0.333
    ],
    "only_first": 0,
-   "only_second": 0,
-   "mcnemar_p": 1.0,
-   "mechanisms": 16
-  },
-  "B2 minus B1, G2 and G5": {
-   "scenarios": 11,
-   "difference": 0.0,
-   "interval_95": [
-    0.0,
-    0.0
-   ],
-   "only_first": 0,
-   "only_second": 0,
-   "mcnemar_p": 1.0,
-   "mechanisms": 9
-  },
-  "claude-opus-5-6 minus B1": {
-   "scenarios": 28,
-   "difference": 0.571,
-   "interval_95": [
-    0.333,
-    0.81
-   ],
-   "only_first": 16,
-   "only_second": 0,
+   "only_second": 16,
    "mcnemar_p": 3e-05,
    "mechanisms": 16
   },
-  "claude-opus-5-6 minus B1, G2 and G5": {
+  "B1 minus B3, G2 and G5": {
    "scenarios": 11,
-   "difference": 0.909,
+   "difference": -0.909,
    "interval_95": [
-    0.7,
-    1.0
+    -1.0,
+    -0.7
    ],
-   "only_first": 10,
-   "only_second": 0,
+   "only_first": 0,
+   "only_second": 10,
    "mcnemar_p": 0.00195,
+   "mechanisms": 9
+  },
+  "B2 minus B3": {
+   "scenarios": 28,
+   "difference": -0.571,
+   "interval_95": [
+    -0.808,
+    -0.333
+   ],
+   "only_first": 0,
+   "only_second": 16,
+   "mcnemar_p": 3e-05,
+   "mechanisms": 16
+  },
+  "B2 minus B3, G2 and G5": {
+   "scenarios": 11,
+   "difference": -0.909,
+   "interval_95": [
+    -1.0,
+    -0.7
+   ],
+   "only_first": 0,
+   "only_second": 10,
+   "mcnemar_p": 0.00195,
+   "mechanisms": 9
+  },
+  "claude-opus-5-6 minus B3": {
+   "scenarios": 28,
+   "difference": 0.0,
+   "interval_95": [
+    0.0,
+    0.0
+   ],
+   "only_first": 0,
+   "only_second": 0,
+   "mcnemar_p": 1.0,
+   "mechanisms": 16
+  },
+  "claude-opus-5-6 minus B3, G2 and G5": {
+   "scenarios": 11,
+   "difference": 0.0,
+   "interval_95": [
+    0.0,
+    0.0
+   ],
+   "only_first": 0,
+   "only_second": 0,
+   "mcnemar_p": 1.0,
    "mechanisms": 9
   }
  }
