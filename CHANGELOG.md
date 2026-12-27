@@ -7,7 +7,8 @@
 - Reproduced 9 failure types locally with the real training script. `training/train.py` has four new settings; defaults behave as before.
 - Added the simulated dataset, nine reports, a decision log and a cloud pilot that has not been run.
 - Fixed: a job without a reported billed time would have been recorded as $0. No past result was affected.
-- No AWS job was launched.
+- Ran 8 jobs of the cloud pilot (4 of 9 cases, $0.79) before AWS refused new jobs. The blind rules misread 2 of 4 real failures, so the NO-GO is provisional.
+- Fixed: a retry after a rejected request was not reserved in the ledger.
 
 ## Phase 2A - 2026-12-26
 

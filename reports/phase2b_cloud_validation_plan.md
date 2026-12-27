@@ -1,6 +1,6 @@
 # Phase 2B cloud validation plan
 
-**Status: proposed. Nothing has been launched, and Phase 2B has spent $0 on AWS.** It needs an explicit budget approval.
+**Status: approved ($10) and partly run.** 4 of 9 cases are done; see the [results](phase2b_pilot_results.md). The plan below is unchanged.
 
 ## Purpose
 

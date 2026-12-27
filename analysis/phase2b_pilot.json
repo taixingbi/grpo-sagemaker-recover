@@ -1,0 +1,406 @@
+{
+ "cases_run": 4,
+ "cases_matching": 2,
+ "cases": {
+  "P1": {
+   "matches": false,
+   "statements": {
+    "attempt 1 fails with exit code 137 and no message": false,
+    "attempt 2 with 1 worker completes": true
+   },
+   "attempts": [
+    {
+     "status": "Failed",
+     "secondary_status": "Failed",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "ClientError: Please use an instance type with more memory, or reduce the size of job data processed on an instance.",
+     "billed_seconds": 321,
+     "last_step": 0,
+     "seconds_per_step": null,
+     "eval_loss": null,
+     "train_loss": {},
+     "resumed_from": null,
+     "seconds_silent_before_end": 15,
+     "gpu": [
+      0.0
+     ],
+     "gpu_memory": [
+      0.0
+     ],
+     "host_memory": [
+      8.9
+     ],
+     "error_lines": [
+      "RuntimeError: DataLoader worker (pid 79) is killed by signal: Killed. "
+     ]
+    },
+    {
+     "status": "Completed",
+     "secondary_status": "Completed",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "",
+     "billed_seconds": 466,
+     "last_step": 200,
+     "seconds_per_step": 0.383,
+     "eval_loss": 2.0565474033355713,
+     "train_loss": {
+      "10": 2.3043,
+      "20": 2.2671,
+      "30": 2.1066,
+      "40": 2.2174,
+      "50": 2.2249,
+      "60": 2.3503,
+      "70": 2.1416,
+      "80": 2.1302,
+      "90": 2.2652,
+      "100": 1.991,
+      "110": 1.8997,
+      "120": 2.125,
+      "130": 2.0803,
+      "140": 2.0505,
+      "150": 2.1715,
+      "160": 1.9971,
+      "170": 2.141,
+      "180": 1.9932,
+      "190": 2.1133,
+      "200": 2.1869
+     },
+     "resumed_from": null,
+     "seconds_silent_before_end": 34,
+     "gpu": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gpu_memory": [
+      0.0,
+      92.4,
+      92.4
+     ],
+     "host_memory": [
+      8.7,
+      53.7,
+      49.7
+     ],
+     "error_lines": []
+    }
+   ]
+  },
+  "P2": {
+   "matches": false,
+   "statements": {
+    "attempt 1 fails with exit code 137 and no message": false,
+    "MemoryUtilization rises by more than 15 points between the first and last training minute": true,
+    "attempt 2 completes": true
+   },
+   "attempts": [
+    {
+     "status": "Failed",
+     "secondary_status": "Failed",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "ClientError: Please use an instance type with more memory, or reduce the size of job data processed on an instance.",
+     "billed_seconds": 451,
+     "last_step": 240,
+     "seconds_per_step": 0.414,
+     "eval_loss": null,
+     "train_loss": {
+      "10": 2.3043,
+      "20": 2.267,
+      "30": 2.1065,
+      "40": 2.2172,
+      "50": 2.2251,
+      "60": 2.3501,
+      "70": 2.1409,
+      "80": 2.1322,
+      "90": 2.2658,
+      "100": 1.9914,
+      "110": 1.9011,
+      "120": 2.1246,
+      "130": 2.0817,
+      "140": 2.0519,
+      "150": 2.1731,
+      "160": 1.9956,
+      "170": 2.1425,
+      "180": 1.9954,
+      "190": 2.1097,
+      "200": 2.19,
+      "210": 1.9706,
+      "220": 2.078,
+      "230": 2.1312,
+      "240": 2.189
+     },
+     "resumed_from": null,
+     "seconds_silent_before_end": 18,
+     "gpu": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "gpu_memory": [
+      0.0,
+      92.4,
+      92.4
+     ],
+     "host_memory": [
+      4.7,
+      64.7,
+      91.0
+     ],
+     "error_lines": []
+    },
+    {
+     "status": "Completed",
+     "secondary_status": "Completed",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "",
+     "billed_seconds": 470,
+     "last_step": 380,
+     "seconds_per_step": 0.412,
+     "eval_loss": 2.0570850372314453,
+     "train_loss": {
+      "210": 1.9706,
+      "220": 2.078,
+      "230": 2.1313,
+      "240": 2.1889,
+      "250": 1.9082,
+      "260": 1.9409,
+      "270": 1.8319,
+      "280": 2.0101,
+      "290": 1.7616,
+      "300": 1.8967,
+      "310": 1.7946,
+      "320": 1.5113,
+      "330": 1.9447,
+      "340": 1.8886,
+      "350": 1.7154,
+      "360": 1.6362,
+      "370": 1.8411,
+      "380": 1.7778
+     },
+     "resumed_from": "checkpoint-200",
+     "seconds_silent_before_end": 36,
+     "gpu": [
+      0.0,
+      93.0,
+      80.0
+     ],
+     "gpu_memory": [
+      0.0,
+      57.4,
+      59.1
+     ],
+     "host_memory": [
+      2.6,
+      55.6,
+      95.7
+     ],
+     "error_lines": []
+    }
+   ]
+  },
+  "P3": {
+   "matches": true,
+   "statements": {
+    "attempt 1 ends as MaxRuntimeExceeded": true,
+    "no log line for more than 200 seconds before the end": true,
+    "GPU use falls below 10% during the hang": true,
+    "attempt 2 completes": true
+   },
+   "attempts": [
+    {
+     "status": "Stopped",
+     "secondary_status": "MaxRuntimeExceeded",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "",
+     "billed_seconds": 722,
+     "last_step": 50,
+     "seconds_per_step": 0.39,
+     "eval_loss": null,
+     "train_loss": {
+      "10": 2.3043,
+      "20": 2.2671,
+      "30": 2.1067,
+      "40": 2.2175,
+      "50": 2.2252
+     },
+     "resumed_from": null,
+     "seconds_silent_before_end": 393,
+     "gpu": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gpu_memory": [
+      0.0,
+      92.4,
+      92.4,
+      92.4,
+      92.4,
+      92.4,
+      92.4
+     ],
+     "host_memory": [
+      4.9,
+      24.3,
+      24.3,
+      24.3,
+      24.2,
+      24.2,
+      24.2
+     ],
+     "error_lines": []
+    },
+    {
+     "status": "Completed",
+     "secondary_status": "Completed",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "",
+     "billed_seconds": 427,
+     "last_step": 200,
+     "seconds_per_step": 0.376,
+     "eval_loss": 2.0565905570983887,
+     "train_loss": {
+      "60": 2.3505,
+      "70": 2.1411,
+      "80": 2.1307,
+      "90": 2.2656,
+      "100": 1.9911,
+      "110": 1.9,
+      "120": 2.1248,
+      "130": 2.0807,
+      "140": 2.0518,
+      "150": 2.1714,
+      "160": 1.9969,
+      "170": 2.1414,
+      "180": 1.9929,
+      "190": 2.1132,
+      "200": 2.1872
+     },
+     "resumed_from": "checkpoint-50",
+     "seconds_silent_before_end": 32,
+     "gpu": [
+      92.0,
+      0.0
+     ],
+     "gpu_memory": [
+      86.0,
+      0.0
+     ],
+     "host_memory": [
+      35.1,
+      0.0
+     ],
+     "error_lines": []
+    }
+   ]
+  },
+  "P4": {
+   "matches": true,
+   "statements": {
+    "attempt 1 ends as MaxRuntimeExceeded": true,
+    "GPU use while training is below 71% in every full minute": true,
+    "attempt 2 with 4 workers completes and is at least twice as fast per step": true
+   },
+   "attempts": [
+    {
+     "status": "Stopped",
+     "secondary_status": "MaxRuntimeExceeded",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "",
+     "billed_seconds": 625,
+     "last_step": 129,
+     "seconds_per_step": 2.183,
+     "eval_loss": null,
+     "train_loss": {
+      "10": 2.3042,
+      "20": 2.2672,
+      "30": 2.1066,
+      "40": 2.2174,
+      "50": 2.2247,
+      "60": 2.3502,
+      "70": 2.1418,
+      "80": 2.1303,
+      "90": 2.2653,
+      "100": 1.9902,
+      "110": 1.8996,
+      "120": 2.125
+     },
+     "resumed_from": null,
+     "seconds_silent_before_end": 19,
+     "gpu": [
+      0.0,
+      0.0,
+      13.0,
+      17.0,
+      0.0,
+      0.0
+     ],
+     "gpu_memory": [
+      0.0,
+      92.3,
+      92.4,
+      92.4,
+      92.4,
+      92.4
+     ],
+     "host_memory": [
+      3.6,
+      11.6,
+      13.3,
+      24.2,
+      30.5,
+      36.6
+     ],
+     "error_lines": []
+    },
+    {
+     "status": "Completed",
+     "secondary_status": "Completed",
+     "exit_code": null,
+     "failure": null,
+     "failure_reason": "",
+     "billed_seconds": 401,
+     "last_step": 200,
+     "seconds_per_step": 0.429,
+     "eval_loss": 2.0562868118286133,
+     "train_loss": {
+      "130": 2.0493,
+      "140": 2.0507,
+      "150": 2.1718,
+      "160": 1.997,
+      "170": 2.1409,
+      "180": 1.9933,
+      "190": 2.1135,
+      "200": 2.1866
+     },
+     "resumed_from": "checkpoint-129",
+     "seconds_silent_before_end": 33,
+     "gpu": [
+      0.0,
+      0.0
+     ],
+     "gpu_memory": [
+      0.0,
+      58.1
+     ],
+     "host_memory": [
+      3.8,
+      36.6
+     ],
+     "error_lines": []
+    }
+   ]
+  }
+ }
+}

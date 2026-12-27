@@ -2,7 +2,7 @@
 
 Research toward an agent, post-trained with GRPO, that diagnoses and recovers failed LLM training jobs on AWS SageMaker.
 
-**Status:** the local part of Phase 2B is complete. We built 30 harder failure scenarios in a simulator. Rules written without seeing the 12 private scenarios solve 11 of them, so **we recommend not training an agent on this benchmark**. A small SageMaker pilot to check the simulator is planned and needs approval. No recovery agent or GRPO training exists. See [ROADMAP.md](ROADMAP.md).
+**Status:** the local part of Phase 2B is complete. We built 30 harder failure scenarios in a simulator. Rules written without seeing the 12 private scenarios solve 11 of them, so **we recommend not training an agent on this benchmark**. That advice is **provisional**: in a SageMaker pilot, 4 of 9 cases done, the same rules misread 2 real failures ([results](reports/phase2b_pilot_results.md)). No recovery agent or GRPO training exists. See [ROADMAP.md](ROADMAP.md).
 
 ## Start here
 

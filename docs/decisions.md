@@ -4,6 +4,8 @@ Newest first. Dates are when the decision was made.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-26 | Treat the NO-GO as **provisional** | Blind rules misdiagnosed 2 of the first 4 real pilot cases ([pilot](../reports/phase2b_pilot_results.md)) |
+| 2026-12-26 | Owner approved $10 for the 14-job Phase 2B pilot | Tests whether the simulator is too clean |
 | 2026-12-26 | **Recommend NO-GO** for an LLM agent, SFT and GRPO on the Phase 2B benchmark. Awaiting the owner's decision | Blind rules solve 11 of 12 private scenarios ([audit](../reports/phase2b_rule_baseline_audit.md)) |
 | 2026-12-26 | Do not make scenarios harder after seeing the scores | That would fit the benchmark to the wanted answer |
 | 2026-12-26 | Have the strong rules written by an author who cannot see the private scenarios | The scenario author's own rules are not a fair test |

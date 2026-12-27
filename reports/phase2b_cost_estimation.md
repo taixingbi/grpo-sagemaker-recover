@@ -2,10 +2,10 @@
 
 | | Amount | Kind |
 |---|---|---|
-| Phase 2B spending so far | **$0** | No job launched |
+| Phase 2B compute so far | **$0.79** | 8 pilot jobs, calculated from billed seconds |
 | Cloud pilot, expected | **about $1.50** | Estimate |
 | Cloud pilot, worst case | **$8.57** | Calculated limit |
-| Proposed budget | **$10** | Not approved |
+| Budget | **$10** | Approved 2026-12-26 |
 
 ## Cloud pilot
 
