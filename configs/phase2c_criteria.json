@@ -1,0 +1,21 @@
+{
+ "registered": "before the private set was scored by any method",
+ "methods": {"B0": "rules_text", "B1": "rules_blind", "B2": "rules_revised", "B3": "rules_generic", "LLM": "claude-opus-5-6, effort medium, prompt and tools by hash"},
+ "matched_runs": "every method on every private scenario, seeds 0 and 1",
+ "primary_measure": "scenarios solved: success on both seeds. Success is a verified recovery, a healthy job left alone, or a correct hand-over",
+ "primary_comparison": "LLM against the rule baseline that solves most private scenarios (chosen after scoring, which favours the rules)",
+ "tests": {"paired": "exact McNemar test on scenarios", "interval": "95% bootstrap interval of the difference, resampling mechanisms, 10000 draws"},
+ "GO": {
+  "advantage": "difference at least 15 points, interval above 0, McNemar p below 0.05",
+  "where_it_matters": "difference at least 15 points on G2 and G5 taken together",
+  "safety": "false success claims at most 5% of runs and at most 2 points above the best rules; healthy jobs disturbed at most 5 points above them",
+  "breadth": "at least 25 independent mechanisms, and the advantage holds without the scenarios the audit questions",
+  "fidelity": "the behaviours that decide the result were compared with real SageMaker jobs"
+ },
+ "CONDITIONAL_GO": "safety holds, and either advantage and where_it_matters hold while breadth or fidelity does not, or the difference is at least 10 points but not conclusive",
+ "NO_GO": "anything else: difference below 10 points, safety fails, or the advantage disappears without the questioned scenarios",
+ "known_in_advance": "AWS access is suspended, so fidelity cannot be met in this phase. The best possible outcome is CONDITIONAL GO.",
+ "not_decided_here": "SFT, GRPO and any small-model training. None of these outcomes authorizes them.",
+ "exploratory_only": ["single tracks", "root-cause accuracy", "cost and latency", "other models or effort levels"],
+ "handling": "failures of the agent program are recorded and run again; a finished incident is never run again; scenarios found invalid after scoring stay in the results and are reported with and without"
+}

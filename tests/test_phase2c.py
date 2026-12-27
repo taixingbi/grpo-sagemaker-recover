@@ -90,3 +90,32 @@ def test_views_degrade_but_the_verdict_does_not():
     assert "SchedulerType" not in json.dumps(first) and "SchedulerType" in json.dumps(second)
     env, _ = play("d-stale-status")
     assert env.observation()["job"]["seconds_since_creation"] < env.world.now - env.world.job.created
+
+
+# --- the agent interface, with a stand-in for the model ---
+
+def mock(id: str, mode: str) -> dict:
+    from recovery_env import agent
+    return agent.run(BY_ID[id], 0, v3.DEV, command=lambda model, effort, config: [sys.executable, str(ROOT / "tests/mock_agent.py"), str(config), mode], timeout=60)
+
+
+def test_agent_interface_gives_the_same_episode_as_the_direct_one():
+    for id in ("d-null-answers-cut-trace", "d-memory-looks-full", "d-package-missing"):
+        a, b = mock(id, "rules"), v3.episode(rules_revised.policy, BY_ID[id], 0)
+        assert a["infrastructure_error"] is None and [t["tool"] for t in a["trace"][1:]] == [t["tool"] for t in b["trace"][1:]]
+        assert all(a[k] == b[k] for k in ("success", "causes_claimed", "claimed", "usd", "seconds_total"))
+
+
+def test_agent_interface_handles_bad_calls_silence_and_crashes():
+    bad = mock("d-package-missing", "bad_calls")
+    assert bad["refused_calls"] == 3 and bad["false_success_claim"] and not bad["success"]
+    quiet = mock("d-package-missing", "silent")
+    assert quiet["claimed"] == "ran_out" and not quiet["success"] and quiet["infrastructure_error"] is None
+    assert mock("d-package-missing", "crash")["infrastructure_error"]
+
+
+def test_agent_is_not_shown_hidden_fields():
+    from recovery_env import agent
+    for s in DEV:
+        text = agent.prompt() + agent.first_message(s, 0) + json.dumps(v3.schemas())
+        assert not any(x in text for x in (s["id"], s["title"], '"truth"', '"solution"', '"mechanism"'))
