@@ -4,6 +4,10 @@ Newest first. Dates are when the decision was made.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | **CONDITIONAL GO** for one evaluation of diagnosis; **NO-GO** for localization, recovery decisions, an agent, SFT and GRPO | The gap is real but rare and untested, and public data have no recovery outcomes ([decision](../reports/phase3_research_decision.md)) |
+| 2026-12-27 | Next experiment is an inventory by people, with a limit of 20 useful incidents | It costs nothing and can end the project |
+| 2026-12-27 | Do not commit the BLOOM log or excerpts | It states no licence |
+| 2026-12-27 | Run no Gloo experiment in Phase 3 | The brief allows proposing later stages, not starting them |
 | 2026-12-27 | **NO-GO** after Phase 2C. No SFT, no GRPO | Agent and generic rules tie at 59 of 62; registered criteria needed 15 points ([decision](../reports/phase2c_research_decision.md)) |
 | 2026-12-27 | Keep the hidden minimum length in the score, and report the result without it as well | Criteria must not change after scoring; the conclusion is the same |
 | 2026-12-27 | Use the signed-in Claude Code CLI for the agent | An existing interface: no API key, no purchase, no paid overage |

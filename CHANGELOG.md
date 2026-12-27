@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 3 - 2026-12-27
+
+- Added a feasibility study of failures in distributed training: eight reports. Decision: CONDITIONAL GO for one small evaluation of diagnosis, NO-GO for localization, recovery decisions, an agent, SFT and GRPO.
+- Added CPU baselines on public data: fault localization on the ByteDance trace with an upper limit for any method, first-failure and slowdown rules on the BLOOM log, and repeat faults in the StepFun trace.
+- No distributed job, AWS call or GPU was used. Earlier results are unchanged.
+
 ## Phase 2C - 2026-12-27
 
 - Added simulator version 3, 28 public and 62 private scenarios in six tracks, and generic rules (B3). Versions 1 and 2, their results and the older rules are unchanged.
